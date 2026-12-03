@@ -54,7 +54,7 @@
       background-size: 100% 100%, 26px 26px;
     }
 
-    /* 1. Interactive Mechanical Ship's Helm & Split Curtain Reveal */
+    /* 1. Interactive Leaping Dolphins & Golden Ocean Pearl Curtain */
     #ritual-curtain {
       position: fixed;
       inset: 0;
@@ -63,91 +63,118 @@
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      touch-action: none;
-      user-select: none;
-      transition: opacity 0.6s ease, visibility 0.6s ease;
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.85s ease;
     }
     #ritual-curtain.lifted {
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
     }
-    .curtain-half {
+    .ocean-curtain-half {
       position: absolute;
       top: 0;
       bottom: 0;
       width: 51%;
       z-index: 1;
       background:
-        repeating-linear-gradient(
-          90deg,
-          rgba(0, 0, 0, 0.28) 0px,
-          rgba(255, 255, 255, 0.05) 18px,
-          rgba(0, 0, 0, 0.32) 36px
-        ),
-        linear-gradient(180deg, #520912 0%, #6B0F1A 45%, #3A050B 100%);
-      box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.65);
+        radial-gradient(circle at 50% 25%, rgba(212, 175, 55, 0.16), transparent 60%),
+        linear-gradient(180deg, #071E34 0%, #0D3B5E 48%, #3F070E 100%);
+      transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
       will-change: transform;
     }
     #curtain-left {
       left: 0;
-      border-right: 4px solid #D4AF37;
-      box-shadow: 10px 0 35px rgba(0, 0, 0, 0.7), inset 0 0 60px rgba(0, 0, 0, 0.6);
+      border-right: 3px solid rgba(212, 175, 55, 0.75);
+      box-shadow: 10px 0 35px rgba(0, 0, 0, 0.65);
     }
     #curtain-right {
       right: 0;
-      border-left: 4px solid #D4AF37;
-      box-shadow: -10px 0 35px rgba(0, 0, 0, 0.7), inset 0 0 60px rgba(0, 0, 0, 0.6);
+      border-left: 3px solid rgba(212, 175, 55, 0.75);
+      box-shadow: -10px 0 35px rgba(0, 0, 0, 0.65);
     }
-    .curtain-valance {
+    #ritual-curtain.parting #curtain-left {
+      transform: translateX(-103%);
+    }
+    #ritual-curtain.parting #curtain-right {
+      transform: translateX(103%);
+    }
+    @keyframes waveFlow {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    @keyframes dolphinArcLeft {
+      0%, 100% { transform: translateY(0px) rotate(-6deg); }
+      50% { transform: translateY(-10px) rotate(4deg); }
+    }
+    @keyframes dolphinArcRight {
+      0%, 100% { transform: translateY(0px) rotate(6deg); }
+      50% { transform: translateY(-10px) rotate(-4deg); }
+    }
+    @keyframes bubbleRise {
+      0% { transform: translateY(20px) scale(0.7); opacity: 0; }
+      40% { opacity: 0.75; }
+      100% { transform: translateY(-140px) scale(1.15); opacity: 0; }
+    }
+    .dolphin-left {
+      animation: dolphinArcLeft 3.2s ease-in-out infinite;
+      transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .dolphin-right {
+      animation: dolphinArcRight 3.2s ease-in-out infinite;
+      transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    #ritual-curtain.parting .dolphin-left {
+      transform: translate(-36px, -28px) rotate(18deg) scale(1.12);
+    }
+    #ritual-curtain.parting .dolphin-right {
+      transform: translate(36px, -28px) rotate(-18deg) scale(1.12);
+    }
+    .ocean-wave-strip {
+      width: 200%;
+      animation: waveFlow 8s linear infinite;
+    }
+    .bubble-dot {
       position: absolute;
-      top: 0;
-      inset-x: 0;
-      height: 34px;
-      z-index: 2;
-      background: linear-gradient(180deg, #3A050B 0%, #5B0B15 80%, #D4AF37 100%);
-      border-bottom: 2px solid #F4E4B8;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
-      transition: transform 0.6s ease;
+      bottom: 12%;
+      border-radius: 9999px;
+      border: 1.5px solid rgba(244, 228, 184, 0.55);
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.6), rgba(212,175,55,0.1));
+      animation: bubbleRise 4.8s ease-in infinite;
+      pointer-events: none;
     }
-    #ritual-curtain.lifted .curtain-valance {
-      transform: translateY(-100%);
-    }
-    .helm-stage {
+    .pearl-shell-btn {
       position: relative;
-      z-index: 5;
+      width: 148px;
+      height: 148px;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 35% 30%, #FFF9EB 0%, #F4E4B8 45%, #C89D3C 100%);
+      border: 3px solid #FFFDF8;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 0 8px rgba(212, 175, 55, 0.22);
       display: flex;
       flex-direction: column;
       align-items: center;
-      text-align: center;
-      transition: opacity 0.45s ease, transform 0.45s ease;
-    }
-    #ritual-curtain.lifted .helm-stage {
-      opacity: 0;
-      transform: scale(0.85);
-    }
-    .helm-dial-ring {
-      position: relative;
-      width: 230px;
-      height: 230px;
-      border-radius: 9999px;
-      display: flex;
-      align-items: center;
       justify-content: center;
-      cursor: grab;
-      touch-action: none;
-      -webkit-user-select: none;
-      user-select: none;
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
     }
-    .helm-dial-ring:active {
-      cursor: grabbing;
+    .pearl-shell-btn:hover {
+      transform: scale(1.06);
+      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.7), 0 0 0 12px rgba(244, 228, 184, 0.28);
     }
-    #helm-wheel-rotator {
-      width: 210px;
-      height: 210px;
-      pointer-events: none;
-      will-change: transform;
-      filter: drop-shadow(0 16px 32px rgba(0, 0, 0, 0.75));
+    .pearl-shell-btn:active {
+      transform: scale(0.96);
+    }
+    .pearl-orb {
+      width: 34px;
+      height: 34px;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 32% 28%, #FFFFFF 0%, #FDF2D6 45%, #D4AF37 100%);
+      box-shadow: 0 4px 16px rgba(107, 15, 26, 0.35), 0 0 18px rgba(255, 255, 255, 0.9);
+      transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    #ritual-curtain.parting .pearl-orb {
+      transform: scale(4.5);
+      opacity: 0;
     }
 
     /* Storybook Editorial Hero Frame */
@@ -265,80 +292,77 @@
 </head>
 <body class="min-h-screen pb-16">
 
-  <!-- ==================== 1. INTERACTIVE SHIP'S HELM & SPLIT CURTAIN REVEAL ==================== -->
-  <div id="ritual-curtain">
-    <!-- Top Royal Valance -->
-    <div class="curtain-valance"></div>
+  <!-- ==================== 1. INTERACTIVE LEAPING DOLPHINS & OCEAN PEARL REVEAL ==================== -->
+  <div id="ritual-curtain" onclick="openOceanReveal()">
+    <!-- Left & Right Deep Ocean Curtains -->
+    <div id="curtain-left" class="ocean-curtain-half"></div>
+    <div id="curtain-right" class="ocean-curtain-half"></div>
 
-    <!-- Left & Right Heavy Pleated Velvet Curtains -->
-    <div id="curtain-left" class="curtain-half"></div>
-    <div id="curtain-right" class="curtain-half"></div>
+    <!-- Rising Sea Bubbles -->
+    <div class="bubble-dot w-3 h-3 left-[18%]" style="animation-delay:0s;"></div>
+    <div class="bubble-dot w-4 h-4 left-[32%]" style="animation-delay:1.4s;"></div>
+    <div class="bubble-dot w-2.5 h-2.5 left-[68%]" style="animation-delay:0.8s;"></div>
+    <div class="bubble-dot w-4 h-4 left-[82%]" style="animation-delay:2.1s;"></div>
 
-    <!-- Center Interactive Mechanical Ship's Helm -->
-    <div class="helm-stage max-w-md mx-auto px-6 space-y-5">
-      <div class="space-y-1 bg-crimson-dark/85 backdrop-blur-md px-5 py-3 rounded-2xl border border-gold/40 shadow-xl">
-        <div class="font-gurmukhi text-gold-light text-base sm:text-lg font-semibold">ੴ ਸਤਿ ਨਾਮੁ ਕਰਤਾ ਪੁਰਖੁ</div>
-        <div class="font-display text-xl sm:text-2xl text-white font-bold tracking-wider">BHANUPREET &amp; GARVITA</div>
-        <div class="text-[11px] uppercase tracking-[0.2em] text-gold-light/90">2nd &amp; 3rd April 2027 • Delhi NCR</div>
+    <!-- Animated Rolling Golden Ocean Waves Along Bottom -->
+    <div class="absolute bottom-0 inset-x-0 h-20 z-[3] overflow-hidden pointer-events-none">
+      <svg class="ocean-wave-strip h-full" viewBox="0 0 800 80" preserveAspectRatio="none">
+        <path d="M0,30 Q50,10 100,30 T200,30 T300,30 T400,30 T500,30 T600,30 T700,30 T800,30 L800,80 L0,80 Z" fill="rgba(212, 175, 55, 0.25)"/>
+        <path d="M0,46 Q50,26 100,46 T200,46 T300,46 T400,46 T500,46 T600,46 T700,46 T800,46 L800,80 L0,80 Z" fill="rgba(244, 228, 184, 0.32)"/>
+      </svg>
+    </div>
+
+    <!-- Center Interactive Scene: Twin Leaping Dolphins + Golden Ocean Pearl -->
+    <div class="relative z-10 max-w-md mx-auto px-6 text-center space-y-5">
+      <div class="space-y-1">
+        <div class="font-gurmukhi text-gold-light text-lg sm:text-xl font-semibold tracking-wide">ੴ ਸਤਿ ਨਾਮੁ ਕਰਤਾ ਪੁਰਖੁ</div>
+        <div class="font-gurmukhi text-2xl sm:text-3xl text-white font-bold">ਪਿਆਰ ਦੇ ਸਾਗਰ ਦਾ ਸਫ਼ਰ</div>
+        <p class="font-serif italic text-gold-light/90 text-lg sm:text-xl">Two souls leaping into a boundless ocean of love</p>
       </div>
 
-      <!-- Tactile Rotatable Brass & Teak Ship's Wheel -->
-      <div id="helm-wheel-zone" class="helm-dial-ring mx-auto" aria-label="Rotate the ship wheel to open the curtains">
-        <!-- Outer Dashed Guide Ring -->
-        <div class="absolute inset-0 rounded-full border-2 border-dashed border-gold/60 animate-spin-slow pointer-events-none"></div>
-
-        <!-- Rotating Ship's Helm SVG -->
-        <svg id="helm-wheel-rotator" viewBox="0 0 200 200" fill="none">
+      <!-- Twin Dolphins Leaping Around the Glowing Golden Pearl Button -->
+      <div class="relative flex items-center justify-center py-2">
+        <!-- Left Leaping Dolphin SVG -->
+        <svg class="dolphin-left w-20 h-20 sm:w-24 sm:h-24 text-gold-light drop-shadow-lg -mr-3" viewBox="0 0 100 100" fill="none">
+          <path d="M18 72 C22 44, 46 24, 74 32 C64 38, 60 44, 62 50 C52 46, 40 52, 34 66 L26 78 L24 68 Z" fill="url(#dolphinGradL)" stroke="#FFF8E7" stroke-width="1.5"/>
+          <path d="M46 28 L52 16 L58 29" fill="#D4AF37"/>
+          <circle cx="64" cy="36" r="2" fill="#3F070E"/>
           <defs>
-            <radialGradient id="brassGrad" cx="35%" cy="35%" r="70%">
-              <stop offset="0%" stop-color="#FFF2CC"/>
-              <stop offset="50%" stop-color="#D4AF37"/>
-              <stop offset="100%" stop-color="#7A5812"/>
-            </radialGradient>
-            <radialGradient id="teakGrad" cx="35%" cy="35%" r="70%">
-              <stop offset="0%" stop-color="#8B4513"/>
-              <stop offset="60%" stop-color="#5C2A0C"/>
-              <stop offset="100%" stop-color="#361604"/>
-            </radialGradient>
+            <linearGradient id="dolphinGradL" x1="18" y1="72" x2="74" y2="32" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#7DD3FC"/>
+              <stop offset="55%" stop-color="#F4E4B8"/>
+              <stop offset="100%" stop-color="#D4AF37"/>
+            </linearGradient>
           </defs>
+        </svg>
 
-          <!-- 8 Spoke Handles Extending Beyond Rim -->
-          <g stroke="url(#teakGrad)" stroke-width="9" stroke-linecap="round">
-            <line x1="100" y1="10" x2="100" y2="190"/>
-            <line x1="10" y1="100" x2="190" y2="100"/>
-            <line x1="36" y1="36" x2="164" y2="164"/>
-            <line x1="164" y1="36" x2="36" y2="164"/>
+        <!-- Center Glowing Pearl Button (Single Effortless Tap) -->
+        <button type="button" onclick="event.stopPropagation(); openOceanReveal();" class="pearl-shell-btn z-10" aria-label="Tap Pearl to Open Invitation">
+          <div class="pearl-orb mb-2"></div>
+          <span class="font-display text-[11px] font-bold text-crimson-dark tracking-widest uppercase">Tap Pearl</span>
+          <span class="text-[9px] text-amber-900 font-semibold mt-0.5">To Enter</span>
+        </button>
+
+        <!-- Right Leaping Dolphin SVG (Mirrored) -->
+        <svg class="dolphin-right w-20 h-20 sm:w-24 sm:h-24 text-gold-light drop-shadow-lg -ml-3" viewBox="0 0 100 100" fill="none">
+          <g transform="translate(100,0) scale(-1,1)">
+            <path d="M18 72 C22 44, 46 24, 74 32 C64 38, 60 44, 62 50 C52 46, 40 52, 34 66 L26 78 L24 68 Z" fill="url(#dolphinGradR)" stroke="#FFF8E7" stroke-width="1.5"/>
+            <path d="M46 28 L52 16 L58 29" fill="#D4AF37"/>
+            <circle cx="64" cy="36" r="2" fill="#3F070E"/>
           </g>
-          <!-- Brass Handle Tips -->
-          <g fill="url(#brassGrad)">
-            <circle cx="100" cy="10" r="6"/><circle cx="100" cy="190" r="6"/>
-            <circle cx="10" cy="100" r="6"/><circle cx="190" cy="100" r="6"/>
-            <circle cx="36" cy="36" r="6"/><circle cx="164" cy="164" r="6"/>
-            <circle cx="164" cy="36" r="6"/><circle cx="36" cy="164" r="6"/>
-          </g>
-
-          <!-- Main Wooden Wheel Rim -->
-          <circle cx="100" cy="100" r="66" stroke="url(#teakGrad)" stroke-width="16"/>
-          <circle cx="100" cy="100" r="73" stroke="url(#brassGrad)" stroke-width="2.5"/>
-          <circle cx="100" cy="100" r="59" stroke="url(#brassGrad)" stroke-width="2.5"/>
-
-          <!-- Inner Brass Gear Ring -->
-          <circle cx="100" cy="100" r="30" fill="url(#teakGrad)" stroke="url(#brassGrad)" stroke-width="4"/>
-          <!-- Center Hub Emblem -->
-          <circle cx="100" cy="100" r="18" fill="url(#brassGrad)" stroke="#3F070E" stroke-width="2"/>
-          <text x="100" y="104" text-anchor="middle" fill="#3F070E" font-family="serif" font-weight="bold" font-size="11">B&amp;G</text>
+          <defs>
+            <linearGradient id="dolphinGradR" x1="18" y1="72" x2="74" y2="32" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#7DD3FC"/>
+              <stop offset="55%" stop-color="#F4E4B8"/>
+              <stop offset="100%" stop-color="#D4AF37"/>
+            </linearGradient>
+          </defs>
         </svg>
       </div>
 
-      <!-- Live Progress & Instruction Pill -->
-      <div class="bg-crimson-dark/90 backdrop-blur-md px-5 py-2.5 rounded-full border border-gold/50 shadow-lg inline-flex flex-col items-center">
-        <div class="flex items-center gap-2 text-xs font-bold text-gold-light tracking-wide">
-          <i data-lucide="rotate-cw" class="w-4 h-4 text-gold"></i>
-          <span id="helm-instruction-text">Rotate the Wheel to Part the Curtains</span>
-        </div>
-        <div class="w-40 h-1.5 bg-black/50 rounded-full overflow-hidden mt-1.5">
-          <div id="helm-progress-bar" class="h-full bg-gradient-to-r from-gold to-gold-light w-0 transition-all duration-75"></div>
-        </div>
+      <div class="space-y-1">
+        <div class="font-display text-xl sm:text-2xl text-white font-bold tracking-wider">BHANUPREET &amp; GARVITA</div>
+        <div class="text-xs uppercase tracking-[0.22em] text-gold-light/90">2nd &amp; 3rd April 2027 • Delhi NCR</div>
       </div>
     </div>
   </div>
@@ -1294,164 +1318,19 @@
     }
 
     // ==================== 1. SHAGUN RITUAL CURTAIN & BILINGUAL MENU ====================
-    // Mechanical Ship's Wheel + Live Split Curtain Controller with Gear Haptics & Sound
-    let wheelTotalDeg = 0;
-    let lastGearNotch = 0;
-    let isDraggingWheel = false;
-    let lastPointerAngle = 0;
-    let curtainUnlocked = false;
-    let dragMoved = false;
-
-    function triggerGearHapticAndClick() {
-      // Haptic micro-pulse on supported phones
-      if (navigator.vibrate) {
-        try { navigator.vibrate(14); } catch (e) {}
-      }
-      // Subtle mechanical brass gear ratchet click via Web Audio
-      try {
-        const AC = window.AudioContext || window.webkitAudioContext;
-        if (!audioCtx) audioCtx = new AC();
-        if (audioCtx.state === 'suspended') audioCtx.resume();
-        const now = audioCtx.currentTime;
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = 'triangle';
-        osc.frequency.setValueAtTime(520, now);
-        osc.frequency.exponentialRampToValueAtTime(140, now + 0.028);
-        gain.gain.setValueAtTime(0.09, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.032);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start(now);
-        osc.stop(now + 0.035);
-      } catch (e) {}
-    }
-
-    function applyWheelAndCurtainState(deg, smooth = false) {
-      const clampedDeg = Math.max(0, Math.min(360, deg));
-      wheelTotalDeg = clampedDeg;
-      const progress = clampedDeg / 360; // 0 = closed, 1 = fully open
-
-      const wheelEl = document.getElementById('helm-wheel-rotator');
-      const leftCurtain = document.getElementById('curtain-left');
-      const rightCurtain = document.getElementById('curtain-right');
-      const bar = document.getElementById('helm-progress-bar');
-      const label = document.getElementById('helm-instruction-text');
-
-      if (!wheelEl || !leftCurtain || !rightCurtain) return;
-
-      const trans = smooth ? 'transform 0.65s cubic-bezier(0.22, 1, 0.36, 1)' : 'none';
-      wheelEl.style.transition = trans;
-      leftCurtain.style.transition = trans;
-      rightCurtain.style.transition = trans;
-
-      wheelEl.style.transform = `rotate(${clampedDeg}deg)`;
-      leftCurtain.style.transform = `translateX(${-progress * 102}%)`;
-      rightCurtain.style.transform = `translateX(${progress * 102}%)`;
-
-      if (bar) bar.style.width = `${Math.round(progress * 100)}%`;
-      if (label && !curtainUnlocked) {
-        label.textContent = progress > 0.05
-          ? `Opening Curtains... ${Math.round(progress * 100)}%`
-          : 'Rotate the Wheel to Part the Curtains';
-      }
-
-      // Trigger haptic & mechanical gear click every 18 degrees of rotation
-      const notch = Math.floor(clampedDeg / 18);
-      if (notch !== lastGearNotch) {
-        lastGearNotch = notch;
-        triggerGearHapticAndClick();
-      }
-
-      // Complete opening once turned past 78% (280 degrees)
-      if (!curtainUnlocked && clampedDeg >= 280) {
-        completeCurtainOpen();
-      }
-    }
-
-    function completeCurtainOpen() {
-      if (curtainUnlocked) return;
-      curtainUnlocked = true;
-      isDraggingWheel = false;
-      applyWheelAndCurtainState(360, true);
-      if (navigator.vibrate) {
-        try { navigator.vibrate([25, 40, 35]); } catch (e) {}
-      }
-      setTimeout(() => {
-        document.getElementById('ritual-curtain')?.classList.add('lifted');
-        selectPlaylistTrack('kirtan', true);
-      }, 520);
-    }
-
-    function initHelmWheelController() {
-      const zone = document.getElementById('helm-wheel-zone');
+    let oceanOpened = false;
+    function openOceanReveal() {
+      if (oceanOpened) return;
+      oceanOpened = true;
       const curtain = document.getElementById('ritual-curtain');
-      if (!zone || !curtain) return;
-
-      const getAngleFromCenter = (clientX, clientY) => {
-        const rect = zone.getBoundingClientRect();
-        const cx = rect.left + rect.width / 2;
-        const cy = rect.top + rect.height / 2;
-        return Math.atan2(clientY - cy, clientX - cx) * (180 / Math.PI);
-      };
-
-      const onDown = (clientX, clientY) => {
-        if (curtainUnlocked) return;
-        isDraggingWheel = true;
-        dragMoved = false;
-        lastPointerAngle = getAngleFromCenter(clientX, clientY);
-        triggerGearHapticAndClick();
-      };
-
-      const onMove = (clientX, clientY) => {
-        if (!isDraggingWheel || curtainUnlocked) return;
-        const currentAngle = getAngleFromCenter(clientX, clientY);
-        let delta = currentAngle - lastPointerAngle;
-        if (delta > 180) delta -= 360;
-        if (delta < -180) delta += 360;
-        if (Math.abs(delta) > 1.2) dragMoved = true;
-        lastPointerAngle = currentAngle;
-        applyWheelAndCurtainState(wheelTotalDeg + delta, false);
-      };
-
-      const onUp = () => {
-        if (!isDraggingWheel) return;
-        isDraggingWheel = false;
-        // Quick tap fallback: if user taps without dragging, smoothly spin open
-        if (!dragMoved && !curtainUnlocked) {
-          completeCurtainOpen();
-        }
-      };
-
-      // Native Touch Events for rock-solid Android & iOS tracking
-      zone.addEventListener('touchstart', e => {
-        if (e.touches.length > 0) {
-          e.preventDefault();
-          onDown(e.touches[0].clientX, e.touches[0].clientY);
-        }
-      }, { passive: false });
-
-      window.addEventListener('touchmove', e => {
-        if (!isDraggingWheel || curtainUnlocked) return;
-        if (e.touches.length > 0) {
-          e.preventDefault();
-          onMove(e.touches[0].clientX, e.touches[0].clientY);
-        }
-      }, { passive: false });
-
-      window.addEventListener('touchend', onUp);
-      window.addEventListener('touchcancel', onUp);
-
-      // Native Mouse Events for desktop browsers
-      zone.addEventListener('mousedown', e => {
-        e.preventDefault();
-        onDown(e.clientX, e.clientY);
-      });
-      window.addEventListener('mousemove', e => {
-        if (!isDraggingWheel || curtainUnlocked) return;
-        onMove(e.clientX, e.clientY);
-      });
-      window.addEventListener('mouseup', onUp);
+      if (navigator.vibrate) {
+        try { navigator.vibrate([20, 35, 30]); } catch (e) {}
+      }
+      curtain?.classList.add('parting');
+      setTimeout(() => {
+        curtain?.classList.add('lifted');
+        selectPlaylistTrack('kirtan', true);
+      }, 650);
     }
 
     function toggleEditorialMenu(open) {
@@ -1489,7 +1368,6 @@
         btn.classList.toggle('text-crimson', !active);
       });
       lucide.createIcons();
-      initHelmWheelController();
     }
 
     // ==================== 2. DUAL COUNTDOWNS & SACRED GOLDEN BELL ====================
