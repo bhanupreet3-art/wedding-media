@@ -128,21 +128,24 @@
     }
     .helm-dial-ring {
       position: relative;
-      width: 210px;
-      height: 210px;
+      width: 230px;
+      height: 230px;
       border-radius: 9999px;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: grab;
       touch-action: none;
+      -webkit-user-select: none;
+      user-select: none;
     }
     .helm-dial-ring:active {
       cursor: grabbing;
     }
     #helm-wheel-rotator {
-      width: 196px;
-      height: 196px;
+      width: 210px;
+      height: 210px;
+      pointer-events: none;
       will-change: transform;
       filter: drop-shadow(0 16px 32px rgba(0, 0, 0, 0.75));
     }
@@ -1382,7 +1385,8 @@
 
     function initHelmWheelController() {
       const zone = document.getElementById('helm-wheel-zone');
-      if (!zone) return;
+      const curtain = document.getElementById('ritual-curtain');
+      if (!zone || !curtain) return;
 
       const getAngleFromCenter = (clientX, clientY) => {
         const rect = zone.getBoundingClientRect();
@@ -1396,6 +1400,7 @@
         isDraggingWheel = true;
         dragMoved = false;
         lastPointerAngle = getAngleFromCenter(clientX, clientY);
+        triggerGearHapticAndClick();
       };
 
       const onMove = (clientX, clientY) => {
@@ -1404,7 +1409,7 @@
         let delta = currentAngle - lastPointerAngle;
         if (delta > 180) delta -= 360;
         if (delta < -180) delta += 360;
-        if (Math.abs(delta) > 1.5) dragMoved = true;
+        if (Math.abs(delta) > 1.2) dragMoved = true;
         lastPointerAngle = currentAngle;
         applyWheelAndCurtainState(wheelTotalDeg + delta, false);
       };
@@ -1412,19 +1417,41 @@
       const onUp = () => {
         if (!isDraggingWheel) return;
         isDraggingWheel = false;
-        // Accessibility fallback: if guest just tapped without dragging, smoothly turn the wheel open
+        // Quick tap fallback: if user taps without dragging, smoothly spin open
         if (!dragMoved && !curtainUnlocked) {
           completeCurtainOpen();
         }
       };
 
-      zone.addEventListener('pointerdown', e => {
-        zone.setPointerCapture?.(e.pointerId);
+      // Native Touch Events for rock-solid Android & iOS tracking
+      zone.addEventListener('touchstart', e => {
+        if (e.touches.length > 0) {
+          e.preventDefault();
+          onDown(e.touches[0].clientX, e.touches[0].clientY);
+        }
+      }, { passive: false });
+
+      window.addEventListener('touchmove', e => {
+        if (!isDraggingWheel || curtainUnlocked) return;
+        if (e.touches.length > 0) {
+          e.preventDefault();
+          onMove(e.touches[0].clientX, e.touches[0].clientY);
+        }
+      }, { passive: false });
+
+      window.addEventListener('touchend', onUp);
+      window.addEventListener('touchcancel', onUp);
+
+      // Native Mouse Events for desktop browsers
+      zone.addEventListener('mousedown', e => {
+        e.preventDefault();
         onDown(e.clientX, e.clientY);
       });
-      zone.addEventListener('pointermove', e => onMove(e.clientX, e.clientY));
-      zone.addEventListener('pointerup', onUp);
-      zone.addEventListener('pointercancel', onUp);
+      window.addEventListener('mousemove', e => {
+        if (!isDraggingWheel || curtainUnlocked) return;
+        onMove(e.clientX, e.clientY);
+      });
+      window.addEventListener('mouseup', onUp);
     }
 
     function toggleEditorialMenu(open) {
