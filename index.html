@@ -1,0 +1,2115 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#6B0F1A" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>Bhanupreet & Garvita | Anand Karaj & Wedding Celebrations • April 2–3, 2027</title>
+
+  <!-- Editorial & Gurmukhi Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Noto+Sans+Gurmukhi:wght@400;600;700&family=Caveat:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            crimson: { DEFAULT: '#6B0F1A', dark: '#3F070E', light: '#8F1726' },
+            gold: { DEFAULT: '#C89D3C', light: '#F4E4B8', dark: '#8C6818' },
+            parchment: { DEFAULT: '#FBF6EC', warm: '#F3E9D6', card: '#FFFDF8' }
+          },
+          fontFamily: {
+            display: ['"Cinzel Decorative"', 'serif'],
+            serif: ['"Cormorant Garamond"', 'serif'],
+            gurmukhi: ['"Noto Sans Gurmukhi"', 'sans-serif'],
+            hand: ['"Caveat"', 'cursive'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Icons, QR & Firebase -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      background-color: #FBF6EC;
+      color: #2B1710;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(200, 157, 60, 0.14), transparent 55%),
+        radial-gradient(rgba(107, 15, 26, 0.06) 1px, transparent 1px);
+      background-size: 100% 100%, 26px 26px;
+    }
+
+    /* 1. Interactive Royal Ship Voyage Opening Curtain */
+    #ritual-curtain {
+      position: fixed;
+      inset: 0;
+      z-index: 95;
+      background: radial-gradient(circle at 50% 30%, #102A43 0%, #2B0912 65%, #3F070E 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      transition: opacity 1.1s cubic-bezier(0.22, 1, 0.36, 1), visibility 1.1s ease;
+    }
+    #ritual-curtain.lifted {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    @keyframes shipBob {
+      0%, 100% { transform: translateY(0px) rotate(-1.5deg); }
+      50% { transform: translateY(-6px) rotate(1.5deg); }
+    }
+    @keyframes waveSlide {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .ship-float {
+      animation: shipBob 3.6s ease-in-out infinite;
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #ritual-curtain.sailing .ship-float {
+      transform: translateX(140px) translateY(-10px) scale(1.08);
+    }
+    .wave-track {
+      width: 200%;
+      animation: waveSlide 9s linear infinite;
+    }
+    .helm-btn {
+      position: relative;
+      width: 132px;
+      height: 132px;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 35% 30%, #F7E8BF 0%, #D4AF37 68%, #8C6818 100%);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65), 0 0 0 6px rgba(212, 175, 55, 0.22);
+      border: 3px solid #FFF8E7;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.35s ease;
+    }
+    .helm-btn:hover { transform: scale(1.07); }
+    .helm-wheel-svg {
+      transition: transform 0.95s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    #ritual-curtain.sailing .helm-wheel-svg {
+      transform: rotate(270deg) scale(1.15);
+    }
+
+    /* Storybook Editorial Hero Frame */
+    .storybook-hero {
+      background: linear-gradient(180deg, #FFFDF8 0%, #FBF3E4 58%, #F4E5CA 100%);
+      border: 1px solid rgba(200, 157, 60, 0.55);
+      box-shadow: 0 24px 60px -15px rgba(63, 7, 14, 0.16);
+    }
+    .couple-portrait-arch {
+      position: relative;
+      border-radius: 9999px;
+      background: radial-gradient(circle at center, #FFFFFF 60%, #FBF6EC 88%, #EFE0C4 100%);
+      box-shadow: 0 0 0 5px #FFFDF8, 0 0 0 8px #C89D3C, 0 20px 45px -10px rgba(107, 15, 26, 0.32);
+      overflow: hidden;
+    }
+    .couple-portrait-arch img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+      border-radius: 9999px;
+      mix-blend-mode: multiply;
+      -webkit-mask-image: radial-gradient(circle, #000 66%, transparent 98%);
+      mask-image: radial-gradient(circle, #000 66%, transparent 98%);
+    }
+
+    /* Animated Ceremony Illustration Frame (Subtle Ken Burns + Floating Particles) */
+    .ceremony-art-frame {
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid rgba(200, 157, 60, 0.4);
+    }
+    @keyframes kenBurnsSlow {
+      0% { transform: scale(1) translate(0, 0); }
+      50% { transform: scale(1.07) translate(-1%, -1%); }
+      100% { transform: scale(1) translate(0, 0); }
+    }
+    .ceremony-art-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      animation: kenBurnsSlow 14s ease-in-out infinite;
+    }
+    @keyframes driftDown {
+      0% { transform: translateY(-10px) rotate(0deg); opacity: 0; }
+      25% { opacity: 0.95; }
+      100% { transform: translateY(180px) rotate(160deg); opacity: 0; }
+    }
+    .floating-mote {
+      position: absolute;
+      top: -8px;
+      pointer-events: none;
+      font-size: 14px;
+      animation: driftDown 5.5s linear infinite;
+    }
+
+    /* Illustrated Storybook Cards & Sacred Bell Animation */
+    .editorial-card {
+      background: #FFFDF8;
+      border: 1px solid rgba(200, 157, 60, 0.45);
+      box-shadow: 0 12px 30px -8px rgba(63, 7, 14, 0.09);
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+    .editorial-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px -10px rgba(107, 15, 26, 0.16);
+    }
+    @keyframes swingBell {
+      0% { transform: rotate(0deg); }
+      15% { transform: rotate(18deg); }
+      30% { transform: rotate(-16deg); }
+      45% { transform: rotate(12deg); }
+      60% { transform: rotate(-9deg); }
+      75% { transform: rotate(5deg); }
+      100% { transform: rotate(0deg); }
+    }
+    .bell-ringing {
+      transform-origin: top center;
+      animation: swingBell 1.4s ease-in-out;
+    }
+    @keyframes floatPetal {
+      0% { transform: translateY(0) rotate(0deg) scale(1); opacity: 1; }
+      100% { transform: translateY(-90px) rotate(140deg) scale(0.4); opacity: 0; }
+    }
+    .petal-burst {
+      position: absolute;
+      pointer-events: none;
+      animation: floatPetal 1.4s ease-out forwards;
+    }
+
+    /* Polaroid Gallery */
+    .polaroid-frame {
+      background: #FFFFFF;
+      padding: 10px 10px 28px 10px;
+      border-radius: 4px;
+      border: 1px solid rgba(200, 157, 60, 0.4);
+      box-shadow: 0 10px 24px rgba(43, 23, 16, 0.12);
+      transition: transform 0.3s ease;
+    }
+    .polaroid-frame:hover { transform: scale(1.04) rotate(0deg) !important; z-index: 10; }
+
+    /* Glass Pill Nav & Fullscreen Slide Drawer */
+    .glass-pill {
+      background: rgba(255, 253, 248, 0.9);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(200, 157, 60, 0.5);
+      box-shadow: 0 10px 30px rgba(63, 7, 14, 0.12);
+    }
+    @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    .animate-spin-slow { animation: spinSlow 45s linear infinite; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="min-h-screen pb-16">
+
+  <!-- ==================== 1. INTERACTIVE ROYAL SHIP VOYAGE OPENING ==================== -->
+  <div id="ritual-curtain">
+    <!-- Twinkling Starfield Backdrop -->
+    <div class="absolute inset-0 pointer-events-none opacity-60" style="background-image: radial-gradient(#F4E4B8 1px, transparent 1px), radial-gradient(#D4AF37 1.2px, transparent 1.2px); background-size: 48px 48px, 76px 76px; background-position: 0 0, 24px 36px;"></div>
+
+    <div class="relative z-10 max-w-md mx-auto px-6 text-center space-y-5">
+      <div class="font-gurmukhi text-gold-light text-lg sm:text-xl font-semibold tracking-wide">ੴ ਸਤਿ ਨਾਮੁ ਕਰਤਾ ਪੁਰਖੁ</div>
+      <div class="space-y-1">
+        <div class="font-gurmukhi text-2xl sm:text-3xl text-white font-bold">ਪਿਆਰ ਦੇ ਸਫ਼ਰ ਦੀ ਸ਼ੁਰੂਆਤ</div>
+        <p class="font-serif italic text-gold-light/90 text-lg sm:text-xl">Two hearts setting sail on a lifelong voyage</p>
+      </div>
+
+      <!-- Animated Royal Ship & Shimmering Sea Waves -->
+      <div class="relative mx-auto w-72 h-28 overflow-hidden rounded-2xl border border-gold/30 bg-gradient-to-b from-slate-900/60 to-crimson-dark/80 shadow-inner">
+        <!-- Crescent Moon & Lighthouse Glow -->
+        <div class="absolute top-3 right-6 w-6 h-6 rounded-full bg-gold-light/90 shadow-[0_0_20px_#F4E4B8]"></div>
+
+        <!-- Gliding Ship Illustration -->
+        <div class="ship-float relative z-10 flex justify-center pt-3">
+          <svg class="w-40 h-16" viewBox="0 0 220 90" fill="none">
+            <!-- Hull -->
+            <path d="M22 56 L192 56 L174 76 L38 76 Z" fill="#6B0F1A" stroke="#F4E4B8" stroke-width="2"/>
+            <path d="M28 62 L186 62" stroke="#D4AF37" stroke-width="2"/>
+            <!-- Superstructure / Bridge -->
+            <rect x="44" y="40" width="34" height="16" rx="2" fill="#FFFDF8" stroke="#D4AF37" stroke-width="1.5"/>
+            <rect x="52" y="31" width="18" height="9" rx="1.5" fill="#F4E4B8"/>
+            <rect x="57" y="22" width="6" height="9" fill="#6B0F1A"/>
+            <!-- Deck Lights -->
+            <circle cx="94" cy="49" r="2.5" fill="#F4E4B8"/>
+            <circle cx="114" cy="49" r="2.5" fill="#F4E4B8"/>
+            <circle cx="134" cy="49" r="2.5" fill="#F4E4B8"/>
+            <circle cx="154" cy="49" r="2.5" fill="#F4E4B8"/>
+            <!-- Bow Mast & Pennant -->
+            <line x1="168" y1="56" x2="168" y2="28" stroke="#F4E4B8" stroke-width="2"/>
+            <polygon points="168,28 184,33 168,38" fill="#D4AF37"/>
+          </svg>
+        </div>
+
+        <!-- Animated Rolling Golden Waves -->
+        <div class="absolute bottom-0 inset-x-0 h-8 overflow-hidden">
+          <svg class="wave-track h-full" viewBox="0 0 400 32" preserveAspectRatio="none">
+            <path d="M0,12 Q25,4 50,12 T100,12 T150,12 T200,12 T250,12 T300,12 T350,12 T400,12 L400,32 L0,32 Z" fill="rgba(212, 175, 55, 0.35)"/>
+            <path d="M0,18 Q25,10 50,18 T100,18 T150,18 T200,18 T250,18 T300,18 T350,18 T400,18 L400,32 L0,32 Z" fill="rgba(244, 228, 184, 0.45)"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Interactive Golden Ship Helm Button -->
+      <div class="flex justify-center pt-1">
+        <button id="shagun-thali-btn" onclick="beginCelebrationRitual()" class="helm-btn" aria-label="Turn Ship Helm to Open Invitation">
+          <svg class="helm-wheel-svg w-14 h-14 text-crimson-dark mb-1" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+            <circle cx="32" cy="32" r="16"/>
+            <circle cx="32" cy="32" r="5" fill="currentColor"/>
+            <line x1="32" y1="6" x2="32" y2="58"/>
+            <line x1="6" y1="32" x2="58" y2="32"/>
+            <line x1="13.5" y1="13.5" x2="50.5" y2="50.5"/>
+            <line x1="50.5" y1="13.5" x2="13.5" y2="50.5"/>
+          </svg>
+          <span class="font-display text-[10px] font-bold text-crimson-dark tracking-widest uppercase">Set Sail</span>
+        </button>
+      </div>
+
+      <div class="space-y-1">
+        <div class="font-display text-xl sm:text-2xl text-white font-bold tracking-wider">BHANUPREET &amp; GARVITA</div>
+        <div class="text-xs uppercase tracking-[0.22em] text-gold-light/85">2nd &amp; 3rd April 2027 • Delhi NCR</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Live Announcement Ribbon -->
+  <div id="top-announcement" class="bg-crimson-dark text-gold-light text-xs py-2 px-4 text-center font-medium tracking-wide border-b border-gold/30">
+    ✨ Welcome to Bhanupreet & Garvita's Wedding App! Kindly submit your RSVP & hotel room needs by March 1, 2027 ✨
+  </div>
+
+  <!-- ==================== 2. MINIMALIST FLOATING PILL HEADER + FULLSCREEN BILINGUAL MENU ==================== -->
+  <header class="sticky top-2.5 z-40 px-3 sm:px-6">
+    <div class="max-w-5xl mx-auto glass-pill rounded-full px-4 h-14 flex items-center justify-between gap-2">
+      <a href="#sec-invite" onclick="showMainStoryView()" class="flex items-center gap-2.5 text-left shrink-0">
+        <div class="w-9 h-9 rounded-full bg-crimson text-gold-light flex items-center justify-center font-display font-bold text-xs border border-gold">B&amp;G</div>
+        <div>
+          <div class="font-display font-bold text-crimson text-xs sm:text-sm leading-tight">Bhanupreet &amp; Garvita</div>
+          <div id="header-date-city" class="text-[10px] text-amber-800 font-medium">April 2–3, 2027 • NCR</div>
+        </div>
+      </a>
+
+      <!-- Quick Desktop Section Anchors -->
+      <nav class="hidden lg:flex items-center gap-5 text-xs font-semibold text-crimson">
+        <a href="#sec-invite" onclick="showMainStoryView()" class="hover:text-gold-dark transition">ਨਿਮੰਤਰਣ • Invitation</a>
+        <a href="#sec-days" onclick="showMainStoryView()" class="hover:text-gold-dark transition">ਦੋ ਦਿਨ • Celebrations</a>
+        <a href="#sec-anand" onclick="showMainStoryView()" class="hover:text-gold-dark transition">ਆਨੰਦ ਕਾਰਜ • Wedding</a>
+        <a href="#sec-venues" onclick="showMainStoryView()" class="hover:text-gold-dark transition">ਸਥਾਨ • Venues</a>
+        <a href="#sec-gallery" onclick="showMainStoryView()" class="hover:text-gold-dark transition">ਯਾਦਾਂ • Gallery</a>
+        <a href="#sec-rsvp" onclick="showMainStoryView()" class="hover:text-gold-dark transition">RSVP &amp; QR</a>
+      </nav>
+
+      <div class="flex items-center gap-1.5">
+        <button onclick="toggleMusicDrawer()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-parchment-warm border border-gold/50 text-crimson text-xs font-semibold hover:bg-gold-light/40 transition">
+          <i id="header-music-icon" data-lucide="music" class="w-3.5 h-3.5 text-gold-dark"></i>
+          <span id="header-track-name" class="max-w-[76px] truncate hidden sm:inline">Mool Mantar</span>
+        </button>
+
+        <button onclick="openAdminView()" class="flex items-center gap-1 px-3 py-1.5 rounded-full bg-crimson text-gold-light text-xs font-semibold shadow hover:bg-crimson-dark transition">
+          <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+          <span>Admin</span>
+        </button>
+
+        <button onclick="toggleEditorialMenu(true)" class="flex items-center gap-1 px-3 py-1.5 rounded-full border border-crimson/30 bg-white text-crimson text-xs font-bold hover:bg-crimson hover:text-white transition">
+          <span>Menu</span>
+          <i data-lucide="menu" class="w-3.5 h-3.5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Collapsible Event-Specific Soundscape Player -->
+    <div id="music-drawer" class="hidden max-w-md mx-auto mt-2 glass-pill rounded-3xl p-4 space-y-3 border border-gold">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-full bg-crimson text-gold flex items-center justify-center"><i data-lucide="disc-3" class="w-4 h-4 animate-spin-slow"></i></div>
+          <div>
+            <div class="text-[10px] uppercase tracking-widest text-gold-dark font-bold">Wedding Soundscape</div>
+            <div id="player-now-playing" class="text-xs font-bold text-crimson">Mool Mantar • Sacred Kirtan</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button onclick="togglePlayPauseAudio()" class="px-3.5 py-1.5 rounded-full bg-crimson text-white text-xs font-bold flex items-center gap-1">
+            <i id="player-play-icon" data-lucide="play" class="w-3.5 h-3.5"></i> <span id="player-play-text">Play</span>
+          </button>
+          <button onclick="toggleMusicDrawer()" class="p-1.5 text-stone-400 hover:text-crimson"><i data-lucide="x" class="w-4 h-4"></i></button>
+        </div>
+      </div>
+      <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1" id="playlist-pills"></div>
+    </div>
+  </header>
+
+  <!-- Fullscreen Bilingual Editorial Drawer Overlay -->
+  <div id="editorial-menu-overlay" class="hidden fixed inset-0 z-50 bg-crimson-dark/95 backdrop-blur-md text-parchment flex flex-col justify-between p-6 sm:p-12">
+    <div class="flex items-center justify-between max-w-4xl mx-auto w-full">
+      <div class="font-gurmukhi text-gold-light text-lg font-bold">ਭਾਨੂਪ੍ਰੀਤ &amp; ਗਰਵਿਤਾ</div>
+      <button onclick="toggleEditorialMenu(false)" class="px-4 py-2 rounded-full border border-gold/50 text-gold-light text-xs font-bold flex items-center gap-1.5 hover:bg-gold hover:text-crimson-dark transition">
+        <span>Close</span> <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+    </div>
+
+    <div class="max-w-2xl mx-auto w-full space-y-5 text-center my-auto">
+      <a href="#sec-invite" onclick="navigateEditorialSection('sec-invite')" class="block group">
+        <div class="font-gurmukhi text-gold-light text-sm opacity-80">ਨਿਮੰਤਰਣ</div>
+        <div class="font-display text-2xl sm:text-4xl text-white group-hover:text-gold transition">The Invitation</div>
+      </a>
+      <a href="#sec-days" onclick="navigateEditorialSection('sec-days')" class="block group">
+        <div class="font-gurmukhi text-gold-light text-sm opacity-80">ਦੋ ਦਿਨ, ਖੁਸ਼ੀਆਂ ਦੇ</div>
+        <div class="font-display text-2xl sm:text-4xl text-white group-hover:text-gold transition">April 2 &amp; April 3 Schedule</div>
+      </a>
+      <a href="#sec-anand" onclick="navigateEditorialSection('sec-anand')" class="block group">
+        <div class="font-gurmukhi text-gold-light text-sm opacity-80">ਆਨੰਦ ਕਾਰਜ</div>
+        <div class="font-display text-2xl sm:text-4xl text-white group-hover:text-gold transition">The Sacred Anand Karaj</div>
+      </a>
+      <a href="#sec-venues" onclick="navigateEditorialSection('sec-venues')" class="block group">
+        <div class="font-gurmukhi text-gold-light text-sm opacity-80">ਸਥਾਨ</div>
+        <div class="font-display text-2xl sm:text-4xl text-white group-hover:text-gold transition">The Venues</div>
+      </a>
+      <a href="#sec-gallery" onclick="navigateEditorialSection('sec-gallery')" class="block group">
+        <div class="font-gurmukhi text-gold-light text-sm opacity-80">ਯਾਦਾਂ ਅਤੇ ਸ਼ਗਨ</div>
+        <div class="font-display text-2xl sm:text-4xl text-white group-hover:text-gold transition">AI Photos, Polaroids &amp; Shagun</div>
+      </a>
+      <a href="#sec-rsvp" onclick="navigateEditorialSection('sec-rsvp')" class="block group">
+        <div class="font-gurmukhi text-gold-light text-sm opacity-80">ਹਾਜ਼ਰੀ ਅਤੇ ਪਾਸ</div>
+        <div class="font-display text-2xl sm:text-4xl text-white group-hover:text-gold transition">RSVP &amp; VIP QR Pass</div>
+      </a>
+    </div>
+
+    <div class="text-center text-xs text-gold-light/70 tracking-widest uppercase">April 2–3, 2027 • Gurugram &amp; Delhi NCR</div>
+  </div>
+
+  <!-- ==================== MAIN SCROLLING STORYBOOK EXPERIENCE ==================== -->
+  <main id="main-story-view" class="max-w-4xl mx-auto px-4 pt-5 space-y-14">
+
+    <!-- SECTION 1: ILLUSTRATED STORYBOOK HERO & FORMAL INVITATION CARD -->
+    <section id="sec-invite" class="storybook-hero rounded-[2.25rem] p-6 sm:p-12 text-center relative overflow-hidden">
+      <div class="relative rounded-3xl overflow-hidden border border-gold/40 bg-gradient-to-b from-amber-100/70 via-orange-50/60 to-parchment p-6 sm:p-8 mb-8">
+        <svg class="absolute inset-x-0 bottom-0 w-full h-24 text-amber-900/10 pointer-events-none" viewBox="0 0 800 120" preserveAspectRatio="none" fill="currentColor">
+          <path d="M0,120 L0,85 Q60,65 120,85 T240,80 Q320,40 400,25 Q480,40 560,80 T680,85 Q740,65 800,85 L800,120 Z"/>
+          <circle cx="400" cy="22" r="8"/>
+        </svg>
+
+        <div class="font-gurmukhi text-crimson font-semibold text-base sm:text-lg">ਸਾਡੇ ਪੁੱਤਰ ਦੇ ਵਿਆਹ ਦੀਆਂ ਖੁਸ਼ੀਆਂ ਵਿੱਚ</div>
+        <div class="text-xs uppercase tracking-[0.22em] text-amber-900/80 font-semibold mt-0.5 mb-5">Celebrating the wedding of our son</div>
+
+        <div class="relative mx-auto w-52 h-52 sm:w-64 sm:h-64 mb-5 flex items-center justify-center">
+          <div class="absolute inset-[-12px] rounded-full border border-dashed border-gold animate-spin-slow"></div>
+          <div class="couple-portrait-arch w-full h-full">
+            <img id="hero-couple-img" src="270000.jpg" alt="Bhanupreet & Garvita Illustrated Couple" onerror="this.onerror=null; this.src='https://api.dicebear.com/7.x/avataaars/svg?seed=BhanuGarvita';" />
+          </div>
+        </div>
+
+        <h1 id="invite-couple-heading" class="font-display text-3xl sm:text-5xl font-bold text-crimson tracking-wide">Bhanupreet &amp; Garvita</h1>
+        <div class="mt-2 text-xs sm:text-sm font-semibold text-amber-950">
+          <span id="invite-date-pill">Friday &amp; Saturday · April 2–3, 2027</span> · <span id="invite-city-label">Delhi NCR</span>
+        </div>
+
+        <a href="#sec-days" class="inline-flex flex-col items-center mt-5 text-[11px] uppercase tracking-widest text-crimson/75 hover:text-crimson transition">
+          <span>Scroll</span>
+          <i data-lucide="chevron-down" class="w-4 h-4 animate-bounce mt-0.5"></i>
+        </a>
+      </div>
+
+      <!-- Formal Bilingual Family Invitation Letter -->
+      <div class="max-w-xl mx-auto space-y-4 py-2">
+        <div class="font-gurmukhi text-crimson text-lg sm:text-xl font-bold">ੴ ਸਤਿ ਨਾਮੁ ਕਰਤਾ ਪੁਰਖੁ • Ik Onkar</div>
+        <p class="font-serif italic text-stone-600 text-base sm:text-lg">With the heavenly blessings of Waheguru Ji &amp; our beloved elders</p>
+
+        <div class="space-y-1">
+          <div id="invite-hosts-names" class="font-serif text-xl sm:text-2xl font-bold text-crimson">
+            Sardar Harjeet Singh &amp; Sardarni Surinder Kaur, Harshdeep Singh &amp; Family
+          </div>
+          <p class="text-xs sm:text-sm text-stone-600">warmly invite your gracious presence at the wedding celebrations of their son</p>
+        </div>
+
+        <div class="py-3 space-y-1">
+          <div class="font-display text-2xl sm:text-4xl font-bold text-crimson">Bhanupreet</div>
+          <div class="font-gurmukhi text-sm text-amber-800 font-semibold">ਭਾਨੂਪ੍ਰੀਤ ਸਿੰਘ</div>
+          <div class="font-serif italic text-lg text-gold-dark py-1">ਸੰਗ • with</div>
+          <div class="font-display text-2xl sm:text-4xl font-bold text-crimson">Garvita</div>
+          <div class="font-gurmukhi text-sm text-amber-800 font-semibold">ਗਰਵਿਤਾ ਮਹਿਰੋਤਰਾ</div>
+          <p class="font-serif italic text-base text-stone-600 pt-1">beloved daughter of The Mehrotra Family</p>
+        </div>
+
+        <div class="pt-2 flex flex-wrap items-center justify-center gap-3">
+          <button onclick="downloadMasterICS()" class="px-5 py-2.5 rounded-full bg-crimson text-white text-xs font-bold shadow hover:bg-crimson-dark transition flex items-center gap-1.5">
+            <i data-lucide="calendar-plus" class="w-3.5 h-3.5 text-gold-light"></i> Add to Calendar
+          </button>
+          <a href="#sec-rsvp" class="px-5 py-2.5 rounded-full bg-gold text-crimson-dark text-xs font-bold shadow hover:bg-gold-light transition flex items-center gap-1.5">
+            <i data-lucide="ticket" class="w-3.5 h-3.5"></i> Confirm RSVP &amp; Pass
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: "TWO DAYS OF SONGS & CELEBRATIONS" (EXACT APRIL 2 & APRIL 3 SCHEDULE) -->
+    <section id="sec-days" class="space-y-6">
+      <div class="text-center space-y-1.5">
+        <div class="font-gurmukhi text-crimson font-bold text-lg">ਦੋ ਦਿਨ, ਖੁਸ਼ੀਆਂ ਅਤੇ ਗੀਤਾਂ ਦੇ</div>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-crimson">Two Days of Celebrations</h2>
+        <p class="font-serif italic text-base sm:text-lg text-stone-600">Tap any ceremony card to view its full story, dress palette &amp; live music</p>
+      </div>
+
+      <!-- Day Filter Pills -->
+      <div class="flex justify-center gap-2">
+        <button onclick="filterEvents('all')" class="ev-filter px-4 py-1.5 rounded-full text-xs font-bold bg-crimson text-white" data-filter="all">All Celebrations</button>
+        <button onclick="filterEvents('day1')" class="ev-filter px-4 py-1.5 rounded-full text-xs font-bold bg-white text-crimson border border-gold/50" data-filter="day1">2nd April</button>
+        <button onclick="filterEvents('day2')" class="ev-filter px-4 py-1.5 rounded-full text-xs font-bold bg-white text-crimson border border-gold/50" data-filter="day2">3rd April</button>
+      </div>
+
+      <!-- Animated Illustrated Ceremony Cards -->
+      <div id="events-list" class="grid sm:grid-cols-2 gap-6"></div>
+    </section>
+
+    <!-- SECTION 3: "THE SACRED WEDDING — ANAND KARAJ" FEATURE SPOTLIGHT -->
+    <section id="sec-anand" class="rounded-[2.25rem] p-7 sm:p-12 bg-gradient-to-br from-crimson via-crimson-dark to-[#2A0409] text-parchment border-2 border-gold shadow-2xl space-y-6">
+      <div class="text-center space-y-2">
+        <div class="font-gurmukhi text-gold-light text-lg font-semibold">ਆਨੰਦ ਕਾਰਜ ਅਤੇ ਸ਼ਗਨ</div>
+        <h2 class="font-display text-3xl sm:text-5xl font-bold text-white">The Sacred Union</h2>
+        <p class="font-serif italic text-lg sm:text-xl text-gold-light/90 max-w-xl mx-auto">
+          From the morning Baraat &amp; Milni to the four sacred Laavan hymns around Sri Guru Granth Sahib Ji, Guru Ka Langar &amp; evening Reception Gala
+        </p>
+      </div>
+
+      <div class="grid sm:grid-cols-3 gap-4 text-center">
+        <div class="p-5 rounded-2xl bg-white/10 border border-gold/30 backdrop-blur-sm">
+          <div class="font-gurmukhi text-gold-light text-sm">ਬਰਾਤ ਅਤੇ ਮਿਲਣੀ</div>
+          <div class="font-display text-lg font-bold text-white mt-1">Baraat &amp; Milni</div>
+          <div class="text-xs text-gold-light/85 mt-1">3rd April · 11:00 AM</div>
+        </div>
+        <div class="p-5 rounded-2xl bg-white/10 border border-gold/30 backdrop-blur-sm">
+          <div class="font-gurmukhi text-gold-light text-sm">ਆਨੰਦ ਕਾਰਜ ਅਤੇ ਲੰਗਰ</div>
+          <div class="font-display text-lg font-bold text-white mt-1">Anand Karaj</div>
+          <div class="text-xs text-gold-light/85 mt-1">3rd April · 12:00 PM</div>
+        </div>
+        <div class="p-5 rounded-2xl bg-white/10 border border-gold/30 backdrop-blur-sm">
+          <div class="font-gurmukhi text-gold-light text-sm">ਸ਼ਾਮ ਦਾ ਸਵਾਗਤ ਸਮਾਰੋਹ</div>
+          <div class="font-display text-lg font-bold text-white mt-1">Reception Gala</div>
+          <div class="text-xs text-gold-light/85 mt-1">3rd April · 8:00 PM</div>
+        </div>
+      </div>
+
+      <div id="etiquette-text" class="bg-black/25 border border-gold/30 rounded-2xl p-4 text-xs sm:text-sm text-gold-light/95 text-center">
+        Anand Karaj Etiquette: All guests are requested to cover their heads with a rumala, scarf, or dupatta inside the Gurudwara Sahib Darbar Hall and remove footwear at the Joda Ghar.
+      </div>
+    </section>
+
+    <!-- SECTION 4: ILLUSTRATED VENUES & DIRECTIONS -->
+    <section id="sec-venues" class="space-y-6">
+      <div class="text-center space-y-1.5">
+        <div class="font-gurmukhi text-crimson font-bold text-lg">ਸਥਾਨ ਅਤੇ ਦਿਸ਼ਾਵਾਂ</div>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-crimson">The Venues</h2>
+        <p class="font-serif italic text-base sm:text-lg text-stone-600">Select a venue below to preview the map and open turn-by-turn directions</p>
+      </div>
+
+      <div id="visual-venues-grid" class="grid sm:grid-cols-3 gap-4"></div>
+
+      <div class="rounded-3xl overflow-hidden border-2 border-gold/50 h-72 sm:h-96 bg-stone-100 shadow-lg">
+        <iframe id="venue-iframe" class="w-full h-full border-0" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src=""></iframe>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-5">
+        <div class="editorial-card rounded-3xl p-6 space-y-2.5">
+          <h3 class="font-display text-lg font-bold text-crimson flex items-center gap-2"><i data-lucide="plane" class="w-5 h-5 text-gold-dark"></i> Outstation Travel Guide</h3>
+          <div id="travel-guide-content" class="text-xs sm:text-sm text-stone-700 space-y-2 leading-relaxed"></div>
+        </div>
+        <div class="editorial-card rounded-3xl p-6 space-y-3">
+          <h3 class="font-display text-lg font-bold text-crimson flex items-center gap-2"><i data-lucide="headset" class="w-5 h-5 text-gold-dark"></i> Family Hospitality Desk</h3>
+          <p id="hosp-desc" class="text-xs sm:text-sm text-stone-600"></p>
+          <div class="flex flex-wrap gap-2.5 pt-1">
+            <a id="hosp-call-btn" href="tel:+919811000000" class="px-4 py-2.5 rounded-full bg-crimson text-white text-xs font-bold flex items-center gap-1.5"><i data-lucide="phone" class="w-3.5 h-3.5"></i> Call Coordinator</a>
+            <a id="hosp-wa-btn" href="https://wa.me/919811000000" target="_blank" rel="noopener" class="px-4 py-2.5 rounded-full bg-emerald-700 text-white text-xs font-bold flex items-center gap-1.5"><i data-lucide="message-circle" class="w-3.5 h-3.5"></i> WhatsApp Helpdesk</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: DUAL EDITORIAL COUNTDOWN -->
+    <section class="editorial-card rounded-[2.25rem] p-7 sm:p-10 text-center space-y-6">
+      <div class="text-xs uppercase tracking-[0.25em] text-gold-dark font-bold">Countdown Begins</div>
+      <div class="grid sm:grid-cols-2 gap-6 divide-y sm:divide-y-0 sm:divide-x divide-gold/30">
+        <div class="pt-2 sm:pt-0 space-y-1">
+          <div class="font-gurmukhi text-crimson font-bold text-base">੨ ਅਪ੍ਰੈਲ · Friday 2 April 2027</div>
+          <div id="cd-day1-days" class="font-display text-4xl sm:text-5xl font-bold text-crimson">---</div>
+          <div class="text-xs uppercase tracking-widest text-stone-500 font-semibold">Days until Sagan, Mehendi &amp; Gharoli • NCR</div>
+        </div>
+        <div class="pt-6 sm:pt-0 space-y-1">
+          <div class="font-gurmukhi text-crimson font-bold text-base">੩ ਅਪ੍ਰੈਲ · Saturday 3 April 2027</div>
+          <div id="cd-day2-days" class="font-display text-4xl sm:text-5xl font-bold text-crimson">---</div>
+          <div class="text-xs uppercase tracking-widest text-stone-500 font-semibold">Days until Anand Karaj • NCR</div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-4 gap-2 max-w-md mx-auto pt-2">
+        <div class="bg-parchment-warm rounded-2xl p-2.5 border border-gold/40"><div id="cd-days" class="font-display text-lg font-bold text-crimson">--</div><div class="text-[9px] uppercase tracking-wider text-stone-600">Days</div></div>
+        <div class="bg-parchment-warm rounded-2xl p-2.5 border border-gold/40"><div id="cd-hours" class="font-display text-lg font-bold text-crimson">--</div><div class="text-[9px] uppercase tracking-wider text-stone-600">Hours</div></div>
+        <div class="bg-parchment-warm rounded-2xl p-2.5 border border-gold/40"><div id="cd-mins" class="font-display text-lg font-bold text-crimson">--</div><div class="text-[9px] uppercase tracking-wider text-stone-600">Mins</div></div>
+        <div class="bg-parchment-warm rounded-2xl p-2.5 border border-gold/40"><div id="cd-secs" class="font-display text-lg font-bold text-crimson">--</div><div class="text-[9px] uppercase tracking-wider text-stone-600">Secs</div></div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: PRIVATE AI PHOTO FINDER (FOTOOWL), LIVE STREAM, POLAROIDS & SHAGUN -->
+    <section id="sec-gallery" class="space-y-6">
+      <div class="editorial-card rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-5">
+        <div class="space-y-1.5 text-center sm:text-left">
+          <div class="inline-flex items-center gap-1.5 text-xs uppercase tracking-widest text-gold-dark font-bold">
+            <i data-lucide="scan-face" class="w-4 h-4 text-crimson"></i> Private AI Selfie Photo Finder
+          </div>
+          <h3 id="ai-gallery-title" class="font-display text-2xl font-bold text-crimson">Find Your Wedding Photos (AI Face Scan)</h3>
+          <p class="text-xs sm:text-sm text-stone-600 max-w-md">Take a quick selfie to privately unlock and download all full-HD photos featuring you—without browsing anyone else's photos.</p>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-2.5 shrink-0">
+          <a id="ai-gallery-btn1" href="#" target="_blank" rel="noopener" onclick="return checkAiGalleryLink(event, 'aiGalleryUrl1')" class="px-6 py-3 rounded-full bg-crimson text-white font-bold text-sm shadow hover:bg-crimson-dark transition flex items-center justify-center gap-2">
+            <i data-lucide="scan-face" class="w-4 h-4 text-gold-light"></i>
+            <span id="ai-gallery-btn1-label">Day 1 Gallery (Apr 2)</span>
+          </a>
+          <a id="ai-gallery-btn2" href="#" target="_blank" rel="noopener" class="hidden px-5 py-3 rounded-full bg-parchment-warm text-crimson border border-gold font-bold text-sm hover:bg-gold-light/40 transition items-center justify-center gap-2">
+            <i data-lucide="sparkles" class="w-4 h-4 text-gold-dark"></i>
+            <span id="ai-gallery-btn2-label">Day 2 Gallery (Apr 3)</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-5 gap-6">
+        <div class="md:col-span-3 editorial-card rounded-3xl p-5 sm:p-6 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-red-700"><span class="w-2 h-2 rounded-full bg-red-600 animate-ping"></span> Live Anand Karaj Telecast</span>
+            <span class="text-[11px] font-semibold text-crimson">3rd Apr • 12:00 PM</span>
+          </div>
+          <div class="aspect-video rounded-2xl overflow-hidden bg-stone-900 border border-gold/40">
+            <iframe id="youtube-live-iframe" class="w-full h-full" src="https://www.youtube.com/embed/jfKfPfyJRdk" title="Wedding Live Stream" frameborder="0" allowfullscreen></iframe>
+          </div>
+        </div>
+
+        <div class="md:col-span-2 rounded-3xl p-6 bg-gradient-to-b from-crimson to-crimson-dark text-white border border-gold flex flex-col justify-between space-y-4 shadow-lg">
+          <div class="space-y-2">
+            <div class="text-xs uppercase tracking-widest text-gold-light font-bold">Blessings &amp; Shagun</div>
+            <h3 class="font-display text-2xl font-bold">Digital Shagun Envelope</h3>
+            <p class="text-xs text-parchment/85 leading-relaxed">Your presence and prayers are our greatest gift. For relatives joining from afar who wish to send traditional shagun, tap below for our family UPI QR.</p>
+          </div>
+          <button onclick="openShagunModal()" class="w-full py-3 rounded-full bg-gold text-crimson-dark font-bold text-sm shadow hover:bg-gold-light transition flex items-center justify-center gap-2">
+            <i data-lucide="gift" class="w-4 h-4"></i> Open Shagun QR
+          </button>
+        </div>
+      </div>
+
+      <div class="editorial-card rounded-3xl p-6 sm:p-8 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="text-xs uppercase tracking-widest text-gold-dark font-bold">Guest Snapshots</span>
+            <h3 class="font-display text-2xl font-bold text-crimson">Polaroid Memory Wall</h3>
+          </div>
+          <label class="cursor-pointer px-4 py-2.5 rounded-full bg-crimson text-white text-xs font-bold flex items-center gap-1.5 shadow hover:bg-crimson-dark transition">
+            <i data-lucide="camera" class="w-4 h-4 text-gold-light"></i> Pin a Polaroid
+            <input type="file" accept="image/*" class="hidden" onchange="handlePhotoUpload(event)" />
+          </label>
+        </div>
+        <div id="photo-wall-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 pt-1"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 7: MULTI-STEP RSVP & VIP QR ENTRY PASS -->
+    <section id="sec-rsvp" class="grid md:grid-cols-5 gap-6">
+      <div class="md:col-span-3 editorial-card rounded-3xl p-6 sm:p-8">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h2 class="font-display text-2xl font-bold text-crimson">RSVP &amp; Guest Pass</h2>
+            <p class="text-xs text-stone-500 mt-0.5">3 quick steps to generate your VIP Entry QR</p>
+          </div>
+          <div class="flex items-center gap-1.5 text-xs font-bold">
+            <span id="step-pill-1" class="w-7 h-7 rounded-full bg-crimson text-white flex items-center justify-center">1</span>
+            <span class="w-3 h-0.5 bg-gold"></span>
+            <span id="step-pill-2" class="w-7 h-7 rounded-full bg-parchment-warm text-crimson border border-gold flex items-center justify-center">2</span>
+            <span class="w-3 h-0.5 bg-gold"></span>
+            <span id="step-pill-3" class="w-7 h-7 rounded-full bg-parchment-warm text-crimson border border-gold flex items-center justify-center">3</span>
+          </div>
+        </div>
+
+        <form id="rsvp-form" onsubmit="submitRSVP(event)" class="space-y-4">
+          <div id="rsvp-step-1" class="space-y-4">
+            <div class="grid sm:grid-cols-2 gap-3">
+              <div><label class="block text-xs font-semibold text-stone-700 mb-1">Full Name *</label><input id="rsvp-name" type="text" required placeholder="e.g., Amanpreet Singh" class="w-full px-3.5 py-2.5 rounded-xl border border-gold/50 bg-parchment text-sm" /></div>
+              <div><label class="block text-xs font-semibold text-stone-700 mb-1">WhatsApp / Phone *</label><input id="rsvp-phone" type="tel" required placeholder="+91 98XXXXXXXX" class="w-full px-3.5 py-2.5 rounded-xl border border-gold/50 bg-parchment text-sm" /></div>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-stone-700 mb-1">Family Side</label>
+                <select id="rsvp-side" class="w-full px-3 py-2.5 rounded-xl border border-gold/50 bg-parchment text-sm">
+                  <option value="Groom (Bhanupreet)">Groom (Bhanupreet)</option>
+                  <option value="Bride (Garvita)">Bride (Garvita)</option>
+                  <option value="Mutual Friends">Mutual Friends</option>
+                </select>
+              </div>
+              <div><label class="block text-xs font-semibold text-stone-700 mb-1">Total Guests *</label><input id="rsvp-guests" type="number" min="1" max="12" value="2" required class="w-full px-3.5 py-2.5 rounded-xl border border-gold/50 bg-parchment text-sm" /></div>
+            </div>
+            <button type="button" onclick="goRsvpStep(2)" class="w-full py-3 rounded-full bg-crimson text-white font-bold text-sm">Next: Select Functions →</button>
+          </div>
+
+          <div id="rsvp-step-2" class="hidden space-y-4">
+            <div id="rsvp-events-checkboxes" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs"></div>
+            <div class="flex gap-2">
+              <button type="button" onclick="goRsvpStep(1)" class="w-1/3 py-3 rounded-full bg-parchment-warm text-crimson border border-gold font-bold text-xs">← Back</button>
+              <button type="button" onclick="goRsvpStep(3)" class="w-2/3 py-3 rounded-full bg-crimson text-white font-bold text-sm">Next: Travel &amp; Stay →</button>
+            </div>
+          </div>
+
+          <div id="rsvp-step-3" class="hidden space-y-4">
+            <div>
+              <label class="block text-xs font-semibold text-stone-700 mb-1">Arrival Mode</label>
+              <select id="rsvp-travel" class="w-full px-3 py-2.5 rounded-xl border border-gold/50 bg-parchment text-sm">
+                <option value="Local NCR">Local NCR</option>
+                <option value="Flight (IGI Airport)">Flight (IGI Airport)</option>
+                <option value="Train (NDLS/NZM)">Train (NDLS/NZM)</option>
+                <option value="Self Drive">Self Drive</option>
+              </select>
+            </div>
+            <div class="bg-parchment p-3.5 rounded-2xl border border-gold/30 space-y-2.5">
+              <label class="flex items-center gap-2 text-xs font-semibold text-crimson cursor-pointer">
+                <input id="rsvp-hotel-need" type="checkbox" onchange="document.getElementById('hotel-dates-box').classList.toggle('hidden', !this.checked)" class="accent-crimson" /> Request Outstation Hotel Accommodation
+              </label>
+              <div id="hotel-dates-box" class="hidden grid grid-cols-2 gap-2 pt-1">
+                <div><label class="block text-[11px] text-stone-600">Check-in</label><input id="rsvp-checkin" type="date" value="2027-04-02" class="w-full px-2.5 py-1.5 rounded-lg border border-gold/40 bg-white text-xs" /></div>
+                <div><label class="block text-[11px] text-stone-600">Check-out</label><input id="rsvp-checkout" type="date" value="2027-04-04" class="w-full px-2.5 py-1.5 rounded-lg border border-gold/40 bg-white text-xs" /></div>
+              </div>
+            </div>
+            <div class="flex gap-2">
+              <button type="button" onclick="goRsvpStep(2)" class="w-1/3 py-3 rounded-full bg-parchment-warm text-crimson border border-gold font-bold text-xs">← Back</button>
+              <button type="submit" class="w-2/3 py-3 rounded-full bg-crimson text-white font-bold text-sm shadow-lg">Confirm &amp; Get VIP Pass</button>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <div class="md:col-span-2 space-y-4">
+        <div class="bg-gradient-to-b from-crimson to-crimson-dark text-white rounded-3xl p-6 border-2 border-gold text-center space-y-4 shadow-xl">
+          <div class="text-[11px] uppercase tracking-[0.2em] text-gold-light font-bold">Official Wedding Entry Pass</div>
+          <div class="font-display text-xl font-bold">BHANUPREET &amp; GARVITA</div>
+          <div class="bg-white p-3.5 rounded-2xl inline-block mx-auto"><div id="qrcode-box" class="w-40 h-40 flex items-center justify-center"></div></div>
+          <div>
+            <div id="pass-guest-name" class="font-serif text-2xl font-bold text-gold-light">Honored Guest</div>
+            <div id="pass-code" class="text-xs font-mono tracking-widest opacity-90 mt-0.5">PASS ID: BG27-VIP</div>
+            <div id="pass-meta" class="text-xs text-parchment/80 mt-1">Submit RSVP to personalize your pass</div>
+          </div>
+          <button onclick="downloadPassPNG()" class="w-full py-2.5 rounded-full bg-gold text-crimson-dark font-bold text-xs hover:bg-gold-light transition flex items-center justify-center gap-1.5"><i data-lucide="download" class="w-4 h-4"></i> Save VIP Pass Image</button>
+        </div>
+
+        <div class="editorial-card rounded-2xl p-4 space-y-2">
+          <div class="text-xs font-bold text-crimson">Retrieve Existing Pass:</div>
+          <div class="flex gap-2">
+            <input id="lookup-query" type="text" placeholder="Phone or name..." class="flex-1 px-3 py-2 rounded-xl border border-gold/40 bg-parchment text-xs" />
+            <button onclick="lookupPass()" class="px-3.5 py-2 rounded-xl bg-crimson text-white text-xs font-semibold">Find</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 8: INTERACTIVE SACRED BELL BLESSING & CLOSING FOOTER -->
+    <section class="editorial-card rounded-[2.25rem] p-7 sm:p-12 text-center space-y-6 relative overflow-hidden" id="bell-blessing-section">
+      <div class="space-y-1">
+        <div class="font-gurmukhi text-crimson font-bold text-lg">ਪਿਆਰ ਅਤੇ ਅਸੀਸਾਂ ਸਹਿਤ</div>
+        <h2 class="font-display text-2xl sm:text-4xl font-bold text-crimson">With Love &amp; Blessings</h2>
+        <p class="font-serif italic text-base sm:text-lg text-stone-600 max-w-md mx-auto">
+          Ring the sacred golden bell to shower petals &amp; send your blessings to Bhanupreet &amp; Garvita
+        </p>
+      </div>
+
+      <div class="py-2 flex flex-col items-center">
+        <button onclick="ringSacredBell()" class="group relative w-24 h-24 rounded-full bg-gradient-to-b from-gold-light to-gold border-2 border-crimson/30 shadow-xl flex items-center justify-center hover:scale-105 transition">
+          <svg id="sacred-bell-svg" class="w-12 h-12 text-crimson" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2a2 2 0 0 0-2 2v.34A7.002 7.002 0 0 0 5 11v5l-2 2v1h18v-1l-2-2v-5a7.002 7.002 0 0 0-5-6.66V4a2 2 0 0 0-2-2zm0 20a2.5 2.5 0 0 0 2.45-2h-4.9A2.5 2.5 0 0 0 12 22z"/>
+          </svg>
+        </button>
+        <div id="bell-count-label" class="text-xs font-bold text-crimson mt-3">Tap the Bell to Shower Blessings ✨</div>
+      </div>
+
+      <div class="max-w-2xl mx-auto text-left space-y-4 pt-2">
+        <form onsubmit="submitBlessing(event)" class="grid sm:grid-cols-3 gap-2.5 bg-parchment p-3.5 rounded-2xl border border-gold/40">
+          <input id="bless-name" type="text" required placeholder="Your Name & Relation" class="px-3 py-2 rounded-xl border border-gold/40 bg-white text-xs" />
+          <input id="bless-msg" type="text" required placeholder="Write a blessing note..." class="px-3 py-2 rounded-xl border border-gold/40 bg-white text-xs" />
+          <button type="submit" class="py-2 px-4 rounded-xl bg-crimson text-white text-xs font-bold">Post Blessing</button>
+        </form>
+        <div id="blessings-list" class="grid sm:grid-cols-2 gap-3"></div>
+      </div>
+
+      <div class="pt-4 border-t border-gold/30 space-y-3">
+        <button onclick="shareWhatsApp()" class="px-6 py-3 rounded-full bg-emerald-700 text-white text-xs font-bold shadow hover:bg-emerald-800 transition inline-flex items-center gap-2">
+          <i data-lucide="share-2" class="w-4 h-4"></i> Share This Invitation on WhatsApp
+        </button>
+        <div class="font-gurmukhi text-xs text-amber-900/80">ਹਰਜੀਤ ਸਿੰਘ, ਸੁਰਿੰਦਰ ਕੌਰ, ਹਰਸ਼ਦੀਪ ਸਿੰਘ ਅਤੇ ਮਹਿਰੋਤਰਾ ਪਰਿਵਾਰ • Delhi NCR</div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== DEDICATED SINGLE EVENT STORY PAGE ==================== -->
+  <div id="single-event-view" class="hidden max-w-3xl mx-auto px-4 pt-6 space-y-6">
+    <button onclick="showMainStoryView()" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-gold/50 text-crimson text-xs font-bold shadow-sm">
+      <i data-lucide="arrow-left" class="w-4 h-4"></i> Back to Invitation
+    </button>
+
+    <div id="single-event-card" class="rounded-[2.25rem] overflow-hidden border-2 border-gold shadow-2xl">
+      <div id="se-art-banner" class="ceremony-art-frame h-64 sm:h-80 w-full"></div>
+      <div class="p-7 sm:p-10 space-y-6">
+        <div>
+          <div id="se-gurmukhi" class="font-gurmukhi text-base font-bold opacity-85"></div>
+          <h1 id="se-title" class="font-display text-3xl sm:text-5xl font-bold mt-1"></h1>
+          <p id="se-desc" class="font-serif italic text-xl sm:text-2xl mt-3 leading-relaxed"></p>
+        </div>
+
+        <div class="grid sm:grid-cols-3 gap-4 pt-4 border-t border-current/15 text-xs sm:text-sm">
+          <div class="p-4 rounded-2xl bg-white/25"><div class="text-[10px] uppercase font-bold opacity-75">Date &amp; Time</div><div id="se-datetime" class="font-bold text-base mt-1"></div></div>
+          <div class="p-4 rounded-2xl bg-white/25"><div class="text-[10px] uppercase font-bold opacity-75">Venue</div><div id="se-venue" class="font-bold text-base mt-1"></div></div>
+          <div class="p-4 rounded-2xl bg-white/25"><div class="text-[10px] uppercase font-bold opacity-75">Dress Palette</div><div id="se-dress" class="font-bold text-base mt-1"></div></div>
+        </div>
+
+        <div class="flex flex-wrap gap-3 pt-2">
+          <button id="se-music-btn" class="px-5 py-3 rounded-full bg-gold text-crimson-dark font-bold text-xs sm:text-sm shadow flex items-center gap-2"><i data-lucide="music" class="w-4 h-4"></i> Play Event Soundscape</button>
+          <button id="se-cal-btn" class="px-5 py-3 rounded-full bg-white text-crimson font-bold text-xs sm:text-sm shadow flex items-center gap-2"><i data-lucide="calendar-plus" class="w-4 h-4"></i> Add to Calendar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== FULL CLOUD ADMIN COMMAND CENTER ==================== -->
+  <div id="admin-view" class="hidden max-w-4xl mx-auto px-4 pt-6 space-y-6">
+    <button onclick="showMainStoryView()" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-gold/50 text-crimson text-xs font-bold shadow-sm">
+      <i data-lucide="arrow-left" class="w-4 h-4"></i> Back to Wedding Invitation
+    </button>
+
+    <div id="admin-lock-screen" class="max-w-sm mx-auto editorial-card rounded-3xl p-8 text-center space-y-4">
+      <div class="w-12 h-12 rounded-full bg-crimson text-gold-light mx-auto flex items-center justify-center"><i data-lucide="lock" class="w-6 h-6"></i></div>
+      <h2 class="font-display text-xl font-bold text-crimson">Host Command Center</h2>
+      <p class="text-xs text-stone-600">Enter your secret Host PIN to manage guests, functions, venues, map links, FotoOwl links, QR codes &amp; images.</p>
+      <input id="admin-pin-input" type="password" inputmode="numeric" maxlength="6" placeholder="••••" class="w-full text-center tracking-[0.4em] font-bold text-lg px-4 py-2.5 rounded-xl border border-gold bg-parchment" />
+      <button onclick="unlockAdmin()" class="w-full py-3 rounded-full bg-crimson text-white font-bold text-sm">Unlock Dashboard</button>
+    </div>
+
+    <div id="admin-dashboard" class="hidden space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-3 bg-crimson text-white p-5 rounded-3xl">
+        <div>
+          <h2 class="font-display text-xl font-bold text-gold-light">Bhanu &amp; Garvita • Master Cloud Admin</h2>
+          <p class="text-xs text-emerald-300 font-semibold mt-0.5">● Connected to Firebase Cloud (bhanu-garvita-wedding)</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="saveAllCloudData()" class="px-4 py-2 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center gap-1.5 shadow"><i data-lucide="cloud-upload" class="w-3.5 h-3.5"></i> Save &amp; Publish All</button>
+          <button onclick="exportCSV()" class="px-3.5 py-2 rounded-full bg-gold text-crimson-dark text-xs font-bold flex items-center gap-1.5"><i data-lucide="file-spreadsheet" class="w-3.5 h-3.5"></i> Export CSV</button>
+          <button onclick="lockAdmin()" class="px-3.5 py-2 rounded-full bg-white/15 text-white text-xs font-semibold">Lock</button>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap gap-2 bg-white p-2 rounded-2xl border border-gold/40">
+        <button onclick="switchAdminSubTab('guests')" data-asub="guests" class="asub-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-crimson text-white">1. Guests &amp; QR</button>
+        <button onclick="switchAdminSubTab('general')" data-asub="general" class="asub-btn px-3.5 py-2 rounded-xl text-xs font-bold text-crimson">2. Invite, Images, FotoOwl &amp; Audio</button>
+        <button onclick="switchAdminSubTab('functions')" data-asub="functions" class="asub-btn px-3.5 py-2 rounded-xl text-xs font-bold text-crimson">3. All Functions &amp; Artworks</button>
+        <button onclick="switchAdminSubTab('venues')" data-asub="venues" class="asub-btn px-3.5 py-2 rounded-xl text-xs font-bold text-crimson">4. Venues &amp; Map Links</button>
+        <button onclick="switchAdminSubTab('shagun')" data-asub="shagun" class="asub-btn px-3.5 py-2 rounded-xl text-xs font-bold text-crimson">5. Shagun QR &amp; PIN</button>
+      </div>
+
+      <!-- SUB-TAB 1: GUESTS -->
+      <div id="asub-guests" class="asub-panel space-y-5">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="editorial-card p-4 rounded-2xl"><div class="text-xs text-stone-500">Total RSVPs</div><div id="stat-rsvps" class="font-display text-2xl font-bold text-crimson mt-1">0</div></div>
+          <div class="editorial-card p-4 rounded-2xl"><div class="text-xs text-stone-500">Total Pax</div><div id="stat-pax" class="font-display text-2xl font-bold text-crimson mt-1">0</div></div>
+          <div class="editorial-card p-4 rounded-2xl"><div class="text-xs text-stone-500">Hotel Rooms</div><div id="stat-rooms" class="font-display text-2xl font-bold text-amber-700 mt-1">0</div></div>
+          <div class="editorial-card p-4 rounded-2xl"><div class="text-xs text-stone-500">Checked-In</div><div id="stat-checkedin" class="font-display text-2xl font-bold text-emerald-700 mt-1">0</div></div>
+        </div>
+        <div class="editorial-card rounded-3xl p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="font-display text-lg font-bold text-crimson">Guest List &amp; Gate Check-In</h3>
+            <button onclick="addWalkInGuest()" class="px-3.5 py-1.5 rounded-full bg-crimson text-white text-xs font-semibold">+ Add Walk-In Guest</button>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead><tr class="border-b border-gold/40 text-stone-500"><th class="py-2 pr-3">Pass ID</th><th class="py-2 pr-3">Guest &amp; Phone</th><th class="py-2 pr-3">Pax</th><th class="py-2 pr-3">Hotel</th><th class="py-2 pr-3">Gate &amp; Actions</th></tr></thead>
+              <tbody id="admin-guest-tbody" class="divide-y divide-gold/20"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUB-TAB 2: GENERAL, IMAGES, FOTOOWL & AUDIO -->
+      <div id="asub-general" class="asub-panel hidden space-y-5">
+        <div class="editorial-card rounded-3xl p-6 space-y-4">
+          <h3 class="font-display text-lg font-bold text-crimson">Couple Image, Invite Text, FotoOwl Links &amp; Event MP3s</h3>
+          <div class="bg-parchment p-4 rounded-2xl border border-gold/40 flex flex-col sm:flex-row items-center gap-4">
+            <img id="admin-couple-preview" src="270000.jpg" class="w-20 h-20 rounded-full object-cover border-2 border-gold bg-white shrink-0" />
+            <div class="flex-1 space-y-2 w-full text-xs">
+              <div class="font-bold text-crimson">Main Circular Couple Image</div>
+              <div class="flex flex-wrap gap-2">
+                <label class="cursor-pointer px-3.5 py-2 rounded-xl bg-crimson text-white font-semibold inline-flex items-center gap-1.5"><i data-lucide="image" class="w-3.5 h-3.5"></i> Pick From Phone<input type="file" accept="image/*" class="hidden" onchange="handleCoupleImageUpload(event)" /></label>
+                <button onclick="resetCoupleImage()" class="px-3 py-2 rounded-xl bg-stone-200 text-stone-700 font-semibold">Reset Default</button>
+              </div>
+              <input id="cfg-couple-img-url" type="text" placeholder="Or paste image URL" class="w-full px-3 py-2 rounded-xl border border-gold/40 bg-white" />
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-3 text-xs">
+            <div class="sm:col-span-2"><label class="block font-semibold text-stone-700 mb-1">Top Announcement Banner</label><input id="cfg-banner" type="text" class="w-full px-3 py-2 rounded-xl border border-gold/40 bg-parchment" /></div>
+            <div><label class="block font-semibold text-stone-700 mb-1">Couple Heading</label><input id="cfg-couple-heading" type="text" class="w-full px-3 py-2 rounded-xl border border-gold/40 bg-parchment" /></div>
+            <div><label class="block font-semibold text-stone-700 mb-1">Host Family Names</label><input id="cfg-hosts-names" type="text" class="w-full px-3 py-2 rounded-xl border border-gold/40 bg-parchment" /></div>
+            <div><label class="block font-semibold text-stone-700 mb-1">Wedding Dates Label</label><input id="cfg-date-pill" type="text" class="w-full px-3 py-2 rounded-xl border border-gold/40 bg-parchment" /></div>
+            <div><label class="block font-semibold text-stone-700 mb-1">City / Region Label</label><input id="cfg-city-label" type="text" class="w-full px-3 py-2 rounded-xl border border-gold/40 bg-parchment" /></div>
+            <div><label class="block font-semibold text-stone-700 mb-1">Mool Mantar Kirtan MP3 URL <button type="button" onclick="testAdminAudio('cfg-kirtan-url')" class="ml-1 text-crimson underline">▶ Test</button></label><input id="cfg-kirtan-url" type="url" placeholder="https://github.com/... or https://raw.githubusercontent.com/..." class="w-full px-3 py-2 rounded-xl border border-gold/40 bg-parchment" /></div>
+            <div><label class="block font-semibold text-stone-700 mb-1">Mehendi &amp; Sangeet MP3 URL <button type="button" onclick="testAdminAudio('cfg-mehendi-url')" class="ml-1 text-crimson underline">▶ Test</button></label><input id="cfg-mehendi-url" type="url" class="w-full px-3 py-2 rounded-xl border border-gold/40 bg-parchment" /></div>
+            <div><label class="block font-semibold text-stone-700 mb-1">Haldi Song MP3 URL <button type="button" onclick="testAdminAudio('cfg-haldi-url')" class="ml-1 text-crimson underline">▶ Test</button></label><input id="cfg-haldi-url" type="url" class="w-full px-3 py-2 rounded-xl border border-gold/40 bg-parchment" /></div>
+            <div><label class="block font-semibold text-stone-700 mb-1">Sagan / Sufi MP3 URL <button type="button" onclick="testAdminAudio('cfg-sangeet-url')" class="ml-1 text-crimson underline">▶ Test</button></label><input id="cfg-sangeet-url" type="url" class="w-full px-3 py-2 rounded-xl border border-gold/40 bg-parchment" /></div>
+            <div><label class="block font-semibold text-stone-700 mb-1">Reception Waltz MP3 URL <button type="button" onclick="testAdminAudio('cfg-recept-url')" class="ml-1 text-crimson underline">▶ Test</button></label><input id="cfg-recept-url" type="url" class="w-full px-3 py-2 rounded-xl border border-gold/40 bg-parchment" /></div>
+            <div><label class="block font-semibold text-stone-700 mb-1">YouTube Live Video ID or Link</label><input id="cfg-yt-id" type="text" class="w-full px-3 py-2 rounded-xl border border-gold/40 bg-parchment" /></div>
+          </div>
+
+          <div class="pt-3 border-t border-gold/30 space-y-3 text-xs">
+            <div class="font-bold uppercase tracking-wider text-crimson">Private AI Face-Scan Photo Gallery (FotoOwl Day 1 &amp; Day 2 Links)</div>
+            <div class="grid sm:grid-cols-2 gap-3">
+              <div><label class="block font-semibold text-stone-700 mb-1">Gallery Section Heading</label><input id="cfg-ai-title" type="text" class="w-full px-3 py-2 rounded-xl border border-gold/40 bg-parchment" /></div>
+              <div><label class="block font-semibold text-stone-700 mb-1">Day 1 Button Label</label><input id="cfg-ai-btn1-label" type="text" class="w-full px-3 py-2 rounded-xl border border-gold/40 bg-parchment" /></div>
+              <div class="sm:col-span-2"><label class="block font-semibold text-stone-700 mb-1">Day 1 FotoOwl Guest Access URL</label><input id="cfg-ai-url1" type="url" placeholder="https://site.fotoowl.ai/..." class="w-full px-3 py-2 rounded-xl border border-gold/40 bg-parchment" /></div>
+              <div><label class="block font-semibold text-stone-700 mb-1">Day 2 Button Label</label><input id="cfg-ai-btn2-label" type="text" class="w-full px-3 py-2 rounded-xl border border-gold/40 bg-parchment" /></div>
+              <div><label class="block font-semibold text-stone-700 mb-1">Day 2 FotoOwl Guest Access URL</label><input id="cfg-ai-url2" type="url" placeholder="https://site.fotoowl.ai/..." class="w-full px-3 py-2 rounded-xl border border-gold/40 bg-parchment" /></div>
+            </div>
+          </div>
+
+          <button onclick="saveAllCloudData()" class="px-6 py-3 rounded-full bg-crimson text-white text-xs font-bold shadow">Publish Invite, Images &amp; Links Live</button>
+        </div>
+      </div>
+
+      <!-- SUB-TAB 3: ALL FUNCTIONS & ARTWORKS -->
+      <div id="asub-functions" class="asub-panel hidden space-y-5">
+        <div class="editorial-card rounded-3xl p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="font-display text-lg font-bold text-crimson">Edit All Wedding Functions &amp; Illustration Links</h3>
+              <p class="text-xs text-stone-500">Edit titles, dates, timings, venues, dress codes, or paste custom illustration URLs for each function.</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="resetDefaultSchedule()" class="px-3.5 py-2 rounded-full bg-amber-100 text-crimson border border-gold text-xs font-bold">Reset April 2–3 Defaults</button>
+              <button onclick="addNewEventCard()" class="px-3.5 py-2 rounded-full bg-crimson text-white text-xs font-bold">+ Add Function</button>
+            </div>
+          </div>
+          <div class="text-xs"><label class="block font-semibold text-stone-700 mb-1">Gurudwara / Ceremony Etiquette Notice</label><input id="cfg-etiquette" type="text" class="w-full px-3 py-2 rounded-xl border border-gold/40 bg-parchment" /></div>
+          <div id="admin-events-editor" class="space-y-4"></div>
+          <button onclick="saveAllCloudData()" class="px-6 py-3 rounded-full bg-crimson text-white text-xs font-bold shadow">Publish Functions Live</button>
+        </div>
+      </div>
+
+      <!-- SUB-TAB 4: VENUES & MAP LINKS -->
+      <div id="asub-venues" class="asub-panel hidden space-y-5">
+        <div class="editorial-card rounded-3xl p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="font-display text-lg font-bold text-crimson">Edit Venues &amp; Google Maps Links</h3>
+            <button onclick="addNewVenueCard()" class="px-3.5 py-2 rounded-full bg-crimson text-white text-xs font-bold">+ Add Venue</button>
+          </div>
+          <div id="admin-venues-editor" class="space-y-4"></div>
+          <div class="grid sm:grid-cols-2 gap-3 pt-3 border-t border-gold/30 text-xs">
+            <div class="sm:col-span-2"><label class="block font-semibold text-stone-700 mb-1">Outstation Travel Guide</label><textarea id="cfg-travel-guide" rows="3" class="w-full px-3 py-2 rounded-xl border border-gold/40 bg-parchment"></textarea></div>
+            <div><label class="block font-semibold text-stone-700 mb-1">Hospitality Coordinator Phone</label><input id="cfg-phone" type="text" class="w-full px-3 py-2 rounded-xl border border-gold/40 bg-parchment" /></div>
+            <div><label class="block font-semibold text-stone-700 mb-1">Hospitality Desk Message</label><input id="cfg-hosp-desc" type="text" class="w-full px-3 py-2 rounded-xl border border-gold/40 bg-parchment" /></div>
+          </div>
+          <button onclick="saveAllCloudData()" class="px-6 py-3 rounded-full bg-crimson text-white text-xs font-bold shadow">Publish Venues Live</button>
+        </div>
+      </div>
+
+      <!-- SUB-TAB 5: SHAGUN QR & PIN -->
+      <div id="asub-shagun" class="asub-panel hidden space-y-5">
+        <div class="editorial-card rounded-3xl p-6 space-y-4">
+          <h3 class="font-display text-lg font-bold text-crimson">Shagun QR &amp; Secret Host PIN</h3>
+          <div class="bg-parchment p-4 rounded-2xl border border-gold/40 space-y-3 text-xs">
+            <div><label class="block font-semibold text-stone-700 mb-1">UPI ID (Auto-generates QR)</label><input id="cfg-upi-id" type="text" class="w-full px-3 py-2 rounded-xl border border-gold/40 bg-white" /></div>
+            <div class="flex flex-wrap items-center gap-2">
+              <label class="cursor-pointer px-3.5 py-2 rounded-xl bg-crimson text-white font-semibold inline-flex items-center gap-1.5"><i data-lucide="qr-code" class="w-3.5 h-3.5"></i> Upload Custom QR Screenshot<input type="file" accept="image/*" class="hidden" onchange="handleShagunQrUpload(event)" /></label>
+              <button onclick="clearCustomShagunQr()" class="px-3 py-2 rounded-xl bg-stone-200 text-stone-700 font-semibold">Use Auto UPI QR</button>
+            </div>
+            <div id="admin-shagun-qr-status" class="text-[11px] font-semibold text-emerald-700"></div>
+          </div>
+          <div class="bg-parchment p-4 rounded-2xl border border-gold/40 space-y-2 text-xs">
+            <label class="block font-bold text-crimson">Secret Host Admin PIN</label>
+            <input id="cfg-admin-pin" type="text" inputmode="numeric" maxlength="6" placeholder="5238" class="w-48 px-3 py-2 rounded-xl border border-gold/50 bg-white font-mono text-base font-bold tracking-widest" />
+          </div>
+          <button onclick="saveAllCloudData()" class="px-6 py-3 rounded-full bg-crimson text-white text-xs font-bold shadow">Publish QR &amp; PIN Live</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Digital Shagun Modal -->
+  <div id="shagun-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 text-center border border-gold space-y-4 relative">
+      <button onclick="document.getElementById('shagun-modal').classList.add('hidden')" class="absolute top-4 right-4 text-stone-400 hover:text-crimson"><i data-lucide="x" class="w-5 h-5"></i></button>
+      <div class="text-xs font-bold uppercase tracking-widest text-gold-dark">Warmest Gratitude</div>
+      <h3 class="font-display text-xl font-bold text-crimson">Digital Shagun Envelope</h3>
+      <div class="bg-parchment p-4 rounded-2xl inline-block border border-gold/40"><div id="shagun-qr-box" class="w-44 h-44 flex items-center justify-center overflow-hidden"></div></div>
+      <div class="text-xs font-mono bg-parchment-warm py-2 px-3 rounded-xl text-crimson font-semibold" id="shagun-upi-display">bhanupreet@okicici</div>
+      <p class="text-[11px] text-stone-500">Scan with any UPI app (GPay, PhonePe, Paytm, BHIM)</p>
+    </div>
+  </div>
+
+  <audio id="custom-kirtan-audio" loop preload="none"></audio>
+
+  <script>
+    // ==================== FIREBASE CLOUD CONFIG ====================
+    const FIREBASE_CONFIG = {
+      apiKey: "AIzaSyCSCaNQ9HVr00Bmi04aGebbBR-yX0u_AFs",
+      authDomain: "bhanu-garvita-wedding.firebaseapp.com",
+      databaseURL: "https://bhanu-garvita-wedding-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "bhanu-garvita-wedding",
+      storageBucket: "bhanu-garvita-wedding.firebasestorage.app",
+      messagingSenderId: "162409313389",
+      appId: "1:162409313389:web:05b2299c7911e67131bb64",
+      measurementId: "G-CKVH87PD8R"
+    };
+
+    // Realistic Ceremony Artworks + Floating Mote Animations
+    const EVENT_ARTWORKS = {
+      sagan: {
+        gurmukhi: 'ਸ਼ਗਨ ਅਤੇ ਮੰਗਣੀ ਸਮਾਰੋਹ',
+        defaultImg: 'sagan.png',
+        motes: ['🌸', '💍', '✨'],
+        bg: 'linear-gradient(135deg, #FFFDF7 0%, #F9E8C8 100%)',
+        svg: `<svg viewBox="0 0 120 68" class="w-full h-full"><rect width="120" height="68" fill="#F9E8C8"/><circle cx="52" cy="34" r="14" fill="none" stroke="#C89D3C" stroke-width="3"/><circle cx="68" cy="34" r="14" fill="none" stroke="#6B0F1A" stroke-width="3"/><polygon points="52,16 48,21 56,21" fill="#FFF"/></svg>`
+      },
+      mehendi: {
+        gurmukhi: 'ਮਹਿੰਦੀ, ਲੇਡੀਜ਼ ਸੰਗੀਤ ਅਤੇ ਘੜੋਲੀ',
+        defaultImg: 'mehendi.png',
+        motes: ['🌿', '🎶', '✨'],
+        bg: 'linear-gradient(135deg, #F3F9EC 0%, #E2F0D2 100%)',
+        svg: `<svg viewBox="0 0 120 68" class="w-full h-full"><rect width="120" height="68" fill="#E2F0D2"/><path d="M60 12 C70 24, 80 32, 60 56 C40 32, 50 24, 60 12 Z" fill="#2E7D32"/><circle cx="60" cy="34" r="6" fill="#F4E4B8"/></svg>`
+      },
+      haldi: {
+        gurmukhi: 'ਹਲਦੀ ਅਤੇ ਵਟਣਾ',
+        defaultImg: 'haldi.png',
+        motes: ['🌼', '💛', '✨'],
+        bg: 'linear-gradient(135deg, #FFFDE7 0%, #FFF3B0 100%)',
+        svg: `<svg viewBox="0 0 120 68" class="w-full h-full"><rect width="120" height="68" fill="#FFF3B0"/><circle cx="60" cy="28" r="13" fill="#F59E0B"/><path d="M36 44 Q60 60 84 44 Z" fill="#D97706"/></svg>`
+      },
+      ghudchadi: {
+        gurmukhi: 'ਸਿਹਰਾਬੰਦੀ ਅਤੇ ਘੋੜਚੜ੍ਹੀ',
+        defaultImg: 'ghudchadi.png',
+        motes: ['👑', '🌺', '✨'],
+        bg: 'linear-gradient(135deg, #FFF4E4 0%, #FDE0B6 100%)',
+        svg: `<svg viewBox="0 0 120 68" class="w-full h-full"><rect width="120" height="68" fill="#FDE0B6"/><path d="M40 48 L45 24 L60 34 L75 24 L80 48 Z" fill="#6B0F1A"/><circle cx="60" cy="18" r="5" fill="#C89D3C"/></svg>`
+      },
+      baraat: {
+        gurmukhi: 'ਸ਼ਾਹੀ ਬਰਾਤ ਅਤੇ ਮਿਲਣੀ',
+        defaultImg: 'baraat.png',
+        motes: ['🥁', '🎊', '🌸'],
+        bg: 'linear-gradient(135deg, #FCE8EE 0%, #FAD4E0 100%)',
+        svg: `<svg viewBox="0 0 120 68" class="w-full h-full"><rect width="120" height="68" fill="#FAD4E0"/><rect x="42" y="22" width="36" height="24" rx="6" fill="#6B0F1A"/><line x1="46" y1="22" x2="54" y2="46" stroke="#F4E4B8" stroke-width="2"/><line x1="66" y1="22" x2="74" y2="46" stroke="#F4E4B8" stroke-width="2"/></svg>`
+      },
+      anandkaraj: {
+        gurmukhi: 'ਆਨੰਦ ਕਾਰਜ ਅਤੇ ਗੁਰੂ ਕਾ ਲੰਗਰ',
+        defaultImg: 'anandkaraj.png',
+        motes: ['🌹', '✨', '🌸'],
+        bg: 'linear-gradient(135deg, #FFFDF7 0%, #F9E6BC 100%)',
+        svg: `<svg viewBox="0 0 120 68" class="w-full h-full"><rect width="120" height="68" fill="#F9E6BC"/><path d="M36 54 L36 36 Q60 12 84 36 L84 54 Z" fill="#C89D3C"/><rect x="53" y="40" width="14" height="14" fill="#6B0F1A"/></svg>`
+      },
+      reception: {
+        gurmukhi: 'ਸ਼ਾਹੀ ਰਿਸੈਪਸ਼ਨ ਅਤੇ ਡੋਲੀ',
+        defaultImg: 'reception.png',
+        motes: ['✨', '🥂', '💫'],
+        bg: 'linear-gradient(135deg, #4A0810 0%, #6B0F1A 100%)',
+        dark: true,
+        svg: `<svg viewBox="0 0 120 68" class="w-full h-full"><rect width="120" height="68" fill="#4A0810"/><polygon points="60,12 66,27 82,27 69,36 74,52 60,42 46,52 51,36 38,27 54,27" fill="#F4E4B8"/></svg>`
+      }
+    };
+
+    const PLAYLIST_TRACKS = [
+      {
+        id: 'kirtan', title: 'Mool Mantar • Anand Karaj', urlKey: 'kirtanUrl', style: 'kirtan', tempo: 1.25,
+        drone: [138.59, 207.65, 277.18],
+        melody: [277.18, 311.13, 349.23, 369.99, 415.30, 466.16, 415.30, 369.99, 349.23, 311.13, 277.18],
+        harmony: [207.65, 233.08, 277.18, 277.18, 311.13, 349.23, 311.13, 277.18, 277.18, 233.08, 207.65]
+      },
+      {
+        id: 'mehendi', title: 'Mehendi, Sangeet & Gharoli', urlKey: 'mehendiUrl', style: 'dholki', tempo: 0.36,
+        drone: [146.83, 220.00],
+        melody: [587.33, 587.33, 659.25, 739.99, 880.00, 739.99, 659.25, 587.33, 493.88, 587.33, 659.25, 739.99, 659.25, 587.33, 493.88, 440.00],
+        harmony: [293.66, 0, 369.99, 0, 440.00, 0, 369.99, 0, 246.94, 0, 329.63, 0, 369.99, 0, 293.66, 0],
+        perc: ['dum', 'tak', 'dum', 'tak', 'dum', 'dum', 'tak', 'tak']
+      },
+      {
+        id: 'haldi', title: 'Haldi Morning Breeze', urlKey: 'haldiUrl', style: 'santoor', tempo: 0.42,
+        drone: [164.81, 246.94],
+        melody: [659.25, 783.99, 880.00, 987.77, 1174.66, 987.77, 880.00, 783.99, 659.25, 587.33, 659.25, 783.99, 880.00, 783.99, 659.25, 587.33],
+        harmony: [329.63, 392.00, 440.00, 493.88, 587.33, 493.88, 440.00, 392.00, 329.63, 293.66, 329.63, 392.00, 440.00, 392.00, 329.63, 293.66],
+        perc: ['tak', '', 'tak', 'dum', 'tak', '', 'tak', 'dum']
+      },
+      {
+        id: 'sangeet', title: 'Sagan & Royal Raag', urlKey: 'sangeetUrl', style: 'sufi', tempo: 0.34,
+        drone: [130.81, 196.00],
+        melody: [523.25, 622.25, 698.46, 783.99, 932.33, 1046.50, 932.33, 783.99, 698.46, 622.25, 587.33, 622.25, 698.46, 783.99, 622.25, 523.25],
+        harmony: [261.63, 311.13, 349.23, 392.00, 466.16, 523.25, 466.16, 392.00, 349.23, 311.13, 293.66, 311.13, 349.23, 392.00, 311.13, 261.63],
+        perc: ['dum', 'tak', 'tak', 'dum', 'dum', 'tak', 'dum', 'tak']
+      },
+      {
+        id: 'recept', title: 'Grand Reception Waltz', urlKey: 'receptUrl', style: 'orchestra', tempo: 0.48,
+        drone: [130.81, 196.00],
+        melody: [523.25, 659.25, 783.99, 1046.50, 987.77, 783.99, 880.00, 659.25, 698.46, 880.00, 1046.50, 987.77, 783.99, 659.25, 587.33, 523.25],
+        harmony: [261.63, 329.63, 392.00, 523.25, 493.88, 392.00, 440.00, 329.63, 349.23, 440.00, 523.25, 493.88, 392.00, 329.63, 293.66, 261.63],
+        perc: ['dum', '', '', 'dum', '', '', 'dum', '', '']
+      }
+    ];
+
+    // Exact User Schedule + Essential Sikh Wedding Rituals (Milni, Guru Ka Langar & Doli)
+    const DEFAULT_EVENTS = [
+      {
+        id: 'sagan', schemaVersion: 2, day: 'day1',
+        title: 'Sagan & Ring Ceremony',
+        date: 'Friday, 2nd April 2027',
+        time: '1:00 PM',
+        venue: 'Celebration Venue, NCR',
+        dress: 'Pastel Gold, Rose & Royal Formals',
+        imgUrl: 'sagan.png',
+        desc: 'Auspicious Tilak & Shagun blessings from both families, exchange of rings, and celebratory afternoon lunch.'
+      },
+      {
+        id: 'mehendi', day: 'day1',
+        title: 'Mehendi, Ladies Sangeet & Gharoli',
+        date: 'Friday, 2nd April 2027',
+        time: '6:00 PM',
+        venue: 'Grand Courtyard & Ballroom',
+        dress: 'Mehndi Green, Mustard & Festive Jewel Tones',
+        imgUrl: 'mehendi.png',
+        desc: 'Bridal henna artistry, traditional Gharoli sacred water ritual, dholki folk songs, family dance performances, and festive dinner.'
+      },
+      {
+        id: 'haldi', day: 'day2',
+        title: 'Haldi & Vatna Ceremony',
+        date: 'Saturday, 3rd April 2027',
+        time: '7:00 AM',
+        venue: 'Celebration Lawns',
+        dress: 'Sunshine Yellow & Ivory',
+        imgUrl: 'haldi.png',
+        desc: 'Morning turmeric paste blessing at sunrise with marigold flower showers, folk songs, and traditional breakfast.'
+      },
+      {
+        id: 'ghudchadi', day: 'day2',
+        title: 'Sehrabandi & Ghudchadi',
+        date: 'Saturday, 3rd April 2027',
+        time: '9:00 AM',
+        venue: 'Groom Residence / Hotel Porch',
+        dress: 'Royal Turbans, Safas & Festive Silk',
+        imgUrl: 'ghudchadi.png',
+        desc: 'Tying of the groom’s sehra and kalgi by family elders, followed by the traditional decorated mare mounting ritual.'
+      },
+      {
+        id: 'baraat', day: 'day2',
+        title: 'Royal Baraat & Milni',
+        date: 'Saturday, 3rd April 2027',
+        time: '11:00 AM',
+        venue: 'Gurudwara Sahib Entrance',
+        dress: 'Traditional Punjabi Formals (Head Covered)',
+        imgUrl: 'baraat.png',
+        desc: 'Joyous dhol-led wedding procession arriving at the Gurudwara Sahib, followed by warm Milni garlands and welcome tea.'
+      },
+      {
+        id: 'anandkaraj', day: 'day2',
+        title: 'Anand Karaj & Guru Ka Langar',
+        date: 'Saturday, 3rd April 2027',
+        time: '12:00 PM',
+        venue: 'Sri Guru Singh Sabha Gurudwara Sahib',
+        dress: 'Modest Traditional Ethnic (Head Covered)',
+        imgUrl: 'anandkaraj.png',
+        desc: 'Sacred Ardas and four Laavan hymns around Sri Guru Granth Sahib Ji, followed by Guru Ka Langar & afternoon Doli blessings.'
+      },
+      {
+        id: 'reception', day: 'day2',
+        title: 'Grand Reception Gala',
+        date: 'Saturday, 3rd April 2027',
+        time: '8:00 PM',
+        venue: 'The Imperial Banquet, NCR',
+        dress: 'Crimson, Black-Tie & Evening Couture',
+        imgUrl: 'reception.png',
+        desc: 'Royal evening welcome of the newlyweds, couple dance, live music, gourmet dinner, and celebratory toasts.'
+      }
+    ];
+
+    const DEFAULT_VENUES = [
+      { id: 'v1', tag: '2nd April • Sagan, Mehendi & Sangeet', name: 'Celebration Venue & Lawns, NCR', addr: 'Gurugram / Delhi NCR', mapLink: 'https://maps.google.com/?q=Gurugram+Delhi+NCR', embedQuery: 'Gurugram Haryana' },
+      { id: 'v2', tag: '3rd April (12:00 PM) • Anand Karaj', name: 'Sri Guru Singh Sabha Gurudwara Sahib', addr: 'Sector 55 / Golf Course Road Extension, Gurugram', mapLink: 'https://maps.google.com/?q=Sector+55+Gurugram+Gurudwara', embedQuery: 'Sector 55 Gurugram' },
+      { id: 'v3', tag: '3rd April (8:00 PM) • Reception Gala', name: 'Grand Reception Banquet & Guest Stay', addr: 'Golf Course Road, Gurugram, NCR', mapLink: 'https://maps.google.com/?q=Golf+Course+Road+Gurugram', embedQuery: 'Golf Course Road Gurugram' }
+    ];
+
+    const DEFAULT_SETTINGS = {
+      banner: "✨ Welcome to Bhanupreet & Garvita's Wedding App! Kindly submit your RSVP & hotel room needs by March 1, 2027 ✨",
+      coupleHeading: 'Bhanupreet & Garvita',
+      hostsNames: 'Sardar Harjeet Singh & Sardarni Surinder Kaur, Harshdeep Singh & Family',
+      datePill: 'Friday & Saturday · 2nd & 3rd April 2027',
+      cityLabel: 'Delhi NCR',
+      coupleImg: '270000.jpg',
+      etiquette: 'Anand Karaj Etiquette (3rd April, 12:00 PM): All guests are requested to cover their heads with a rumala, scarf, or dupatta inside the Gurudwara Sahib Darbar Hall and remove footwear at the Joda Ghar.',
+      travelGuide: '• IGI Airport (DEL T3/T1): ~30–40 mins via NH-48 / Dwarka Expressway to Gurugram venues.\n• New Delhi Railway Station (NDLS): ~45–55 mins by cab or Yellow/Rapid Metro.\n• Baraat & Gurudwara Shuttle: Complimentary AC coaches depart from the Guest Stay at 10:30 AM on 3rd April.',
+      hospDesc: 'Need help with airport pickup, hotel check-in, or elderly assistance? Reach our coordinators anytime:',
+      phone: '+919811000000',
+      ytId: 'jfKfPfyJRdk',
+      upiId: 'bhanupreet@okicici',
+      customShagunQr: '',
+      kirtanUrl: '',
+      mehendiUrl: '',
+      haldiUrl: '',
+      sangeetUrl: '',
+      receptUrl: '',
+      aiGalleryTitle: 'Find Your Wedding Photos (AI Face Scan)',
+      aiGalleryBtn1Label: '2nd April Gallery',
+      aiGalleryUrl1: '',
+      aiGalleryBtn2Label: '3rd April Gallery',
+      aiGalleryUrl2: '',
+      adminPin: '5238'
+    };
+
+    let state = {
+      rsvps: JSON.parse(localStorage.getItem('bg27_rsvps') || '[]'),
+      blessings: JSON.parse(localStorage.getItem('bg27_blessings') || '[]'),
+      photos: JSON.parse(localStorage.getItem('bg27_photos') || '[]'),
+      settings: { ...DEFAULT_SETTINGS, ...JSON.parse(localStorage.getItem('bg27_settings') || '{}') },
+      events: JSON.parse(localStorage.getItem('bg27_events_v2') || 'null') || DEFAULT_EVENTS,
+      venues: JSON.parse(localStorage.getItem('bg27_venues') || 'null') || DEFAULT_VENUES,
+      currentPass: JSON.parse(localStorage.getItem('bg27_my_pass') || 'null'),
+      activeVenueIdx: 0,
+      activeTrackId: 'kirtan',
+      bellRings: Number(localStorage.getItem('bg27_bell_rings') || 108)
+    };
+
+    if (state.blessings.length === 0) {
+      state.blessings = [
+        { name: 'Harjeet Singh & Surinder Kaur', msg: 'Waheguru Ji bless Bhanupreet & Garvita with endless love, health, and Chardi Kala forever!', time: 'Host Family' },
+        { name: 'Harshdeep & Simran', msg: 'Counting down the days to celebrate our favorite couple on 2nd & 3rd April 2027!', time: 'Brother & Bhabhi' }
+      ];
+    }
+
+    let db = null;
+
+    function initCloud() {
+      try {
+        if (!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
+        db = firebase.firestore();
+
+        db.collection('rsvps').onSnapshot(snap => {
+          const list = []; snap.forEach(doc => list.push(doc.data()));
+          if (list.length > 0) { state.rsvps = list; localStorage.setItem('bg27_rsvps', JSON.stringify(list)); renderAdminTable(); }
+        });
+        db.collection('blessings').onSnapshot(snap => {
+          const list = []; snap.forEach(doc => list.push(doc.data()));
+          if (list.length > 0) { state.blessings = list; renderBlessings(); }
+        });
+        db.collection('photos').onSnapshot(snap => {
+          const list = []; snap.forEach(doc => list.push(doc.data()));
+          if (list.length > 0) { state.photos = list; renderPhotoWall(); }
+        });
+        db.collection('meta').doc('master').onSnapshot(doc => {
+          if (doc.exists) {
+            const data = doc.data();
+            if (data.settings) state.settings = { ...DEFAULT_SETTINGS, ...data.settings };
+            if (Array.isArray(data.events) && data.events.length) {
+              const hasNewSchedule = data.events.some(e => e.id === 'sagan' || e.id === 'ghudchadi' || e.schemaVersion === 2);
+              if (hasNewSchedule) {
+                state.events = data.events;
+              }
+            }
+            if (Array.isArray(data.venues) && data.venues.length) state.venues = data.venues;
+            localStorage.setItem('bg27_settings', JSON.stringify(state.settings));
+            localStorage.setItem('bg27_events_v2', JSON.stringify(state.events));
+            localStorage.setItem('bg27_venues', JSON.stringify(state.venues));
+            applyAllContent();
+            if (isAudioPlaying && !usingCustomMp3) {
+              const curTrack = PLAYLIST_TRACKS.find(t => t.id === state.activeTrackId) || PLAYLIST_TRACKS[0];
+              if (normalizeAudioUrl(state.settings[curTrack.urlKey])) {
+                stopAllAudio();
+                startSelectedAudio();
+              }
+            }
+          }
+        });
+      } catch (e) { console.error(e); }
+    }
+
+    // ==================== 1. SHAGUN RITUAL CURTAIN & BILINGUAL MENU ====================
+    function beginCelebrationRitual() {
+      const curtain = document.getElementById('ritual-curtain');
+      curtain.classList.add('sailing');
+      setTimeout(() => {
+        curtain.classList.add('lifted');
+        selectPlaylistTrack('kirtan', true);
+      }, 750);
+    }
+
+    function toggleEditorialMenu(open) {
+      document.getElementById('editorial-menu-overlay').classList.toggle('hidden', !open);
+    }
+
+    function navigateEditorialSection(secId) {
+      toggleEditorialMenu(false);
+      showMainStoryView();
+      setTimeout(() => {
+        document.getElementById(secId)?.scrollIntoView({ behavior: 'smooth' });
+      }, 60);
+    }
+
+    function showMainStoryView() {
+      document.getElementById('main-story-view').classList.remove('hidden');
+      document.getElementById('single-event-view').classList.add('hidden');
+      document.getElementById('admin-view').classList.add('hidden');
+    }
+
+    function openAdminView() {
+      document.getElementById('main-story-view').classList.add('hidden');
+      document.getElementById('single-event-view').classList.add('hidden');
+      document.getElementById('admin-view').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function switchAdminSubTab(subId) {
+      document.querySelectorAll('.asub-panel').forEach(el => el.classList.add('hidden'));
+      document.getElementById('asub-' + subId)?.classList.remove('hidden');
+      document.querySelectorAll('.asub-btn').forEach(btn => {
+        const active = btn.dataset.asub === subId;
+        btn.classList.toggle('bg-crimson', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('text-crimson', !active);
+      });
+      lucide.createIcons();
+    }
+
+    // ==================== 2. DUAL COUNTDOWNS & SACRED GOLDEN BELL ====================
+    function updateCountdown() {
+      const now = Date.now();
+      const d1Diff = Math.max(0, new Date('2027-04-02T13:00:00+05:30').getTime() - now);
+      const d2Diff = Math.max(0, new Date('2027-04-03T12:00:00+05:30').getTime() - now);
+
+      document.getElementById('cd-day1-days').textContent = Math.floor(d1Diff / 86400000);
+      document.getElementById('cd-day2-days').textContent = Math.floor(d2Diff / 86400000);
+
+      document.getElementById('cd-days').textContent = String(Math.floor(d2Diff / 86400000)).padStart(2, '0');
+      document.getElementById('cd-hours').textContent = String(Math.floor((d2Diff / 3600000) % 24)).padStart(2, '0');
+      document.getElementById('cd-mins').textContent = String(Math.floor((d2Diff / 60000) % 60)).padStart(2, '0');
+      document.getElementById('cd-secs').textContent = String(Math.floor((d2Diff / 1000) % 60)).padStart(2, '0');
+    }
+
+    function ringSacredBell() {
+      const bell = document.getElementById('sacred-bell-svg');
+      bell.classList.remove('bell-ringing');
+      void bell.offsetWidth;
+      bell.classList.add('bell-ringing');
+
+      state.bellRings++;
+      localStorage.setItem('bg27_bell_rings', String(state.bellRings));
+      document.getElementById('bell-count-label').textContent = `🌸 ${state.bellRings} Auspicious Bell Blessings Shimmering 🌸`;
+
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!audioCtx) audioCtx = new AC();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const now = audioCtx.currentTime;
+        [880, 1318.5, 1760, 2637].forEach((freq, i) => {
+          const osc = audioCtx.createOscillator(), g = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now);
+          g.gain.setValueAtTime(0.14 / (i + 1), now);
+          g.gain.exponentialRampToValueAtTime(0.0008, now + 2.2 - i * 0.3);
+          osc.connect(g); g.connect(audioCtx.destination);
+          osc.start(now); osc.stop(now + 2.3);
+        });
+      } catch (e) {}
+
+      const sec = document.getElementById('bell-blessing-section');
+      const petals = ['🌸', '🌼', '✨', '🌺'];
+      for (let i = 0; i < 10; i++) {
+        const p = document.createElement('span');
+        p.className = 'petal-burst text-xl';
+        p.textContent = petals[i % petals.length];
+        p.style.left = (35 + Math.random() * 30) + '%';
+        p.style.top = '48%';
+        sec.appendChild(p);
+        setTimeout(() => p.remove(), 1450);
+      }
+    }
+
+    // ==================== 3. MULTI-INSTRUMENT SOUND ENGINE ====================
+    let audioCtx = null, isAudioPlaying = false, synthTimer = null, droneNodes = [];
+
+    function toggleMusicDrawer() {
+      document.getElementById('music-drawer').classList.toggle('hidden');
+      renderPlaylistPills();
+    }
+
+    function renderPlaylistPills() {
+      document.getElementById('playlist-pills').innerHTML = PLAYLIST_TRACKS.map(t => `
+        <button onclick="selectPlaylistTrack('${t.id}', true)" class="px-3 py-1.5 rounded-full text-[11px] font-bold shrink-0 transition ${state.activeTrackId === t.id ? 'bg-crimson text-gold-light' : 'bg-parchment-warm text-crimson border border-gold/40'}">
+          ${t.title}
+        </button>
+      `).join('');
+    }
+
+    function selectPlaylistTrack(trackId, autoPlay = true) {
+      state.activeTrackId = trackId;
+      const track = PLAYLIST_TRACKS.find(t => t.id === trackId) || PLAYLIST_TRACKS[0];
+      document.getElementById('player-now-playing').textContent = track.title;
+      document.getElementById('header-track-name').textContent = track.title.split('•')[0].trim();
+      renderPlaylistPills();
+      if (autoPlay) { stopAllAudio(); startSelectedAudio(); }
+    }
+
+    function togglePlayPauseAudio() { isAudioPlaying ? stopAllAudio() : startSelectedAudio(); }
+
+    function normalizeAudioUrl(raw) {
+      let u = (raw || '').trim();
+      if (!u) return '';
+      // Convert standard GitHub blob/raw web URLs to direct raw.githubusercontent.com MP3 stream
+      const ghBlob = u.match(/^https?:\/\/github\.com\/([^\/]+)\/([^\/]+)\/(?:blob|raw)\/(.+)$/i);
+      if (ghBlob) {
+        u = `https://raw.githubusercontent.com/${ghBlob[1]}/${ghBlob[2]}/${ghBlob[3]}`;
+      }
+      // Convert Google Drive file links to direct stream
+      const gd = u.match(/drive\.google\.com\/file\/d\/([^\/]+)/i);
+      if (gd) {
+        u = `https://drive.google.com/uc?export=download&id=${gd[1]}`;
+      }
+      return u;
+    }
+
+    let usingCustomMp3 = false;
+
+    function startSelectedAudio() {
+      const track = PLAYLIST_TRACKS.find(t => t.id === state.activeTrackId) || PLAYLIST_TRACKS[0];
+      const customUrl = normalizeAudioUrl(state.settings[track.urlKey]);
+      const audioEl = document.getElementById('custom-kirtan-audio');
+      if (customUrl) {
+        audioEl.crossOrigin = 'anonymous';
+        audioEl.src = customUrl;
+        audioEl.load();
+        audioEl.play().then(() => {
+          isAudioPlaying = true;
+          usingCustomMp3 = true;
+          updatePlayerUI();
+        }).catch(err => {
+          console.warn('Custom MP3 playback failed, falling back to synth:', customUrl, err);
+          usingCustomMp3 = false;
+          startSynthTrack();
+        });
+        return;
+      }
+      usingCustomMp3 = false;
+      startSynthTrack();
+    }
+
+    function playPercHit(type, now) {
+      if (!type || !audioCtx) return;
+      const osc = audioCtx.createOscillator(), g = audioCtx.createGain();
+      if (type === 'dum') {
+        osc.type = 'sine'; osc.frequency.setValueAtTime(145, now); osc.frequency.exponentialRampToValueAtTime(52, now + 0.18);
+        g.gain.setValueAtTime(0.22, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+      } else {
+        osc.type = 'triangle'; osc.frequency.setValueAtTime(420, now); osc.frequency.exponentialRampToValueAtTime(190, now + 0.08);
+        g.gain.setValueAtTime(0.1, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+      }
+      osc.connect(g); g.connect(audioCtx.destination); osc.start(now); osc.stop(now + 0.23);
+    }
+
+    function startSynthTrack() {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!audioCtx) audioCtx = new AC();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const track = PLAYLIST_TRACKS.find(t => t.id === state.activeTrackId) || PLAYLIST_TRACKS[0];
+
+      const master = audioCtx.createGain();
+      master.gain.setValueAtTime(track.style === 'kirtan' ? 0.08 : 0.04, audioCtx.currentTime);
+      master.connect(audioCtx.destination);
+      (track.drone || [138.59, 207.65]).forEach((freq, i) => {
+        const osc = audioCtx.createOscillator(), g = audioCtx.createGain();
+        osc.type = i === 0 ? 'sine' : 'triangle';
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        g.gain.setValueAtTime(i === 0 ? 0.32 : 0.14, audioCtx.currentTime);
+        osc.connect(g); g.connect(master); osc.start();
+        droneNodes.push(osc);
+      });
+
+      let step = 0;
+      const playNote = () => {
+        if (!isAudioPlaying || !audioCtx) return;
+        const now = audioCtx.currentTime;
+        const mFreq = track.melody[step % track.melody.length];
+        const hFreq = track.harmony ? track.harmony[step % track.harmony.length] : 0;
+        const pHit  = track.perc ? track.perc[step % track.perc.length] : '';
+        playPercHit(pHit, now);
+
+        if (mFreq > 0) {
+          const o1 = audioCtx.createOscillator(), o2 = audioCtx.createOscillator(), flt = audioCtx.createBiquadFilter(), env = audioCtx.createGain();
+          const isPluck = (track.style === 'santoor' || track.style === 'dholki');
+          o1.type = isPluck ? 'triangle' : 'sawtooth'; o2.type = 'sine';
+          o1.frequency.setValueAtTime(mFreq, now); o2.frequency.setValueAtTime(mFreq * 1.003, now);
+          flt.type = 'lowpass'; flt.frequency.setValueAtTime(isPluck ? 1800 : 950, now);
+          const atk = isPluck ? 0.02 : 0.16, rel = isPluck ? track.tempo * 0.85 : track.tempo + 0.35;
+          env.gain.setValueAtTime(0.001, now); env.gain.linearRampToValueAtTime(isPluck ? 0.13 : 0.1, now + atk); env.gain.exponentialRampToValueAtTime(0.001, now + rel);
+          o1.connect(flt); o2.connect(flt); flt.connect(env); env.connect(audioCtx.destination);
+          o1.start(now); o2.start(now); o1.stop(now + rel + 0.05); o2.stop(now + rel + 0.05);
+        }
+        if (hFreq > 0) {
+          const oh = audioCtx.createOscillator(), eh = audioCtx.createGain();
+          oh.type = 'sine'; oh.frequency.setValueAtTime(hFreq, now);
+          eh.gain.setValueAtTime(0.001, now); eh.gain.linearRampToValueAtTime(0.08, now + 0.05); eh.gain.exponentialRampToValueAtTime(0.001, now + track.tempo * 0.95);
+          oh.connect(eh); eh.connect(audioCtx.destination); oh.start(now); oh.stop(now + track.tempo + 0.05);
+        }
+        step++;
+        synthTimer = setTimeout(playNote, track.tempo * 1000);
+      };
+      isAudioPlaying = true; updatePlayerUI(); playNote();
+    }
+
+    function stopAllAudio() {
+      isAudioPlaying = false; usingCustomMp3 = false; clearTimeout(synthTimer);
+      document.getElementById('custom-kirtan-audio').pause();
+      droneNodes.forEach(o => { try { o.stop(); } catch (e) {} });
+      droneNodes = []; updatePlayerUI();
+    }
+
+    function updatePlayerUI() {
+      document.getElementById('player-play-icon').setAttribute('data-lucide', isAudioPlaying ? 'pause' : 'play');
+      document.getElementById('player-play-text').textContent = isAudioPlaying ? 'Pause' : 'Play';
+      document.getElementById('header-music-icon').setAttribute('data-lucide', isAudioPlaying ? 'volume-2' : 'music');
+      lucide.createIcons();
+    }
+
+    // ==================== 4. ANIMATED ILLUSTRATED CEREMONY CARDS ====================
+    function resolveCeremonyArtwork(ev) {
+      if (EVENT_ARTWORKS[ev.id]) return EVENT_ARTWORKS[ev.id];
+      const t = (ev.title || '').toLowerCase();
+      if (t.includes('sagan') || t.includes('ring')) return EVENT_ARTWORKS.sagan;
+      if (t.includes('mehendi') || t.includes('mehndi') || t.includes('sangeet') || t.includes('gharoli')) return EVENT_ARTWORKS.mehendi;
+      if (t.includes('haldi') || t.includes('vatna')) return EVENT_ARTWORKS.haldi;
+      if (t.includes('ghudchadi') || t.includes('sehra')) return EVENT_ARTWORKS.ghudchadi;
+      if (t.includes('baraat') || t.includes('milni') || t.includes('varmala')) return EVENT_ARTWORKS.baraat;
+      if (t.includes('anand') || t.includes('karaj') || t.includes('langar')) return EVENT_ARTWORKS.anandkaraj;
+      if (t.includes('reception') || t.includes('doli')) return EVENT_ARTWORKS.reception;
+      return EVENT_ARTWORKS.anandkaraj;
+    }
+
+    function buildCeremonyArtHtml(ev, art) {
+      const resolvedArt = resolveCeremonyArtwork(ev);
+      const imgSrc = (ev.imgUrl && ev.imgUrl.trim()) ? ev.imgUrl.trim() : resolvedArt.defaultImg;
+      const motesHtml = (art.motes || ['✨', '🌸']).map((m, i) =>
+        `<span class="floating-mote" style="left:${18 + i * 32}%; animation-delay:${i * 1.6}s;">${m}</span>`
+      ).join('');
+      const fallbackSvg = encodeURIComponent(art.svg);
+      return `
+        <img src="${imgSrc}" alt="${ev.title}" class="ceremony-art-img" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,${fallbackSvg}';" />
+        <div class="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent pointer-events-none"></div>
+        ${motesHtml}
+        <span class="absolute bottom-3 left-4 px-3 py-1 rounded-full bg-crimson/90 text-gold-light border border-gold/50 text-[11px] font-bold tracking-wide shadow">
+          ${ev.date} · ${ev.time}
+        </span>
+      `;
+    }
+
+    function renderEvents(filter = 'all') {
+      const filtered = filter === 'all' ? state.events : state.events.filter(e => e.day === filter);
+      document.getElementById('events-list').innerHTML = filtered.map(ev => {
+        const art = resolveCeremonyArtwork(ev);
+        const realIdx = state.events.indexOf(ev);
+        const textCls = art.dark ? 'text-parchment' : 'text-stone-800';
+        return `
+          <div onclick="openSingleEventView(${realIdx})" style="background:${art.bg}" class="cursor-pointer rounded-3xl overflow-hidden border border-gold/50 shadow-md hover:shadow-xl transform hover:-translate-y-1 transition duration-300 flex flex-col justify-between ${textCls}">
+            <div class="ceremony-art-frame h-48 sm:h-52 w-full">
+              ${buildCeremonyArtHtml(ev, art)}
+            </div>
+            <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between space-y-3">
+              <div class="space-y-1">
+                <div class="font-gurmukhi text-xs font-bold opacity-85">${art.gurmukhi}</div>
+                <h3 class="font-display text-xl sm:text-2xl font-bold leading-snug">${ev.title}</h3>
+                <p class="font-serif text-base leading-relaxed opacity-90 pt-1">${ev.desc}</p>
+              </div>
+              <div class="pt-3 border-t border-current/15 flex items-center justify-between text-xs font-bold">
+                <span class="truncate max-w-[72%]"><i data-lucide="map-pin" class="w-3.5 h-3.5 inline mr-1"></i>${ev.venue}</span>
+                <span class="underline">Explore →</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const rsvpBox = document.getElementById('rsvp-events-checkboxes');
+      if (rsvpBox) {
+        rsvpBox.innerHTML = state.events.map(ev => `
+          <label class="flex items-center gap-2 bg-parchment p-2.5 rounded-xl border border-gold/30 cursor-pointer">
+            <input type="checkbox" name="rsvp-ev" value="${ev.title}" checked class="accent-crimson" />
+            <span class="truncate">${ev.title}</span>
+          </label>
+        `).join('');
+      }
+      lucide.createIcons();
+    }
+
+    function filterEvents(filter) {
+      document.querySelectorAll('.ev-filter').forEach(btn => {
+        const active = btn.dataset.filter === filter;
+        btn.classList.toggle('bg-crimson', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('bg-white', !active);
+        btn.classList.toggle('text-crimson', !active);
+      });
+      renderEvents(filter);
+    }
+
+    function openSingleEventView(idx) {
+      const ev = state.events[idx];
+      if (!ev) return;
+      const art = resolveCeremonyArtwork(ev);
+
+      document.getElementById('main-story-view').classList.add('hidden');
+      document.getElementById('admin-view').classList.add('hidden');
+      document.getElementById('single-event-view').classList.remove('hidden');
+
+      const card = document.getElementById('single-event-card');
+      card.style.background = art.bg;
+      card.className = `rounded-[2.25rem] overflow-hidden border-2 border-gold shadow-2xl ${art.dark ? 'text-parchment' : 'text-stone-900'}`;
+
+      document.getElementById('se-art-banner').innerHTML = buildCeremonyArtHtml(ev, art);
+      document.getElementById('se-gurmukhi').textContent = art.gurmukhi;
+      document.getElementById('se-title').textContent = ev.title;
+      document.getElementById('se-desc').textContent = ev.desc;
+      document.getElementById('se-datetime').textContent = `${ev.date} · ${ev.time}`;
+      document.getElementById('se-venue').textContent = ev.venue;
+      document.getElementById('se-dress').textContent = ev.dress;
+
+      const trackMap = { sagan: 'sangeet', mehendi: 'mehendi', haldi: 'haldi', ghudchadi: 'mehendi', baraat: 'mehendi', anandkaraj: 'kirtan', reception: 'recept' };
+      document.getElementById('se-music-btn').onclick = () => {
+        document.getElementById('music-drawer').classList.remove('hidden');
+        selectPlaylistTrack(trackMap[ev.id] || 'kirtan', true);
+      };
+      document.getElementById('se-cal-btn').onclick = () => downloadSingleICS(ev.title, ev.date, ev.venue);
+
+      lucide.createIcons();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ==================== 5. VENUES, POLAROIDS, BLESSINGS, RSVP & ADMIN ====================
+    function renderVenuesSection(idx = 0) {
+      if (!state.venues.length) return;
+      state.activeVenueIdx = Math.min(idx, state.venues.length - 1);
+      document.getElementById('visual-venues-grid').innerHTML = state.venues.map((v, i) => {
+        const active = i === state.activeVenueIdx;
+        const fallbackQ = encodeURIComponent((v.name || '') + ' ' + (v.addr || ''));
+        const mapHref = (v.mapLink && v.mapLink.trim()) ? v.mapLink.trim() : `https://maps.google.com/?q=${fallbackQ}`;
+        return `
+          <div onclick="renderVenuesSection(${i})" class="cursor-pointer rounded-3xl p-5 border-2 transition flex flex-col justify-between space-y-4 ${active ? 'bg-crimson text-white border-gold shadow-lg' : 'bg-white text-stone-800 border-gold/40 hover:border-crimson/40'}">
+            <div class="space-y-1.5">
+              <div class="text-[10px] font-bold uppercase tracking-widest ${active ? 'text-gold-light' : 'text-gold-dark'}">${v.tag || ''}</div>
+              <h3 class="font-serif text-xl font-bold leading-snug">${v.name || ''}</h3>
+              <p class="text-xs opacity-85">${v.addr || ''}</p>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-current/15">
+              <span class="text-[11px] font-bold">${active ? '● Map Active' : 'Tap to Preview'}</span>
+              <a href="${mapHref}" target="_blank" rel="noopener" onclick="event.stopPropagation()" class="px-3 py-1.5 rounded-full text-[11px] font-bold flex items-center gap-1 ${active ? 'bg-gold text-crimson-dark' : 'bg-crimson text-white'}">
+                <i data-lucide="navigation" class="w-3 h-3"></i> Directions
+              </a>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const activeV = state.venues[state.activeVenueIdx];
+      const embedQ = encodeURIComponent((activeV.embedQuery && activeV.embedQuery.trim()) ? activeV.embedQuery.trim() : ((activeV.name || '') + ' ' + (activeV.addr || '')));
+      document.getElementById('venue-iframe').src = `https://maps.google.com/maps?q=${embedQ}&t=&z=14&ie=UTF8&iwloc=&output=embed`;
+      lucide.createIcons();
+    }
+
+    function handlePhotoUpload(event) {
+      const file = event.target.files?.[0]; if (!file) return;
+      const caption = prompt('Add a short Polaroid caption:', 'Celebrating Bhanu & Garvita!') || 'Wedding Memories';
+      const reader = new FileReader();
+      reader.onload = e => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          const scale = Math.min(1, 640 / img.width);
+          canvas.width = img.width * scale; canvas.height = img.height * scale;
+          canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+          const item = { id: 'ph-' + Date.now(), src: canvas.toDataURL('image/jpeg', 0.72), caption: caption.trim(), likes: 1 };
+          state.photos.unshift(item);
+          localStorage.setItem('bg27_photos', JSON.stringify(state.photos.slice(0, 24)));
+          if (db) db.collection('photos').doc(item.id).set(item).catch(console.error);
+          renderPhotoWall();
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function renderPhotoWall() {
+      const grid = document.getElementById('photo-wall-grid');
+      if (state.photos.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-8 text-xs text-stone-400 bg-parchment rounded-2xl border border-dashed border-gold/40">No Polaroids pinned yet. Tap "Pin a Polaroid" above to share the first photo!</div>`;
+        return;
+      }
+      const tilts = ['-rotate-2', 'rotate-2', '-rotate-1', 'rotate-1'];
+      grid.innerHTML = state.photos.map((p, idx) => `
+        <div class="polaroid-frame ${tilts[idx % tilts.length]} relative">
+          <div class="aspect-square rounded overflow-hidden bg-stone-100"><img src="${p.src}" class="w-full h-full object-cover" /></div>
+          <div class="mt-2 flex items-center justify-between gap-1 px-1">
+            <span class="font-hand text-base text-stone-700 truncate">${p.caption || 'Bhanu & Garvita'}</span>
+            <button onclick="likePhoto(${idx})" class="text-xs font-bold text-crimson shrink-0">❤️ ${p.likes || 1}</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function likePhoto(idx) {
+      state.photos[idx].likes = (state.photos[idx].likes || 1) + 1;
+      localStorage.setItem('bg27_photos', JSON.stringify(state.photos));
+      renderPhotoWall();
+    }
+
+    function submitBlessing(e) {
+      e.preventDefault();
+      const item = { id: 'bl-' + Date.now(), name: document.getElementById('bless-name').value.trim(), msg: document.getElementById('bless-msg').value.trim(), time: new Date().toLocaleDateString() };
+      state.blessings.unshift(item);
+      localStorage.setItem('bg27_blessings', JSON.stringify(state.blessings));
+      if (db) db.collection('blessings').doc(item.id).set(item).catch(console.error);
+      document.getElementById('bless-name').value = ''; document.getElementById('bless-msg').value = '';
+      renderBlessings();
+    }
+
+    function renderBlessings() {
+      document.getElementById('blessings-list').innerHTML = state.blessings.map(b => `
+        <div class="bg-parchment p-4 rounded-2xl border border-gold/40">
+          <p class="font-serif italic text-base text-stone-800">“${b.msg}”</p>
+          <div class="mt-2 flex items-center justify-between text-xs font-bold text-crimson"><span>— ${b.name}</span><span class="text-[10px] text-stone-400 font-normal">${b.time || ''}</span></div>
+        </div>
+      `).join('');
+    }
+
+    function goRsvpStep(step) {
+      if (step === 2 && (!document.getElementById('rsvp-name').value.trim() || !document.getElementById('rsvp-phone').value.trim())) {
+        alert('Please enter your Full Name and WhatsApp/Phone first.'); return;
+      }
+      [1, 2, 3].forEach(n => {
+        document.getElementById('rsvp-step-' + n).classList.toggle('hidden', n !== step);
+        document.getElementById('step-pill-' + n).className = n <= step
+          ? 'w-7 h-7 rounded-full bg-crimson text-white flex items-center justify-center'
+          : 'w-7 h-7 rounded-full bg-parchment-warm text-crimson border border-gold flex items-center justify-center';
+      });
+    }
+
+    function submitRSVP(e) {
+      e.preventDefault();
+      const events = Array.from(document.querySelectorAll('input[name="rsvp-ev"]:checked')).map(c => c.value);
+      const hotelNeed = document.getElementById('rsvp-hotel-need').checked;
+      const code = 'BG27-' + Math.floor(100 + Math.random() * 900);
+      const entry = {
+        id: code, name: document.getElementById('rsvp-name').value.trim(), phone: document.getElementById('rsvp-phone').value.trim(),
+        side: document.getElementById('rsvp-side').value, guests: parseInt(document.getElementById('rsvp-guests').value, 10) || 1,
+        travel: document.getElementById('rsvp-travel').value, events,
+        hotel: hotelNeed ? `${document.getElementById('rsvp-checkin').value} to ${document.getElementById('rsvp-checkout').value}` : 'No',
+        checkedIn: false, createdAt: new Date().toISOString()
+      };
+      state.rsvps.unshift(entry); state.currentPass = entry;
+      localStorage.setItem('bg27_rsvps', JSON.stringify(state.rsvps));
+      localStorage.setItem('bg27_my_pass', JSON.stringify(entry));
+      if (db) db.collection('rsvps').doc(entry.id).set(entry).catch(console.error);
+      renderPassCard(entry); renderAdminTable(); goRsvpStep(1);
+      alert(`Dhanwaad ${entry.name}! Your RSVP is confirmed and VIP Pass (${entry.id}) is ready.`);
+    }
+
+    function renderPassCard(pass) {
+      const qrBox = document.getElementById('qrcode-box'); qrBox.innerHTML = '';
+      new QRCode(qrBox, { text: pass ? `BG27|${pass.id}|${pass.name}|PAX:${pass.guests}` : 'BG27-GUEST-INVITE', width: 152, height: 152, colorDark: '#6B0F1A', colorLight: '#FFFFFF' });
+      if (pass) {
+        document.getElementById('pass-guest-name').textContent = pass.name;
+        document.getElementById('pass-code').textContent = `PASS ID: ${pass.id} • ${pass.guests} PAX`;
+        document.getElementById('pass-meta').textContent = `${pass.side} • Hotel: ${pass.hotel}`;
+      }
+    }
+
+    function lookupPass() {
+      const q = document.getElementById('lookup-query').value.trim().toLowerCase(); if (!q) return;
+      const found = state.rsvps.find(r => r.name.toLowerCase().includes(q) || r.phone.toLowerCase().includes(q) || r.id.toLowerCase() === q);
+      if (found) { state.currentPass = found; localStorage.setItem('bg27_my_pass', JSON.stringify(found)); renderPassCard(found); }
+      else alert('No matching RSVP found yet.');
+    }
+
+    function downloadPassPNG() {
+      const qrCanvas = document.querySelector('#qrcode-box canvas'); if (!qrCanvas) return;
+      const canvas = document.createElement('canvas'); canvas.width = 600; canvas.height = 820;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#6B0F1A'; ctx.fillRect(0, 0, 600, 820);
+      ctx.strokeStyle = '#C89D3C'; ctx.lineWidth = 10; ctx.strokeRect(24, 24, 552, 772);
+      ctx.fillStyle = '#F4E4B8'; ctx.font = 'bold 20px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('OFFICIAL WEDDING VIP ENTRY PASS', 300, 85);
+      ctx.fillStyle = '#FFFFFF'; ctx.font = 'bold 34px serif'; ctx.fillText(state.settings.coupleHeading.toUpperCase(), 300, 140);
+      ctx.font = '18px sans-serif'; ctx.fillText(`${state.settings.datePill} • ${state.settings.cityLabel}`, 300, 175);
+      ctx.fillStyle = '#FFFFFF'; ctx.fillRect(160, 220, 280, 280);
+      ctx.drawImage(qrCanvas, 175, 235, 250, 250);
+      const p = state.currentPass || { name: 'Honored Guest', id: 'BG27-VIP', guests: 1 };
+      ctx.fillStyle = '#F4E4B8'; ctx.font = 'bold 32px serif'; ctx.fillText(p.name, 300, 565);
+      ctx.fillStyle = '#FFFFFF'; ctx.font = 'bold 22px monospace'; ctx.fillText(`PASS ID: ${p.id} | ADMITS: ${p.guests}`, 300, 615);
+      const link = document.createElement('a'); link.download = `${p.id}-VIP-Pass.png`; link.href = canvas.toDataURL('image/png'); link.click();
+    }
+
+    function extractYoutubeId(input) {
+      const val = (input || '').trim();
+      const m = val.match(/(?:v=|youtu\.be\/|embed\/)([a-zA-Z0-9_-]{11})/);
+      return m ? m[1] : (val || 'jfKfPfyJRdk');
+    }
+
+    function checkAiGalleryLink(e, key) {
+      const url = (state.settings[key] || '').trim();
+      if (!url) { e.preventDefault(); alert('Our HD wedding photos will be unlocked here right after the celebrations!'); return false; }
+      return true;
+    }
+
+    function applyAllContent() {
+      const s = state.settings;
+      document.getElementById('top-announcement').textContent = s.banner;
+      document.getElementById('invite-couple-heading').textContent = s.coupleHeading;
+      document.getElementById('invite-hosts-names').textContent = s.hostsNames;
+      document.getElementById('invite-date-pill').textContent = s.datePill;
+      document.getElementById('invite-city-label').textContent = s.cityLabel;
+      document.getElementById('header-date-city').textContent = `${s.datePill} • ${s.cityLabel}`;
+      document.getElementById('hero-couple-img').src = s.coupleImg || '270000.jpg';
+      document.getElementById('etiquette-text').textContent = s.etiquette;
+
+      document.getElementById('travel-guide-content').innerHTML = (s.travelGuide || '').split('\n').map(line => `<p>${line}</p>`).join('');
+      document.getElementById('hosp-desc').textContent = s.hospDesc;
+      document.getElementById('hosp-call-btn').href = `tel:${s.phone}`;
+      document.getElementById('hosp-wa-btn').href = `https://wa.me/${s.phone.replace(/\D/g, '')}?text=Sat%20Sri%20Akal!%20Need%20hospitality%20assistance.`;
+      document.getElementById('youtube-live-iframe').src = `https://www.youtube.com/embed/${extractYoutubeId(s.ytId)}`;
+
+      document.getElementById('ai-gallery-title').textContent = s.aiGalleryTitle || DEFAULT_SETTINGS.aiGalleryTitle;
+      document.getElementById('ai-gallery-btn1-label').textContent = s.aiGalleryBtn1Label || DEFAULT_SETTINGS.aiGalleryBtn1Label;
+      document.getElementById('ai-gallery-btn1').href = (s.aiGalleryUrl1 && s.aiGalleryUrl1.trim()) ? s.aiGalleryUrl1.trim() : '#';
+
+      const b2 = document.getElementById('ai-gallery-btn2');
+      document.getElementById('ai-gallery-btn2-label').textContent = s.aiGalleryBtn2Label || DEFAULT_SETTINGS.aiGalleryBtn2Label;
+      if (s.aiGalleryUrl2 && s.aiGalleryUrl2.trim()) { b2.href = s.aiGalleryUrl2.trim(); b2.classList.remove('hidden'); b2.classList.add('flex'); }
+      else { b2.classList.add('hidden'); b2.classList.remove('flex'); }
+
+      renderEvents('all');
+      renderVenuesSection(state.activeVenueIdx);
+    }
+
+    function downloadMasterICS() {
+      triggerDownload(['BEGIN:VCALENDAR','VERSION:2.0','BEGIN:VEVENT','DTSTART:20270402T073000Z','DTEND:20270403T180000Z',`SUMMARY:${state.settings.coupleHeading} Wedding Celebrations`,`LOCATION:${state.settings.cityLabel}`,'END:VEVENT','END:VCALENDAR'].join('\r\n'), 'Bhanupreet-Garvita-Wedding.ics', 'text/calendar');
+    }
+
+    function downloadSingleICS(title, dateStr, venue) {
+      const isDay2 = dateStr.includes('3rd April') || dateStr.includes('April 3');
+      triggerDownload(['BEGIN:VCALENDAR','VERSION:2.0','BEGIN:VEVENT',`DTSTART:${isDay2?'20270403T063000Z':'20270402T073000Z'}`,`DTEND:${isDay2?'20270403T103000Z':'20270402T123000Z'}`,`SUMMARY:${title} - ${state.settings.coupleHeading}`,`LOCATION:${venue}`,'END:VEVENT','END:VCALENDAR'].join('\r\n'), `${title.replace(/\s+/g, '-')}.ics`, 'text/calendar');
+    }
+
+    function triggerDownload(content, filename, mime) {
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([content], { type: mime })); a.download = filename; a.click();
+    }
+
+    function shareWhatsApp() {
+      const text = encodeURIComponent(`ੴ Sat Sri Akal!\n\nWith the blessings of Waheguru Ji & our families, we cordially invite you to the wedding celebrations of *${state.settings.coupleHeading}* on *${state.settings.datePill}*.\n\nOpen our Wedding App:\n${window.location.href}`);
+      window.open(`https://wa.me/?text=${text}`, '_blank');
+    }
+
+    function openShagunModal() {
+      const upi = state.settings.upiId || 'bhanupreet@okicici';
+      document.getElementById('shagun-upi-display').textContent = upi;
+      const box = document.getElementById('shagun-qr-box'); box.innerHTML = '';
+      if (state.settings.customShagunQr && state.settings.customShagunQr.trim()) {
+        box.innerHTML = `<img src="${state.settings.customShagunQr}" alt="Shagun QR" class="w-full h-full object-contain rounded-lg" />`;
+      } else {
+        new QRCode(box, { text: `upi://pay?pa=${upi}&pn=Bhanupreet%20Singh&cu=INR`, width: 168, height: 168, colorDark: '#6B0F1A', colorLight: '#FFFFFF' });
+      }
+      document.getElementById('shagun-modal').classList.remove('hidden');
+    }
+
+    // ==================== CLOUD ADMIN LOGIC ====================
+    function testAdminAudio(inputId) {
+      const raw = document.getElementById(inputId).value;
+      const url = normalizeAudioUrl(raw);
+      if (!url) { alert('Paste a GitHub MP3 link first!'); return; }
+      document.getElementById(inputId).value = url;
+      stopAllAudio();
+      const audioEl = document.getElementById('custom-kirtan-audio');
+      audioEl.src = url;
+      audioEl.play().then(() => {
+        isAudioPlaying = true;
+        usingCustomMp3 = true;
+        updatePlayerUI();
+        alert('Playing your GitHub MP3! Remember to tap "Save & Publish All" so guests hear it too.');
+      }).catch(() => {
+        alert('Could not play that link. Make sure your GitHub repository is Public and the file is an .mp3!');
+      });
+    }
+
+    function unlockAdmin() {
+      const activePin = (state.settings.adminPin || '5238').trim();
+      if (document.getElementById('admin-pin-input').value.trim() === activePin) {
+        document.getElementById('admin-lock-screen').classList.add('hidden');
+        document.getElementById('admin-dashboard').classList.remove('hidden');
+        populateAllAdminEditors(); renderAdminTable();
+      } else alert('Incorrect Host PIN.');
+    }
+
+    function lockAdmin() {
+      document.getElementById('admin-dashboard').classList.add('hidden');
+      document.getElementById('admin-lock-screen').classList.remove('hidden');
+      document.getElementById('admin-pin-input').value = '';
+    }
+
+    function renderAdminTable() {
+      document.getElementById('stat-rsvps').textContent = state.rsvps.length;
+      document.getElementById('stat-pax').textContent = state.rsvps.reduce((s, r) => s + (Number(r.guests) || 1), 0);
+      document.getElementById('stat-rooms').textContent = state.rsvps.filter(r => r.hotel && r.hotel !== 'No').length;
+      document.getElementById('stat-checkedin').textContent = state.rsvps.filter(r => r.checkedIn).length;
+      const tbody = document.getElementById('admin-guest-tbody');
+      if (state.rsvps.length === 0) { tbody.innerHTML = `<tr><td colspan="5" class="py-4 text-center text-stone-400">No RSVPs recorded yet.</td></tr>`; return; }
+      tbody.innerHTML = state.rsvps.map((r, idx) => `
+        <tr>
+          <td class="py-2.5 pr-3 font-mono font-bold text-crimson">${r.id}</td>
+          <td class="py-2.5 pr-3"><div class="font-semibold">${r.name}</div><div class="text-[11px] text-stone-500">${r.phone} • ${r.side}</div></td>
+          <td class="py-2.5 pr-3 font-bold">${r.guests}</td>
+          <td class="py-2.5 pr-3">${r.hotel}</td>
+          <td class="py-2.5 pr-3 flex items-center gap-1.5">
+            <button onclick="toggleCheckIn(${idx})" class="px-2.5 py-1 rounded-full text-[11px] font-bold ${r.checkedIn ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">${r.checkedIn ? '✓ Checked In' : 'Mark Entry'}</button>
+            <button onclick="deleteGuest(${idx})" class="px-2 py-1 rounded-full text-[11px] bg-red-50 text-red-700 font-bold">✕</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function toggleCheckIn(idx) {
+      state.rsvps[idx].checkedIn = !state.rsvps[idx].checkedIn;
+      localStorage.setItem('bg27_rsvps', JSON.stringify(state.rsvps));
+      if (db) db.collection('rsvps').doc(state.rsvps[idx].id).update({ checkedIn: state.rsvps[idx].checkedIn }).catch(console.error);
+      renderAdminTable();
+    }
+
+    function deleteGuest(idx) {
+      if (!confirm(`Remove ${state.rsvps[idx].name}?`)) return;
+      const removed = state.rsvps.splice(idx, 1)[0];
+      localStorage.setItem('bg27_rsvps', JSON.stringify(state.rsvps));
+      if (db && removed?.id) db.collection('rsvps').doc(removed.id).delete().catch(console.error);
+      renderAdminTable();
+    }
+
+    function addWalkInGuest() {
+      const name = prompt('Walk-in Guest Full Name:'); if (!name) return;
+      const guests = parseInt(prompt('Number of Guests:', '2') || '1', 10);
+      const entry = { id: 'BG27-W' + Math.floor(10 + Math.random() * 89), name: name.trim(), phone: 'Walk-In', side: 'Family Guest', guests, travel: 'Local', events: ['Anand Karaj', 'Reception Gala'], hotel: 'No', checkedIn: true, createdAt: new Date().toISOString() };
+      state.rsvps.unshift(entry); localStorage.setItem('bg27_rsvps', JSON.stringify(state.rsvps));
+      if (db) db.collection('rsvps').doc(entry.id).set(entry).catch(console.error);
+      renderAdminTable();
+    }
+
+    function exportCSV() {
+      const headers = ['Pass ID', 'Name', 'Phone', 'Side', 'Guests', 'Travel', 'Hotel', 'Checked In'];
+      const rows = state.rsvps.map(r => [r.id, `"${r.name}"`, `"${r.phone}"`, `"${r.side}"`, r.guests, `"${r.travel}"`, `"${r.hotel}"`, r.checkedIn ? 'Yes' : 'No'].join(','));
+      triggerDownload([headers.join(','), ...rows].join('\n'), 'Bhanupreet-Garvita-GuestList.csv', 'text/csv');
+    }
+
+    function handleCoupleImageUpload(event) {
+      const file = event.target.files?.[0]; if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          const scale = Math.min(1, 600 / Math.max(img.width, img.height));
+          canvas.width = img.width * scale; canvas.height = img.height * scale;
+          canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.82);
+          document.getElementById('cfg-couple-img-url').value = dataUrl;
+          document.getElementById('admin-couple-preview').src = dataUrl;
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function resetCoupleImage() {
+      document.getElementById('cfg-couple-img-url').value = '270000.jpg';
+      document.getElementById('admin-couple-preview').src = '270000.jpg';
+    }
+
+    function handleShagunQrUpload(event) {
+      const file = event.target.files?.[0]; if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          const scale = Math.min(1, 450 / Math.max(img.width, img.height));
+          canvas.width = img.width * scale; canvas.height = img.height * scale;
+          canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+          state.settings.customShagunQr = canvas.toDataURL('image/png');
+          document.getElementById('admin-shagun-qr-status').textContent = '✓ Custom QR image loaded! Tap Publish QR & PIN Live.';
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearCustomShagunQr() {
+      state.settings.customShagunQr = '';
+      document.getElementById('admin-shagun-qr-status').textContent = 'Switched back to auto UPI QR.';
+    }
+
+    function populateAllAdminEditors() {
+      const s = state.settings;
+      document.getElementById('cfg-banner').value = s.banner;
+      document.getElementById('cfg-couple-heading').value = s.coupleHeading;
+      document.getElementById('cfg-hosts-names').value = s.hostsNames;
+      document.getElementById('cfg-date-pill').value = s.datePill;
+      document.getElementById('cfg-city-label').value = s.cityLabel;
+      document.getElementById('cfg-couple-img-url').value = s.coupleImg || '270000.jpg';
+      document.getElementById('admin-couple-preview').src = s.coupleImg || '270000.jpg';
+      document.getElementById('cfg-kirtan-url').value = s.kirtanUrl || '';
+      document.getElementById('cfg-mehendi-url').value = s.mehendiUrl || '';
+      document.getElementById('cfg-haldi-url').value = s.haldiUrl || '';
+      document.getElementById('cfg-sangeet-url').value = s.sangeetUrl || '';
+      document.getElementById('cfg-recept-url').value = s.receptUrl || '';
+      document.getElementById('cfg-yt-id').value = s.ytId || '';
+      document.getElementById('cfg-ai-title').value = s.aiGalleryTitle || DEFAULT_SETTINGS.aiGalleryTitle;
+      document.getElementById('cfg-ai-btn1-label').value = s.aiGalleryBtn1Label || DEFAULT_SETTINGS.aiGalleryBtn1Label;
+      document.getElementById('cfg-ai-url1').value = s.aiGalleryUrl1 || '';
+      document.getElementById('cfg-ai-btn2-label').value = s.aiGalleryBtn2Label || DEFAULT_SETTINGS.aiGalleryBtn2Label;
+      document.getElementById('cfg-ai-url2').value = s.aiGalleryUrl2 || '';
+      document.getElementById('cfg-etiquette').value = s.etiquette || '';
+      document.getElementById('cfg-travel-guide').value = s.travelGuide || '';
+      document.getElementById('cfg-phone').value = s.phone || '';
+      document.getElementById('cfg-hosp-desc').value = s.hospDesc || '';
+      document.getElementById('cfg-upi-id').value = s.upiId || '';
+      document.getElementById('cfg-admin-pin').value = s.adminPin || '5238';
+      document.getElementById('admin-shagun-qr-status').textContent = s.customShagunQr ? 'Custom QR image currently active.' : 'Auto UPI QR currently active.';
+
+      renderAdminEventsEditor();
+      renderAdminVenuesEditor();
+    }
+
+    function renderAdminEventsEditor() {
+      document.getElementById('admin-events-editor').innerHTML = state.events.map((ev, i) => `
+        <div class="bg-parchment p-4 rounded-2xl border border-gold/40 space-y-2.5 text-xs">
+          <div class="flex items-center justify-between"><span class="font-bold text-crimson uppercase">Function #${i + 1}</span><button onclick="removeEventCard(${i})" class="text-red-700 font-bold">Remove</button></div>
+          <div class="grid sm:grid-cols-3 gap-2">
+            <div><label class="text-[11px] text-stone-500">Title</label><input data-ev-idx="${i}" data-ev-key="title" value="${ev.title}" class="w-full px-2.5 py-1.5 rounded-lg border border-gold/40 bg-white font-semibold" /></div>
+            <div><label class="text-[11px] text-stone-500">Date</label><input data-ev-idx="${i}" data-ev-key="date" value="${ev.date}" class="w-full px-2.5 py-1.5 rounded-lg border border-gold/40 bg-white" /></div>
+            <div><label class="text-[11px] text-stone-500">Time</label><input data-ev-idx="${i}" data-ev-key="time" value="${ev.time}" class="w-full px-2.5 py-1.5 rounded-lg border border-gold/40 bg-white" /></div>
+            <div><label class="text-[11px] text-stone-500">Venue</label><input data-ev-idx="${i}" data-ev-key="venue" value="${ev.venue}" class="w-full px-2.5 py-1.5 rounded-lg border border-gold/40 bg-white" /></div>
+            <div><label class="text-[11px] text-stone-500">Dress Code</label><input data-ev-idx="${i}" data-ev-key="dress" value="${ev.dress}" class="w-full px-2.5 py-1.5 rounded-lg border border-gold/40 bg-white" /></div>
+            <div><label class="text-[11px] text-stone-500">Day</label><select data-ev-idx="${i}" data-ev-key="day" class="w-full px-2.5 py-1.5 rounded-lg border border-gold/40 bg-white"><option value="day1" ${ev.day === 'day1' ? 'selected' : ''}>2nd April</option><option value="day2" ${ev.day === 'day2' ? 'selected' : ''}>3rd April</option></select></div>
+            <div class="sm:col-span-3"><label class="text-[11px] text-stone-500">Illustration Image Filename or URL (e.g., sagan.png or https://...)</label><input data-ev-idx="${i}" data-ev-key="imgUrl" value="${ev.imgUrl || ''}" class="w-full px-2.5 py-1.5 rounded-lg border border-gold/40 bg-white font-mono" /></div>
+            <div class="sm:col-span-3"><label class="text-[11px] text-stone-500">Description</label><input data-ev-idx="${i}" data-ev-key="desc" value="${ev.desc}" class="w-full px-2.5 py-1.5 rounded-lg border border-gold/40 bg-white" /></div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function resetDefaultSchedule() {
+      if (!confirm('Reset all functions back to the April 2 & April 3 default schedule and matching illustrations?')) return;
+      state.events = JSON.parse(JSON.stringify(DEFAULT_EVENTS));
+      localStorage.setItem('bg27_events_v2', JSON.stringify(state.events));
+      renderAdminEventsEditor();
+      applyAllContent();
+    }
+
+    function addNewEventCard() {
+      state.events.push({ id: 'anandkaraj', schemaVersion: 2, day: 'day2', title: 'New Celebration', date: 'Saturday, 3rd April 2027', time: '5:00 PM', venue: 'Venue Name', dress: 'Festive Ethnic', imgUrl: 'anandkaraj.png', desc: 'Celebration details.' });
+      renderAdminEventsEditor();
+    }
+
+    function removeEventCard(idx) { state.events.splice(idx, 1); renderAdminEventsEditor(); }
+
+    function renderAdminVenuesEditor() {
+      document.getElementById('admin-venues-editor').innerHTML = state.venues.map((v, i) => `
+        <div class="bg-parchment p-4 rounded-2xl border border-gold/40 space-y-2.5 text-xs">
+          <div class="flex items-center justify-between"><span class="font-bold text-crimson uppercase">Venue #${i + 1}</span>${state.venues.length > 1 ? `<button onclick="removeVenueCard(${i})" class="text-red-700 font-bold">Remove</button>` : ''}</div>
+          <div class="grid sm:grid-cols-2 gap-2">
+            <div><label class="text-[11px] text-stone-500">Occasion Tag</label><input data-vn-idx="${i}" data-vn-key="tag" value="${v.tag}" class="w-full px-2.5 py-1.5 rounded-lg border border-gold/40 bg-white" /></div>
+            <div><label class="text-[11px] text-stone-500">Venue Name</label><input data-vn-idx="${i}" data-vn-key="name" value="${v.name}" class="w-full px-2.5 py-1.5 rounded-lg border border-gold/40 bg-white font-semibold" /></div>
+            <div><label class="text-[11px] text-stone-500">Address</label><input data-vn-idx="${i}" data-vn-key="addr" value="${v.addr}" class="w-full px-2.5 py-1.5 rounded-lg border border-gold/40 bg-white" /></div>
+            <div><label class="text-[11px] text-stone-500">Exact Google Maps URL</label><input data-vn-idx="${i}" data-vn-key="mapLink" value="${v.mapLink || ''}" class="w-full px-2.5 py-1.5 rounded-lg border border-gold/40 bg-white" /></div>
+            <div class="sm:col-span-2"><label class="text-[11px] text-stone-500">Map Preview Search Query</label><input data-vn-idx="${i}" data-vn-key="embedQuery" value="${v.embedQuery || ''}" class="w-full px-2.5 py-1.5 rounded-lg border border-gold/40 bg-white" /></div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function addNewVenueCard() {
+      state.venues.push({ id: 'v-' + Date.now(), tag: 'Wedding Venue', name: 'New Venue', addr: 'Delhi NCR', mapLink: 'https://maps.google.com', embedQuery: 'Gurugram NCR' });
+      renderAdminVenuesEditor();
+    }
+
+    function removeVenueCard(idx) { state.venues.splice(idx, 1); renderAdminVenuesEditor(); }
+
+    function saveAllCloudData() {
+      state.settings = {
+        banner: document.getElementById('cfg-banner').value.trim() || DEFAULT_SETTINGS.banner,
+        coupleHeading: document.getElementById('cfg-couple-heading').value.trim() || DEFAULT_SETTINGS.coupleHeading,
+        hostsNames: document.getElementById('cfg-hosts-names').value.trim() || DEFAULT_SETTINGS.hostsNames,
+        datePill: document.getElementById('cfg-date-pill').value.trim() || DEFAULT_SETTINGS.datePill,
+        cityLabel: document.getElementById('cfg-city-label').value.trim() || DEFAULT_SETTINGS.cityLabel,
+        coupleImg: document.getElementById('cfg-couple-img-url').value.trim() || '270000.jpg',
+        kirtanUrl: normalizeAudioUrl(document.getElementById('cfg-kirtan-url').value),
+        mehendiUrl: normalizeAudioUrl(document.getElementById('cfg-mehendi-url').value),
+        haldiUrl: normalizeAudioUrl(document.getElementById('cfg-haldi-url').value),
+        sangeetUrl: normalizeAudioUrl(document.getElementById('cfg-sangeet-url').value),
+        receptUrl: normalizeAudioUrl(document.getElementById('cfg-recept-url').value),
+        ytId: document.getElementById('cfg-yt-id').value.trim() || DEFAULT_SETTINGS.ytId,
+        aiGalleryTitle: document.getElementById('cfg-ai-title').value.trim() || DEFAULT_SETTINGS.aiGalleryTitle,
+        aiGalleryBtn1Label: document.getElementById('cfg-ai-btn1-label').value.trim() || DEFAULT_SETTINGS.aiGalleryBtn1Label,
+        aiGalleryUrl1: document.getElementById('cfg-ai-url1').value.trim(),
+        aiGalleryBtn2Label: document.getElementById('cfg-ai-btn2-label').value.trim() || DEFAULT_SETTINGS.aiGalleryBtn2Label,
+        aiGalleryUrl2: document.getElementById('cfg-ai-url2').value.trim(),
+        etiquette: document.getElementById('cfg-etiquette').value.trim() || DEFAULT_SETTINGS.etiquette,
+        travelGuide: document.getElementById('cfg-travel-guide').value.trim() || DEFAULT_SETTINGS.travelGuide,
+        phone: document.getElementById('cfg-phone').value.trim() || DEFAULT_SETTINGS.phone,
+        hospDesc: document.getElementById('cfg-hosp-desc').value.trim() || DEFAULT_SETTINGS.hospDesc,
+        upiId: document.getElementById('cfg-upi-id').value.trim() || DEFAULT_SETTINGS.upiId,
+        customShagunQr: state.settings.customShagunQr || '',
+        adminPin: document.getElementById('cfg-admin-pin').value.trim() || '5238'
+      };
+
+      document.querySelectorAll('[data-ev-idx]').forEach(el => { const i = Number(el.dataset.evIdx); if (state.events[i]) { state.events[i][el.dataset.evKey] = el.value; state.events[i].schemaVersion = 2; } });
+      document.querySelectorAll('[data-vn-idx]').forEach(el => { const i = Number(el.dataset.vnIdx); if (state.venues[i]) state.venues[i][el.dataset.vnKey] = el.value; });
+
+      localStorage.setItem('bg27_settings', JSON.stringify(state.settings));
+      localStorage.setItem('bg27_events_v2', JSON.stringify(state.events));
+      localStorage.setItem('bg27_venues', JSON.stringify(state.venues));
+      applyAllContent();
+
+      if (db) {
+        db.collection('meta').doc('master').set({
+          settings: state.settings, events: state.events, venues: state.venues, updatedAt: new Date().toISOString()
+        }).catch(console.error);
+      }
+      alert('All changes published live to Firebase!');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+      applyAllContent();
+      renderPassCard(state.currentPass);
+      renderPhotoWall();
+      renderBlessings();
+      renderPlaylistPills();
+      initCloud();
+    });
+  </script>
+</body>
+</html>
