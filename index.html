@@ -2,15 +2,16 @@
 <html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#6B0F1A" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#051324" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <title>Bhanupreet & Garvita | Anand Karaj & Wedding Celebrations • April 2–3, 2027</title>
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Bhanupreet & Garvita | A Voyage of Two Hearts • April 2–3, 2027</title>
 
-  <!-- Editorial & Gurmukhi Typography -->
+  <!-- Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Noto+Sans+Gurmukhi:wght@400;600;700&family=Caveat:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Noto+Sans+Gurmukhi:wght@400;600;700&family=Caveat:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -19,9 +20,10 @@
       theme: {
         extend: {
           colors: {
-            crimson: { DEFAULT: '#6B0F1A', dark: '#3F070E', light: '#8F1726' },
-            gold: { DEFAULT: '#C89D3C', light: '#F4E4B8', dark: '#8C6818' },
-            parchment: { DEFAULT: '#FBF6EC', warm: '#F3E9D6', card: '#FFFDF8' }
+            abyss: { DEFAULT: '#051324', mid: '#0A2540', glow: '#12466B' },
+            crimson: { DEFAULT: '#6B0F1A', dark: '#3A050B', light: '#991B2B' },
+            gold: { DEFAULT: '#D4AF37', light: '#F7E7B4', dark: '#9A7418' },
+            parchment: { DEFAULT: '#FBF6EC', warm: '#F2E6D0' }
           },
           fontFamily: {
             display: ['"Cinzel Decorative"', 'serif'],
@@ -43,657 +45,410 @@
 
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    body {
-      background-color: #FBF6EC;
-      color: #2B1710;
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #051324;
+      color: #FBF6EC;
       font-family: 'Plus Jakarta Sans', sans-serif;
       overflow-x: hidden;
-      background-image:
-        radial-gradient(circle at 50% 0%, rgba(200, 157, 60, 0.14), transparent 55%),
-        radial-gradient(rgba(107, 15, 26, 0.06) 1px, transparent 1px);
-      background-size: 100% 100%, 26px 26px;
     }
 
-    /* 1. Interactive Leaping Dolphins & Golden Ocean Pearl Curtain */
-    #ritual-curtain {
-      position: fixed;
-      inset: 0;
-      z-index: 95;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.85s ease;
-    }
-    #ritual-curtain.lifted {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
-    .ocean-curtain-half {
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      width: 51%;
-      z-index: 1;
-      background:
-        radial-gradient(circle at 50% 25%, rgba(212, 175, 55, 0.16), transparent 60%),
-        linear-gradient(180deg, #071E34 0%, #0D3B5E 48%, #3F070E 100%);
-      transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
-      will-change: transform;
-    }
-    #curtain-left {
-      left: 0;
-      border-right: 3px solid rgba(212, 175, 55, 0.75);
-      box-shadow: 10px 0 35px rgba(0, 0, 0, 0.65);
-    }
-    #curtain-right {
-      right: 0;
-      border-left: 3px solid rgba(212, 175, 55, 0.75);
-      box-shadow: -10px 0 35px rgba(0, 0, 0, 0.65);
-    }
-    #ritual-curtain.parting #curtain-left {
-      transform: translateX(-103%);
-    }
-    #ritual-curtain.parting #curtain-right {
-      transform: translateX(103%);
-    }
-    @keyframes waveFlow {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
-    }
-    @keyframes dolphinArcLeft {
-      0%, 100% { transform: translateY(0px) rotate(-6deg); }
-      50% { transform: translateY(-10px) rotate(4deg); }
-    }
-    @keyframes dolphinArcRight {
-      0%, 100% { transform: translateY(0px) rotate(6deg); }
-      50% { transform: translateY(-10px) rotate(-4deg); }
-    }
-    @keyframes bubbleRise {
-      0% { transform: translateY(20px) scale(0.7); opacity: 0; }
-      40% { opacity: 0.75; }
-      100% { transform: translateY(-140px) scale(1.15); opacity: 0; }
-    }
-    .dolphin-left {
-      animation: dolphinArcLeft 3.2s ease-in-out infinite;
-      transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-    .dolphin-right {
-      animation: dolphinArcRight 3.2s ease-in-out infinite;
-      transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-    #ritual-curtain.parting .dolphin-left {
-      transform: translate(-36px, -28px) rotate(18deg) scale(1.12);
-    }
-    #ritual-curtain.parting .dolphin-right {
-      transform: translate(36px, -28px) rotate(-18deg) scale(1.12);
-    }
-    .ocean-wave-strip {
-      width: 200%;
-      animation: waveFlow 8s linear infinite;
-    }
-    .bubble-dot {
-      position: absolute;
-      bottom: 12%;
-      border-radius: 9999px;
-      border: 1.5px solid rgba(244, 228, 184, 0.55);
-      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.6), rgba(212,175,55,0.1));
-      animation: bubbleRise 4.8s ease-in infinite;
-      pointer-events: none;
-    }
-    .pearl-shell-btn {
+    /* Fullscreen 100dvh Hero Canvas */
+    .fullscreen-stage {
       position: relative;
-      width: 148px;
-      height: 148px;
-      border-radius: 9999px;
-      background: radial-gradient(circle at 35% 30%, #FFF9EB 0%, #F4E4B8 45%, #C89D3C 100%);
-      border: 3px solid #FFFDF8;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 0 8px rgba(212, 175, 55, 0.22);
+      width: 100vw;
+      min-height: 100dvh;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      justify-content: space-between;
     }
-    .pearl-shell-btn:hover {
-      transform: scale(1.06);
-      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.7), 0 0 0 12px rgba(244, 228, 184, 0.28);
-    }
-    .pearl-shell-btn:active {
-      transform: scale(0.96);
-    }
-    .pearl-orb {
-      width: 34px;
-      height: 34px;
-      border-radius: 9999px;
-      background: radial-gradient(circle at 32% 28%, #FFFFFF 0%, #FDF2D6 45%, #D4AF37 100%);
-      box-shadow: 0 4px 16px rgba(107, 15, 26, 0.35), 0 0 18px rgba(255, 255, 255, 0.9);
-      transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-    #ritual-curtain.parting .pearl-orb {
-      transform: scale(4.5);
-      opacity: 0;
+    #ocean-hero-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      display: block;
     }
 
-    /* Storybook Editorial Hero Frame */
-    .storybook-hero {
-      background: linear-gradient(180deg, #FFFDF8 0%, #FBF3E4 58%, #F4E5CA 100%);
-      border: 1px solid rgba(200, 157, 60, 0.55);
-      box-shadow: 0 24px 60px -15px rgba(63, 7, 14, 0.16);
+    /* Full-Bleed Animated Ceremony Reel (Video/GIF-style Cinema Slides) */
+    .cinema-ceremony-slide {
+      position: relative;
+      width: 100vw;
+      min-height: 92dvh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      border-top: 1px solid rgba(212, 175, 55, 0.35);
     }
-    .couple-portrait-arch {
+    @keyframes cinemaPanZoom {
+      0%   { transform: scale(1.02) translate3d(0%, 0%, 0); }
+      33%  { transform: scale(1.11) translate3d(-1.8%, -1.2%, 0); }
+      66%  { transform: scale(1.08) translate3d(1.6%, -0.8%, 0); }
+      100% { transform: scale(1.02) translate3d(0%, 0%, 0); }
+    }
+    .cinema-bg-media {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 1;
+      animation: cinemaPanZoom 16s ease-in-out infinite;
+      will-change: transform;
+    }
+    .cinema-vignette {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      background:
+        linear-gradient(180deg, rgba(5, 19, 36, 0.55) 0%, rgba(5, 19, 36, 0.12) 38%, rgba(16, 4, 8, 0.86) 76%, rgba(12, 3, 6, 0.98) 100%);
+      pointer-events: none;
+    }
+    .cinema-fx-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    /* Floating Glass Controls */
+    .glass-hud {
+      background: rgba(7, 24, 44, 0.68);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(212, 175, 55, 0.42);
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45);
+    }
+    .crimson-glass {
+      background: rgba(58, 5, 11, 0.78);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+    }
+
+    /* Polaroid Cards */
+    .polaroid-frame {
+      background: #FFFDF8;
+      color: #2B1710;
+      padding: 10px 10px 26px 10px;
+      border-radius: 6px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+      transition: transform 0.3s ease;
+    }
+    .polaroid-frame:hover { transform: scale(1.04) rotate(0deg) !important; z-index: 10; }
+
+    /* Couple Portrait Medallion */
+    .couple-medallion {
       position: relative;
       border-radius: 9999px;
-      background: radial-gradient(circle at center, #FFFFFF 60%, #FBF6EC 88%, #EFE0C4 100%);
-      box-shadow: 0 0 0 5px #FFFDF8, 0 0 0 8px #C89D3C, 0 20px 45px -10px rgba(107, 15, 26, 0.32);
+      background: radial-gradient(circle at center, #FFFDF8 58%, #F4E4B8 92%);
+      box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.8), 0 0 45px rgba(212, 175, 55, 0.45);
       overflow: hidden;
     }
-    .couple-portrait-arch img {
+    .couple-medallion img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       object-position: center 22%;
       border-radius: 9999px;
       mix-blend-mode: multiply;
-      -webkit-mask-image: radial-gradient(circle, #000 66%, transparent 98%);
-      mask-image: radial-gradient(circle, #000 66%, transparent 98%);
     }
 
-    /* Animated Ceremony Illustration Frame (Subtle Ken Burns + Floating Particles) */
-    .ceremony-art-frame {
-      position: relative;
-      overflow: hidden;
-      border-bottom: 1px solid rgba(200, 157, 60, 0.4);
-    }
-    @keyframes kenBurnsSlow {
-      0% { transform: scale(1) translate(0, 0); }
-      50% { transform: scale(1.07) translate(-1%, -1%); }
-      100% { transform: scale(1) translate(0, 0); }
-    }
-    .ceremony-art-img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      animation: kenBurnsSlow 14s ease-in-out infinite;
-    }
-    @keyframes driftDown {
-      0% { transform: translateY(-10px) rotate(0deg); opacity: 0; }
-      25% { opacity: 0.95; }
-      100% { transform: translateY(180px) rotate(160deg); opacity: 0; }
-    }
-    .floating-mote {
-      position: absolute;
-      top: -8px;
-      pointer-events: none;
-      font-size: 14px;
-      animation: driftDown 5.5s linear infinite;
-    }
-
-    /* Illustrated Storybook Cards & Sacred Bell Animation */
-    .editorial-card {
-      background: #FFFDF8;
-      border: 1px solid rgba(200, 157, 60, 0.45);
-      box-shadow: 0 12px 30px -8px rgba(63, 7, 14, 0.09);
-      transition: transform 0.35s ease, box-shadow 0.35s ease;
-    }
-    .editorial-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 20px 40px -10px rgba(107, 15, 26, 0.16);
-    }
-    @keyframes swingBell {
-      0% { transform: rotate(0deg); }
-      15% { transform: rotate(18deg); }
-      30% { transform: rotate(-16deg); }
-      45% { transform: rotate(12deg); }
-      60% { transform: rotate(-9deg); }
-      75% { transform: rotate(5deg); }
-      100% { transform: rotate(0deg); }
-    }
-    .bell-ringing {
-      transform-origin: top center;
-      animation: swingBell 1.4s ease-in-out;
-    }
-    @keyframes floatPetal {
-      0% { transform: translateY(0) rotate(0deg) scale(1); opacity: 1; }
-      100% { transform: translateY(-90px) rotate(140deg) scale(0.4); opacity: 0; }
-    }
-    .petal-burst {
-      position: absolute;
-      pointer-events: none;
-      animation: floatPetal 1.4s ease-out forwards;
-    }
-
-    /* Polaroid Gallery */
-    .polaroid-frame {
-      background: #FFFFFF;
-      padding: 10px 10px 28px 10px;
-      border-radius: 4px;
-      border: 1px solid rgba(200, 157, 60, 0.4);
-      box-shadow: 0 10px 24px rgba(43, 23, 16, 0.12);
-      transition: transform 0.3s ease;
-    }
-    .polaroid-frame:hover { transform: scale(1.04) rotate(0deg) !important; z-index: 10; }
-
-    /* Glass Pill Nav & Fullscreen Slide Drawer */
-    .glass-pill {
-      background: rgba(255, 253, 248, 0.9);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(200, 157, 60, 0.5);
-      box-shadow: 0 10px 30px rgba(63, 7, 14, 0.12);
-    }
     @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-    .animate-spin-slow { animation: spinSlow 45s linear infinite; }
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.55); }
+      50% { box-shadow: 0 0 0 14px rgba(212, 175, 55, 0); }
+    }
+    .animate-spin-slow { animation: spinSlow 40s linear infinite; }
+    .pulse-gold { animation: pulseGlow 2.4s infinite; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
-<body class="min-h-screen pb-16">
+<body>
 
-  <!-- ==================== 1. INTERACTIVE LEAPING DOLPHINS & OCEAN PEARL REVEAL ==================== -->
-  <div id="ritual-curtain" onclick="openOceanReveal()">
-    <!-- Left & Right Deep Ocean Curtains -->
-    <div id="curtain-left" class="ocean-curtain-half"></div>
-    <div id="curtain-right" class="ocean-curtain-half"></div>
-
-    <!-- Rising Sea Bubbles -->
-    <div class="bubble-dot w-3 h-3 left-[18%]" style="animation-delay:0s;"></div>
-    <div class="bubble-dot w-4 h-4 left-[32%]" style="animation-delay:1.4s;"></div>
-    <div class="bubble-dot w-2.5 h-2.5 left-[68%]" style="animation-delay:0.8s;"></div>
-    <div class="bubble-dot w-4 h-4 left-[82%]" style="animation-delay:2.1s;"></div>
-
-    <!-- Animated Rolling Golden Ocean Waves Along Bottom -->
-    <div class="absolute bottom-0 inset-x-0 h-20 z-[3] overflow-hidden pointer-events-none">
-      <svg class="ocean-wave-strip h-full" viewBox="0 0 800 80" preserveAspectRatio="none">
-        <path d="M0,30 Q50,10 100,30 T200,30 T300,30 T400,30 T500,30 T600,30 T700,30 T800,30 L800,80 L0,80 Z" fill="rgba(212, 175, 55, 0.25)"/>
-        <path d="M0,46 Q50,26 100,46 T200,46 T300,46 T400,46 T500,46 T600,46 T700,46 T800,46 L800,80 L0,80 Z" fill="rgba(244, 228, 184, 0.32)"/>
-      </svg>
-    </div>
-
-    <!-- Center Interactive Scene: Twin Leaping Dolphins + Golden Ocean Pearl -->
-    <div class="relative z-10 max-w-md mx-auto px-6 text-center space-y-5">
-      <div class="space-y-1">
-        <div class="font-gurmukhi text-gold-light text-lg sm:text-xl font-semibold tracking-wide">ੴ ਸਤਿ ਨਾਮੁ ਕਰਤਾ ਪੁਰਖੁ</div>
-        <div class="font-gurmukhi text-2xl sm:text-3xl text-white font-bold">ਪਿਆਰ ਦੇ ਸਾਗਰ ਦਾ ਸਫ਼ਰ</div>
-        <p class="font-serif italic text-gold-light/90 text-lg sm:text-xl">Two souls leaping into a boundless ocean of love</p>
-      </div>
-
-      <!-- Twin Dolphins Leaping Around the Glowing Golden Pearl Button -->
-      <div class="relative flex items-center justify-center py-2">
-        <!-- Left Leaping Dolphin SVG -->
-        <svg class="dolphin-left w-20 h-20 sm:w-24 sm:h-24 text-gold-light drop-shadow-lg -mr-3" viewBox="0 0 100 100" fill="none">
-          <path d="M18 72 C22 44, 46 24, 74 32 C64 38, 60 44, 62 50 C52 46, 40 52, 34 66 L26 78 L24 68 Z" fill="url(#dolphinGradL)" stroke="#FFF8E7" stroke-width="1.5"/>
-          <path d="M46 28 L52 16 L58 29" fill="#D4AF37"/>
-          <circle cx="64" cy="36" r="2" fill="#3F070E"/>
-          <defs>
-            <linearGradient id="dolphinGradL" x1="18" y1="72" x2="74" y2="32" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#7DD3FC"/>
-              <stop offset="55%" stop-color="#F4E4B8"/>
-              <stop offset="100%" stop-color="#D4AF37"/>
-            </linearGradient>
-          </defs>
-        </svg>
-
-        <!-- Center Glowing Pearl Button (Single Effortless Tap) -->
-        <button type="button" onclick="event.stopPropagation(); openOceanReveal();" class="pearl-shell-btn z-10" aria-label="Tap Pearl to Open Invitation">
-          <div class="pearl-orb mb-2"></div>
-          <span class="font-display text-[11px] font-bold text-crimson-dark tracking-widest uppercase">Tap Pearl</span>
-          <span class="text-[9px] text-amber-900 font-semibold mt-0.5">To Enter</span>
-        </button>
-
-        <!-- Right Leaping Dolphin SVG (Mirrored) -->
-        <svg class="dolphin-right w-20 h-20 sm:w-24 sm:h-24 text-gold-light drop-shadow-lg -ml-3" viewBox="0 0 100 100" fill="none">
-          <g transform="translate(100,0) scale(-1,1)">
-            <path d="M18 72 C22 44, 46 24, 74 32 C64 38, 60 44, 62 50 C52 46, 40 52, 34 66 L26 78 L24 68 Z" fill="url(#dolphinGradR)" stroke="#FFF8E7" stroke-width="1.5"/>
-            <path d="M46 28 L52 16 L58 29" fill="#D4AF37"/>
-            <circle cx="64" cy="36" r="2" fill="#3F070E"/>
-          </g>
-          <defs>
-            <linearGradient id="dolphinGradR" x1="18" y1="72" x2="74" y2="32" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#7DD3FC"/>
-              <stop offset="55%" stop-color="#F4E4B8"/>
-              <stop offset="100%" stop-color="#D4AF37"/>
-            </linearGradient>
-          </defs>
-        </svg>
-      </div>
-
-      <div class="space-y-1">
-        <div class="font-display text-xl sm:text-2xl text-white font-bold tracking-wider">BHANUPREET &amp; GARVITA</div>
-        <div class="text-xs uppercase tracking-[0.22em] text-gold-light/90">2nd &amp; 3rd April 2027 • Delhi NCR</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Top Live Announcement Ribbon -->
-  <div id="top-announcement" class="bg-crimson-dark text-gold-light text-xs py-2 px-4 text-center font-medium tracking-wide border-b border-gold/30">
-    ✨ Welcome to Bhanupreet & Garvita's Wedding App! Kindly submit your RSVP & hotel room needs by March 1, 2027 ✨
-  </div>
-
-  <!-- ==================== 2. MINIMALIST FLOATING PILL HEADER + FULLSCREEN BILINGUAL MENU ==================== -->
-  <header class="sticky top-2.5 z-40 px-3 sm:px-6">
-    <div class="max-w-5xl mx-auto glass-pill rounded-full px-4 h-14 flex items-center justify-between gap-2">
-      <a href="#sec-invite" onclick="showMainStoryView()" class="flex items-center gap-2.5 text-left shrink-0">
-        <div class="w-9 h-9 rounded-full bg-crimson text-gold-light flex items-center justify-center font-display font-bold text-xs border border-gold">B&amp;G</div>
+  <!-- ==================== FLOATING TOP HUD BAR ==================== -->
+  <header class="fixed top-0 inset-x-0 z-50 px-3 sm:px-6 pt-3 pointer-events-none">
+    <div class="max-w-5xl mx-auto glass-hud rounded-full px-3.5 sm:px-5 h-13 py-2 flex items-center justify-between gap-2 pointer-events-auto">
+      <a href="#stage-hero" onclick="showMainExperience()" class="flex items-center gap-2.5 shrink-0">
+        <div class="w-8 h-8 rounded-full bg-crimson text-gold-light flex items-center justify-center font-display font-bold text-xs border border-gold">B&amp;G</div>
         <div>
-          <div class="font-display font-bold text-crimson text-xs sm:text-sm leading-tight">Bhanupreet &amp; Garvita</div>
-          <div id="header-date-city" class="text-[10px] text-amber-800 font-medium">April 2–3, 2027 • NCR</div>
+          <div class="font-display font-bold text-gold-light text-xs sm:text-sm leading-tight">Bhanupreet &amp; Garvita</div>
+          <div id="header-date-city" class="text-[10px] text-sky-200/80">2nd &amp; 3rd April 2027 • NCR</div>
         </div>
       </a>
 
-      <!-- Quick Desktop Section Anchors -->
-      <nav class="hidden lg:flex items-center gap-5 text-xs font-semibold text-crimson">
-        <a href="#sec-invite" onclick="showMainStoryView()" class="hover:text-gold-dark transition">ਨਿਮੰਤਰਣ • Invitation</a>
-        <a href="#sec-days" onclick="showMainStoryView()" class="hover:text-gold-dark transition">ਦੋ ਦਿਨ • Celebrations</a>
-        <a href="#sec-anand" onclick="showMainStoryView()" class="hover:text-gold-dark transition">ਆਨੰਦ ਕਾਰਜ • Wedding</a>
-        <a href="#sec-venues" onclick="showMainStoryView()" class="hover:text-gold-dark transition">ਸਥਾਨ • Venues</a>
-        <a href="#sec-gallery" onclick="showMainStoryView()" class="hover:text-gold-dark transition">ਯਾਦਾਂ • Gallery</a>
-        <a href="#sec-rsvp" onclick="showMainStoryView()" class="hover:text-gold-dark transition">RSVP &amp; QR</a>
+      <!-- Quick Chapter Jumpers (Desktop) -->
+      <nav class="hidden lg:flex items-center gap-5 text-xs font-semibold text-parchment/90">
+        <a href="#stage-invite" onclick="showMainExperience()" class="hover:text-gold-light transition">Invitation</a>
+        <a href="#stage-ceremonies" onclick="showMainExperience()" class="hover:text-gold-light transition">7 Ceremonies</a>
+        <a href="#stage-venues" onclick="showMainExperience()" class="hover:text-gold-light transition">Venues</a>
+        <a href="#stage-gallery" onclick="showMainExperience()" class="hover:text-gold-light transition">AI Photos &amp; Shagun</a>
+        <a href="#stage-rsvp" onclick="showMainExperience()" class="hover:text-gold-light transition">RSVP &amp; VIP Pass</a>
       </nav>
 
       <div class="flex items-center gap-1.5">
-        <button onclick="toggleMusicDrawer()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-parchment-warm border border-gold/50 text-crimson text-xs font-semibold hover:bg-gold-light/40 transition">
-          <i id="header-music-icon" data-lucide="music" class="w-3.5 h-3.5 text-gold-dark"></i>
-          <span id="header-track-name" class="max-w-[76px] truncate hidden sm:inline">Mool Mantar</span>
+        <button onclick="toggleMusicDrawer()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 border border-gold/40 text-gold-light text-xs font-semibold hover:bg-white/20 transition">
+          <i id="header-music-icon" data-lucide="volume-2" class="w-3.5 h-3.5 text-gold"></i>
+          <span id="header-track-name" class="max-w-[80px] truncate hidden sm:inline">Kirtan</span>
         </button>
 
-        <button onclick="openAdminView()" class="flex items-center gap-1 px-3 py-1.5 rounded-full bg-crimson text-gold-light text-xs font-semibold shadow hover:bg-crimson-dark transition">
+        <button onclick="openAdminPanel()" class="flex items-center gap-1 px-3 py-1.5 rounded-full bg-crimson text-gold-light border border-gold/50 text-xs font-semibold hover:bg-crimson-light transition">
           <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
           <span>Admin</span>
         </button>
 
-        <button onclick="toggleEditorialMenu(true)" class="flex items-center gap-1 px-3 py-1.5 rounded-full border border-crimson/30 bg-white text-crimson text-xs font-bold hover:bg-crimson hover:text-white transition">
-          <span>Menu</span>
-          <i data-lucide="menu" class="w-3.5 h-3.5"></i>
+        <button onclick="toggleFullMenu(true)" class="p-2 rounded-full bg-white/10 border border-gold/40 text-gold-light hover:bg-white/20 transition" aria-label="Menu">
+          <i data-lucide="menu" class="w-4 h-4"></i>
         </button>
       </div>
     </div>
 
-    <!-- Collapsible Event-Specific Soundscape Player -->
-    <div id="music-drawer" class="hidden max-w-md mx-auto mt-2 glass-pill rounded-3xl p-4 space-y-3 border border-gold">
+    <!-- Collapsible Soundscape Drawer -->
+    <div id="music-drawer" class="hidden max-w-md mx-auto mt-2 glass-hud rounded-3xl p-4 space-y-3 pointer-events-auto">
       <div class="flex items-center justify-between">
         <div class="flex items-center gap-2">
           <div class="w-8 h-8 rounded-full bg-crimson text-gold flex items-center justify-center"><i data-lucide="disc-3" class="w-4 h-4 animate-spin-slow"></i></div>
           <div>
-            <div class="text-[10px] uppercase tracking-widest text-gold-dark font-bold">Wedding Soundscape</div>
-            <div id="player-now-playing" class="text-xs font-bold text-crimson">Mool Mantar • Sacred Kirtan</div>
+            <div class="text-[10px] uppercase tracking-widest text-gold font-bold">Ceremony Soundscape</div>
+            <div id="player-now-playing" class="text-xs font-bold text-white">Mool Mantar • Sacred Kirtan</div>
           </div>
         </div>
         <div class="flex items-center gap-1.5">
-          <button onclick="togglePlayPauseAudio()" class="px-3.5 py-1.5 rounded-full bg-crimson text-white text-xs font-bold flex items-center gap-1">
+          <button onclick="togglePlayPauseAudio()" class="px-3.5 py-1.5 rounded-full bg-gold text-abyss text-xs font-bold flex items-center gap-1">
             <i id="player-play-icon" data-lucide="play" class="w-3.5 h-3.5"></i> <span id="player-play-text">Play</span>
           </button>
-          <button onclick="toggleMusicDrawer()" class="p-1.5 text-stone-400 hover:text-crimson"><i data-lucide="x" class="w-4 h-4"></i></button>
+          <button onclick="toggleMusicDrawer()" class="p-1.5 text-sky-200/70 hover:text-white"><i data-lucide="x" class="w-4 h-4"></i></button>
         </div>
       </div>
       <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1" id="playlist-pills"></div>
     </div>
   </header>
 
-  <!-- Fullscreen Bilingual Editorial Drawer Overlay -->
-  <div id="editorial-menu-overlay" class="hidden fixed inset-0 z-50 bg-crimson-dark/95 backdrop-blur-md text-parchment flex flex-col justify-between p-6 sm:p-12">
+  <!-- Fullscreen Navigation Overlay -->
+  <div id="full-menu-overlay" class="hidden fixed inset-0 z-50 bg-abyss/95 backdrop-blur-xl text-parchment flex flex-col justify-between p-6 sm:p-12">
     <div class="flex items-center justify-between max-w-4xl mx-auto w-full">
       <div class="font-gurmukhi text-gold-light text-lg font-bold">ਭਾਨੂਪ੍ਰੀਤ &amp; ਗਰਵਿਤਾ</div>
-      <button onclick="toggleEditorialMenu(false)" class="px-4 py-2 rounded-full border border-gold/50 text-gold-light text-xs font-bold flex items-center gap-1.5 hover:bg-gold hover:text-crimson-dark transition">
+      <button onclick="toggleFullMenu(false)" class="px-4 py-2 rounded-full border border-gold/50 text-gold-light text-xs font-bold flex items-center gap-1.5">
         <span>Close</span> <i data-lucide="x" class="w-4 h-4"></i>
       </button>
     </div>
-
-    <div class="max-w-2xl mx-auto w-full space-y-5 text-center my-auto">
-      <a href="#sec-invite" onclick="navigateEditorialSection('sec-invite')" class="block group">
-        <div class="font-gurmukhi text-gold-light text-sm opacity-80">ਨਿਮੰਤਰਣ</div>
-        <div class="font-display text-2xl sm:text-4xl text-white group-hover:text-gold transition">The Invitation</div>
-      </a>
-      <a href="#sec-days" onclick="navigateEditorialSection('sec-days')" class="block group">
-        <div class="font-gurmukhi text-gold-light text-sm opacity-80">ਦੋ ਦਿਨ, ਖੁਸ਼ੀਆਂ ਦੇ</div>
-        <div class="font-display text-2xl sm:text-4xl text-white group-hover:text-gold transition">April 2 &amp; April 3 Schedule</div>
-      </a>
-      <a href="#sec-anand" onclick="navigateEditorialSection('sec-anand')" class="block group">
-        <div class="font-gurmukhi text-gold-light text-sm opacity-80">ਆਨੰਦ ਕਾਰਜ</div>
-        <div class="font-display text-2xl sm:text-4xl text-white group-hover:text-gold transition">The Sacred Anand Karaj</div>
-      </a>
-      <a href="#sec-venues" onclick="navigateEditorialSection('sec-venues')" class="block group">
-        <div class="font-gurmukhi text-gold-light text-sm opacity-80">ਸਥਾਨ</div>
-        <div class="font-display text-2xl sm:text-4xl text-white group-hover:text-gold transition">The Venues</div>
-      </a>
-      <a href="#sec-gallery" onclick="navigateEditorialSection('sec-gallery')" class="block group">
-        <div class="font-gurmukhi text-gold-light text-sm opacity-80">ਯਾਦਾਂ ਅਤੇ ਸ਼ਗਨ</div>
-        <div class="font-display text-2xl sm:text-4xl text-white group-hover:text-gold transition">AI Photos, Polaroids &amp; Shagun</div>
-      </a>
-      <a href="#sec-rsvp" onclick="navigateEditorialSection('sec-rsvp')" class="block group">
-        <div class="font-gurmukhi text-gold-light text-sm opacity-80">ਹਾਜ਼ਰੀ ਅਤੇ ਪਾਸ</div>
-        <div class="font-display text-2xl sm:text-4xl text-white group-hover:text-gold transition">RSVP &amp; VIP QR Pass</div>
-      </a>
+    <div class="max-w-xl mx-auto w-full space-y-5 text-center my-auto">
+      <a href="#stage-hero" onclick="jumpToStage('stage-hero')" class="block"><div class="font-gurmukhi text-gold text-xs">ਸਮੁੰਦਰੀ ਸਫ਼ਰ</div><div class="font-display text-2xl sm:text-4xl text-white hover:text-gold transition">Ocean Voyage</div></a>
+      <a href="#stage-invite" onclick="jumpToStage('stage-invite')" class="block"><div class="font-gurmukhi text-gold text-xs">ਨਿਮੰਤਰਣ</div><div class="font-display text-2xl sm:text-4xl text-white hover:text-gold transition">The Royal Invitation</div></a>
+      <a href="#stage-ceremonies" onclick="jumpToStage('stage-ceremonies')" class="block"><div class="font-gurmukhi text-gold text-xs">ਦੋ ਦਿਨ, ਖੁਸ਼ੀਆਂ ਦੇ</div><div class="font-display text-2xl sm:text-4xl text-white hover:text-gold transition">2nd &amp; 3rd April Ceremonies</div></a>
+      <a href="#stage-venues" onclick="jumpToStage('stage-venues')" class="block"><div class="font-gurmukhi text-gold text-xs">ਸਥਾਨ</div><div class="font-display text-2xl sm:text-4xl text-white hover:text-gold transition">Venues &amp; Directions</div></a>
+      <a href="#stage-gallery" onclick="jumpToStage('stage-gallery')" class="block"><div class="font-gurmukhi text-gold text-xs">ਯਾਦਾਂ ਅਤੇ ਸ਼ਗਨ</div><div class="font-display text-2xl sm:text-4xl text-white hover:text-gold transition">AI Photos, Polaroids &amp; Shagun</div></a>
+      <a href="#stage-rsvp" onclick="jumpToStage('stage-rsvp')" class="block"><div class="font-gurmukhi text-gold text-xs">ਹਾਜ਼ਰੀ ਅਤੇ ਪਾਸ</div><div class="font-display text-2xl sm:text-4xl text-white hover:text-gold transition">RSVP &amp; VIP QR Pass</div></a>
     </div>
-
-    <div class="text-center text-xs text-gold-light/70 tracking-widest uppercase">April 2–3, 2027 • Gurugram &amp; Delhi NCR</div>
+    <div class="text-center text-xs text-gold-light/70 tracking-widest uppercase">2nd &amp; 3rd April 2027 • Delhi NCR</div>
   </div>
 
-  <!-- ==================== MAIN SCROLLING STORYBOOK EXPERIENCE ==================== -->
-  <main id="main-story-view" class="max-w-4xl mx-auto px-4 pt-5 space-y-14">
+  <!-- ==================== MAIN FULL-SCREEN IMMERSIVE EXPERIENCE ==================== -->
+  <main id="main-experience">
 
-    <!-- SECTION 1: ILLUSTRATED STORYBOOK HERO & FORMAL INVITATION CARD -->
-    <section id="sec-invite" class="storybook-hero rounded-[2.25rem] p-6 sm:p-12 text-center relative overflow-hidden">
-      <div class="relative rounded-3xl overflow-hidden border border-gold/40 bg-gradient-to-b from-amber-100/70 via-orange-50/60 to-parchment p-6 sm:p-8 mb-8">
-        <svg class="absolute inset-x-0 bottom-0 w-full h-24 text-amber-900/10 pointer-events-none" viewBox="0 0 800 120" preserveAspectRatio="none" fill="currentColor">
-          <path d="M0,120 L0,85 Q60,65 120,85 T240,80 Q320,40 400,25 Q480,40 560,80 T680,85 Q740,65 800,85 L800,120 Z"/>
-          <circle cx="400" cy="22" r="8"/>
-        </svg>
+    <!-- CHAPTER 1: FULL-SCREEN 100dvh LIVE OCEAN, MERCHANT NAVY HORIZON & LEAPING DOLPHINS -->
+    <section id="stage-hero" class="fullscreen-stage">
+      <!-- Live 60fps HTML5 Canvas: Starry Sky, Horizon Lighthouse, Rolling Waves & Leaping Dolphins -->
+      <canvas id="ocean-hero-canvas"></canvas>
 
-        <div class="font-gurmukhi text-crimson font-semibold text-base sm:text-lg">ਸਾਡੇ ਪੁੱਤਰ ਦੇ ਵਿਆਹ ਦੀਆਂ ਖੁਸ਼ੀਆਂ ਵਿੱਚ</div>
-        <div class="text-xs uppercase tracking-[0.22em] text-amber-900/80 font-semibold mt-0.5 mb-5">Celebrating the wedding of our son</div>
-
-        <div class="relative mx-auto w-52 h-52 sm:w-64 sm:h-64 mb-5 flex items-center justify-center">
-          <div class="absolute inset-[-12px] rounded-full border border-dashed border-gold animate-spin-slow"></div>
-          <div class="couple-portrait-arch w-full h-full">
-            <img id="hero-couple-img" src="270000.jpg" alt="Bhanupreet & Garvita Illustrated Couple" onerror="this.onerror=null; this.src='https://api.dicebear.com/7.x/avataaars/svg?seed=BhanuGarvita';" />
-          </div>
+      <!-- Top Spacer for Floating HUD -->
+      <div class="relative z-10 pt-20 px-4 text-center">
+        <div id="top-announcement" class="inline-block px-4 py-1.5 rounded-full glass-hud text-[11px] sm:text-xs text-gold-light font-medium">
+          ੴ ਸਤਿ ਨਾਮੁ ਕਰਤਾ ਪੁਰਖੁ • From the High Seas to Forever Together
         </div>
-
-        <h1 id="invite-couple-heading" class="font-display text-3xl sm:text-5xl font-bold text-crimson tracking-wide">Bhanupreet &amp; Garvita</h1>
-        <div class="mt-2 text-xs sm:text-sm font-semibold text-amber-950">
-          <span id="invite-date-pill">Friday &amp; Saturday · April 2–3, 2027</span> · <span id="invite-city-label">Delhi NCR</span>
-        </div>
-
-        <a href="#sec-days" class="inline-flex flex-col items-center mt-5 text-[11px] uppercase tracking-widest text-crimson/75 hover:text-crimson transition">
-          <span>Scroll</span>
-          <i data-lucide="chevron-down" class="w-4 h-4 animate-bounce mt-0.5"></i>
-        </a>
       </div>
 
-      <!-- Formal Bilingual Family Invitation Letter -->
-      <div class="max-w-xl mx-auto space-y-4 py-2">
-        <div class="font-gurmukhi text-crimson text-lg sm:text-xl font-bold">ੴ ਸਤਿ ਨਾਮੁ ਕਰਤਾ ਪੁਰਖੁ • Ik Onkar</div>
-        <p class="font-serif italic text-stone-600 text-base sm:text-lg">With the heavenly blessings of Waheguru Ji &amp; our beloved elders</p>
-
-        <div class="space-y-1">
-          <div id="invite-hosts-names" class="font-serif text-xl sm:text-2xl font-bold text-crimson">
-            Sardar Harjeet Singh &amp; Sardarni Surinder Kaur, Harshdeep Singh &amp; Family
+      <!-- Center Hero Overlay (Floating Directly Over the Live Animated Ocean & Dolphins) -->
+      <div class="relative z-10 max-w-xl mx-auto px-5 text-center my-auto py-6 space-y-5">
+        <div class="relative mx-auto w-44 h-44 sm:w-56 sm:h-56 flex items-center justify-center">
+          <div class="absolute inset-[-10px] rounded-full border border-dashed border-gold/80 animate-spin-slow"></div>
+          <div class="couple-medallion w-full h-full">
+            <img id="hero-couple-img" src="270000.jpg" alt="Bhanupreet & Garvita" onerror="this.onerror=null; this.src='https://api.dicebear.com/7.x/avataaars/svg?seed=BhanuGarvita';" />
           </div>
-          <p class="text-xs sm:text-sm text-stone-600">warmly invite your gracious presence at the wedding celebrations of their son</p>
         </div>
 
-        <div class="py-3 space-y-1">
-          <div class="font-display text-2xl sm:text-4xl font-bold text-crimson">Bhanupreet</div>
-          <div class="font-gurmukhi text-sm text-amber-800 font-semibold">ਭਾਨੂਪ੍ਰੀਤ ਸਿੰਘ</div>
-          <div class="font-serif italic text-lg text-gold-dark py-1">ਸੰਗ • with</div>
-          <div class="font-display text-2xl sm:text-4xl font-bold text-crimson">Garvita</div>
-          <div class="font-gurmukhi text-sm text-amber-800 font-semibold">ਗਰਵਿਤਾ ਮਹਿਰੋਤਰਾ</div>
-          <p class="font-serif italic text-base text-stone-600 pt-1">beloved daughter of The Mehrotra Family</p>
+        <div class="space-y-1.5 drop-shadow-[0_4px_20px_rgba(0,0,0,0.85)]">
+          <div class="font-gurmukhi text-gold-light text-base sm:text-xl font-semibold">ਪਿਆਰ ਦੇ ਸਾਗਰ ਦਾ ਸਫ਼ਰ • 2nd Officer's Voyage</div>
+          <h1 id="invite-couple-heading" class="font-display text-4xl sm:text-6xl font-bold text-white tracking-wide leading-tight">Bhanupreet &amp; Garvita</h1>
+          <p class="font-serif italic text-lg sm:text-2xl text-gold-light">
+            <span id="invite-date-pill">2nd &amp; 3rd April 2027</span> • <span id="invite-city-label">Delhi NCR</span>
+          </p>
         </div>
 
-        <div class="pt-2 flex flex-wrap items-center justify-center gap-3">
-          <button onclick="downloadMasterICS()" class="px-5 py-2.5 rounded-full bg-crimson text-white text-xs font-bold shadow hover:bg-crimson-dark transition flex items-center gap-1.5">
-            <i data-lucide="calendar-plus" class="w-3.5 h-3.5 text-gold-light"></i> Add to Calendar
+        <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+          <button onclick="beginVoyageExperience()" class="pulse-gold px-7 py-3.5 rounded-full bg-gradient-to-r from-gold to-gold-light text-abyss font-bold text-xs sm:text-sm uppercase tracking-wider shadow-2xl flex items-center gap-2 hover:scale-105 transition">
+            <i data-lucide="compass" class="w-4 h-4"></i> Enter Voyage &amp; Play Kirtan
           </button>
-          <a href="#sec-rsvp" class="px-5 py-2.5 rounded-full bg-gold text-crimson-dark text-xs font-bold shadow hover:bg-gold-light transition flex items-center gap-1.5">
-            <i data-lucide="ticket" class="w-3.5 h-3.5"></i> Confirm RSVP &amp; Pass
+          <a href="#stage-rsvp" class="px-6 py-3.5 rounded-full glass-hud text-white font-semibold text-xs sm:text-sm hover:bg-white/15 transition flex items-center gap-2">
+            <i data-lucide="ticket" class="w-4 h-4 text-gold-light"></i> RSVP &amp; Pass
           </a>
         </div>
       </div>
+
+      <!-- Bottom Scroll Cue Over Ocean Waves -->
+      <div class="relative z-10 pb-6 text-center">
+        <a href="#stage-invite" class="inline-flex flex-col items-center text-[11px] uppercase tracking-[0.25em] text-gold-light/90 hover:text-white transition">
+          <span>Scroll Down</span>
+          <i data-lucide="chevrons-down" class="w-5 h-5 animate-bounce mt-0.5 text-gold"></i>
+        </a>
+      </div>
     </section>
 
-    <!-- SECTION 2: "TWO DAYS OF SONGS & CELEBRATIONS" (EXACT APRIL 2 & APRIL 3 SCHEDULE) -->
-    <section id="sec-days" class="space-y-6">
-      <div class="text-center space-y-1.5">
-        <div class="font-gurmukhi text-crimson font-bold text-lg">ਦੋ ਦਿਨ, ਖੁਸ਼ੀਆਂ ਅਤੇ ਗੀਤਾਂ ਦੇ</div>
-        <h2 class="font-display text-3xl sm:text-4xl font-bold text-crimson">Two Days of Celebrations</h2>
-        <p class="font-serif italic text-base sm:text-lg text-stone-600">Tap any ceremony card to view its full story, dress palette &amp; live music</p>
-      </div>
+    <!-- CHAPTER 2: FULL-BLEED ROYAL INVITATION & DUAL COUNTDOWN -->
+    <section id="stage-invite" class="relative w-full py-16 sm:py-24 px-5 bg-gradient-to-b from-[#06182C] via-[#2B0710] to-[#3F070E] border-t border-gold/30 text-center">
+      <div class="max-w-2xl mx-auto space-y-6">
+        <div class="font-gurmukhi text-gold-light text-xl sm:text-2xl font-bold">ੴ ਸਤਿ ਨਾਮੁ ਕਰਤਾ ਪੁਰਖੁ • Ik Onkar</div>
+        <p class="font-serif italic text-sky-100/85 text-lg sm:text-xl">With the heavenly blessings of Waheguru Ji &amp; our beloved elders</p>
 
-      <!-- Day Filter Pills -->
-      <div class="flex justify-center gap-2">
-        <button onclick="filterEvents('all')" class="ev-filter px-4 py-1.5 rounded-full text-xs font-bold bg-crimson text-white" data-filter="all">All Celebrations</button>
-        <button onclick="filterEvents('day1')" class="ev-filter px-4 py-1.5 rounded-full text-xs font-bold bg-white text-crimson border border-gold/50" data-filter="day1">2nd April</button>
-        <button onclick="filterEvents('day2')" class="ev-filter px-4 py-1.5 rounded-full text-xs font-bold bg-white text-crimson border border-gold/50" data-filter="day2">3rd April</button>
-      </div>
+        <div class="space-y-1.5">
+          <div id="invite-hosts-names" class="font-serif text-2xl sm:text-3xl font-bold text-gold-light">
+            Sardar Harjeet Singh &amp; Sardarni Surinder Kaur, Harshdeep Singh &amp; Family
+          </div>
+          <p class="text-xs sm:text-sm text-parchment/80 uppercase tracking-widest">Cordially invite you to celebrate the union of</p>
+        </div>
 
-      <!-- Animated Illustrated Ceremony Cards -->
-      <div id="events-list" class="grid sm:grid-cols-2 gap-6"></div>
+        <div class="py-4 space-y-1">
+          <div class="font-display text-3xl sm:text-5xl font-bold text-white">Bhanupreet</div>
+          <div class="font-gurmukhi text-sm text-gold-light">ਭਾਨੂਪ੍ਰੀਤ ਸਿੰਘ (2nd Officer, Merchant Navy)</div>
+          <div class="font-serif italic text-xl text-gold py-1.5">ਸੰਗ • with</div>
+          <div class="font-display text-3xl sm:text-5xl font-bold text-white">Garvita</div>
+          <div class="font-gurmukhi text-sm text-gold-light">ਗਰਵਿਤਾ ਮਹਿਰੋਤਰਾ</div>
+          <p class="font-serif italic text-base sm:text-lg text-parchment/80 pt-1">beloved daughter of The Mehrotra Family</p>
+        </div>
+
+        <!-- Live Countdown Strip -->
+        <div class="grid grid-cols-4 gap-2.5 sm:gap-4 max-w-md mx-auto pt-2">
+          <div class="crimson-glass rounded-2xl p-3.5"><div id="cd-days" class="font-display text-2xl sm:text-3xl font-bold text-gold-light">---</div><div class="text-[10px] uppercase tracking-widest text-parchment/75">Days</div></div>
+          <div class="crimson-glass rounded-2xl p-3.5"><div id="cd-hours" class="font-display text-2xl sm:text-3xl font-bold text-gold-light">--</div><div class="text-[10px] uppercase tracking-widest text-parchment/75">Hours</div></div>
+          <div class="crimson-glass rounded-2xl p-3.5"><div id="cd-mins" class="font-display text-2xl sm:text-3xl font-bold text-gold-light">--</div><div class="text-[10px] uppercase tracking-widest text-parchment/75">Mins</div></div>
+          <div class="crimson-glass rounded-2xl p-3.5"><div id="cd-secs" class="font-display text-2xl sm:text-3xl font-bold text-gold-light">--</div><div class="text-[10px] uppercase tracking-widest text-parchment/75">Secs</div></div>
+        </div>
+
+        <div class="pt-4 flex flex-wrap items-center justify-center gap-3">
+          <button onclick="downloadMasterICS()" class="px-5 py-2.5 rounded-full bg-gold text-abyss text-xs font-bold shadow-lg flex items-center gap-1.5">
+            <i data-lucide="calendar-plus" class="w-4 h-4"></i> Save Wedding Dates
+          </button>
+          <button onclick="shareWhatsApp()" class="px-5 py-2.5 rounded-full bg-emerald-700 text-white text-xs font-bold shadow-lg flex items-center gap-1.5">
+            <i data-lucide="share-2" class="w-4 h-4"></i> Share on WhatsApp
+          </button>
+        </div>
+      </div>
     </section>
 
-    <!-- SECTION 3: "THE SACRED WEDDING — ANAND KARAJ" FEATURE SPOTLIGHT -->
-    <section id="sec-anand" class="rounded-[2.25rem] p-7 sm:p-12 bg-gradient-to-br from-crimson via-crimson-dark to-[#2A0409] text-parchment border-2 border-gold shadow-2xl space-y-6">
-      <div class="text-center space-y-2">
-        <div class="font-gurmukhi text-gold-light text-lg font-semibold">ਆਨੰਦ ਕਾਰਜ ਅਤੇ ਸ਼ਗਨ</div>
-        <h2 class="font-display text-3xl sm:text-5xl font-bold text-white">The Sacred Union</h2>
-        <p class="font-serif italic text-lg sm:text-xl text-gold-light/90 max-w-xl mx-auto">
-          From the morning Baraat &amp; Milni to the four sacred Laavan hymns around Sri Guru Granth Sahib Ji, Guru Ka Langar &amp; evening Reception Gala
+    <!-- CHAPTER 3: FULL-BLEED ANIMATED VIDEO-STYLE CEREMONY REEL (2ND APRIL & 3RD APRIL) -->
+    <section id="stage-ceremonies" class="w-full">
+      <!-- Sticky Day Filter Header -->
+      <div class="sticky top-16 z-30 py-3 px-4 bg-abyss/85 backdrop-blur-md border-y border-gold/30 flex flex-wrap items-center justify-between gap-2">
+        <div class="font-display text-sm sm:text-lg font-bold text-gold-light">2nd &amp; 3rd April Celebrations</div>
+        <div class="flex gap-1.5">
+          <button onclick="filterEvents('all')" class="ev-filter px-3.5 py-1 rounded-full text-xs font-bold bg-gold text-abyss" data-filter="all">All (7)</button>
+          <button onclick="filterEvents('day1')" class="ev-filter px-3.5 py-1 rounded-full text-xs font-bold bg-white/10 text-parchment" data-filter="day1">2nd April</button>
+          <button onclick="filterEvents('day2')" class="ev-filter px-3.5 py-1 rounded-full text-xs font-bold bg-white/10 text-parchment" data-filter="day2">3rd April</button>
+        </div>
+      </div>
+
+      <!-- Edge-to-Edge Fullscreen Animated Ceremony Slides -->
+      <div id="events-list" class="w-full"></div>
+
+      <!-- Etiquette Banner -->
+      <div class="px-5 py-6 bg-crimson-dark border-t border-gold/30 text-center">
+        <p id="etiquette-text" class="max-w-2xl mx-auto text-xs sm:text-sm text-gold-light/90">
+          Anand Karaj Etiquette (3rd April, 12:00 PM): All guests are requested to cover their heads with a rumala, scarf, or dupatta inside the Gurudwara Sahib Darbar Hall and remove footwear at the Joda Ghar.
         </p>
       </div>
-
-      <div class="grid sm:grid-cols-3 gap-4 text-center">
-        <div class="p-5 rounded-2xl bg-white/10 border border-gold/30 backdrop-blur-sm">
-          <div class="font-gurmukhi text-gold-light text-sm">ਬਰਾਤ ਅਤੇ ਮਿਲਣੀ</div>
-          <div class="font-display text-lg font-bold text-white mt-1">Baraat &amp; Milni</div>
-          <div class="text-xs text-gold-light/85 mt-1">3rd April · 11:00 AM</div>
-        </div>
-        <div class="p-5 rounded-2xl bg-white/10 border border-gold/30 backdrop-blur-sm">
-          <div class="font-gurmukhi text-gold-light text-sm">ਆਨੰਦ ਕਾਰਜ ਅਤੇ ਲੰਗਰ</div>
-          <div class="font-display text-lg font-bold text-white mt-1">Anand Karaj</div>
-          <div class="text-xs text-gold-light/85 mt-1">3rd April · 12:00 PM</div>
-        </div>
-        <div class="p-5 rounded-2xl bg-white/10 border border-gold/30 backdrop-blur-sm">
-          <div class="font-gurmukhi text-gold-light text-sm">ਸ਼ਾਮ ਦਾ ਸਵਾਗਤ ਸਮਾਰੋਹ</div>
-          <div class="font-display text-lg font-bold text-white mt-1">Reception Gala</div>
-          <div class="text-xs text-gold-light/85 mt-1">3rd April · 8:00 PM</div>
-        </div>
-      </div>
-
-      <div id="etiquette-text" class="bg-black/25 border border-gold/30 rounded-2xl p-4 text-xs sm:text-sm text-gold-light/95 text-center">
-        Anand Karaj Etiquette: All guests are requested to cover their heads with a rumala, scarf, or dupatta inside the Gurudwara Sahib Darbar Hall and remove footwear at the Joda Ghar.
-      </div>
     </section>
 
-    <!-- SECTION 4: ILLUSTRATED VENUES & DIRECTIONS -->
-    <section id="sec-venues" class="space-y-6">
-      <div class="text-center space-y-1.5">
-        <div class="font-gurmukhi text-crimson font-bold text-lg">ਸਥਾਨ ਅਤੇ ਦਿਸ਼ਾਵਾਂ</div>
-        <h2 class="font-display text-3xl sm:text-4xl font-bold text-crimson">The Venues</h2>
-        <p class="font-serif italic text-base sm:text-lg text-stone-600">Select a venue below to preview the map and open turn-by-turn directions</p>
+    <!-- CHAPTER 4: FULL-BLEED VENUES & NAVIGATION -->
+    <section id="stage-venues" class="w-full py-16 px-4 sm:px-8 bg-gradient-to-b from-[#16050A] to-[#071B30] border-t border-gold/30 space-y-8">
+      <div class="max-w-4xl mx-auto text-center space-y-2">
+        <div class="font-gurmukhi text-gold text-lg font-semibold">ਸਥਾਨ ਅਤੇ ਦਿਸ਼ਾਵਾਂ</div>
+        <h2 class="font-display text-3xl sm:text-5xl font-bold text-white">Ports of Celebration</h2>
+        <p class="font-serif italic text-lg text-sky-100/80">Tap any venue to plot your route &amp; open Google Maps</p>
       </div>
 
-      <div id="visual-venues-grid" class="grid sm:grid-cols-3 gap-4"></div>
+      <div id="visual-venues-grid" class="max-w-4xl mx-auto grid sm:grid-cols-3 gap-4"></div>
 
-      <div class="rounded-3xl overflow-hidden border-2 border-gold/50 h-72 sm:h-96 bg-stone-100 shadow-lg">
+      <div class="max-w-4xl mx-auto rounded-3xl overflow-hidden border-2 border-gold/50 h-72 sm:h-96 shadow-2xl">
         <iframe id="venue-iframe" class="w-full h-full border-0" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src=""></iframe>
       </div>
 
-      <div class="grid md:grid-cols-2 gap-5">
-        <div class="editorial-card rounded-3xl p-6 space-y-2.5">
-          <h3 class="font-display text-lg font-bold text-crimson flex items-center gap-2"><i data-lucide="plane" class="w-5 h-5 text-gold-dark"></i> Outstation Travel Guide</h3>
-          <div id="travel-guide-content" class="text-xs sm:text-sm text-stone-700 space-y-2 leading-relaxed"></div>
+      <div class="max-w-4xl mx-auto grid md:grid-cols-2 gap-5">
+        <div class="glass-hud rounded-3xl p-6 space-y-2.5">
+          <h3 class="font-display text-lg font-bold text-gold-light flex items-center gap-2"><i data-lucide="plane" class="w-5 h-5 text-gold"></i> Outstation Travel Guide</h3>
+          <div id="travel-guide-content" class="text-xs sm:text-sm text-parchment/85 space-y-2 leading-relaxed"></div>
         </div>
-        <div class="editorial-card rounded-3xl p-6 space-y-3">
-          <h3 class="font-display text-lg font-bold text-crimson flex items-center gap-2"><i data-lucide="headset" class="w-5 h-5 text-gold-dark"></i> Family Hospitality Desk</h3>
-          <p id="hosp-desc" class="text-xs sm:text-sm text-stone-600"></p>
+        <div class="glass-hud rounded-3xl p-6 space-y-3">
+          <h3 class="font-display text-lg font-bold text-gold-light flex items-center gap-2"><i data-lucide="headset" class="w-5 h-5 text-gold"></i> Family Hospitality Desk</h3>
+          <p id="hosp-desc" class="text-xs sm:text-sm text-parchment/85"></p>
           <div class="flex flex-wrap gap-2.5 pt-1">
-            <a id="hosp-call-btn" href="tel:+919811000000" class="px-4 py-2.5 rounded-full bg-crimson text-white text-xs font-bold flex items-center gap-1.5"><i data-lucide="phone" class="w-3.5 h-3.5"></i> Call Coordinator</a>
-            <a id="hosp-wa-btn" href="https://wa.me/919811000000" target="_blank" rel="noopener" class="px-4 py-2.5 rounded-full bg-emerald-700 text-white text-xs font-bold flex items-center gap-1.5"><i data-lucide="message-circle" class="w-3.5 h-3.5"></i> WhatsApp Helpdesk</a>
+            <a id="hosp-call-btn" href="tel:+919811000000" class="px-4 py-2.5 rounded-full bg-gold text-abyss text-xs font-bold flex items-center gap-1.5"><i data-lucide="phone" class="w-3.5 h-3.5"></i> Call Coordinator</a>
+            <a id="hosp-wa-btn" href="https://wa.me/919811000000" target="_blank" rel="noopener" class="px-4 py-2.5 rounded-full bg-emerald-600 text-white text-xs font-bold flex items-center gap-1.5"><i data-lucide="message-circle" class="w-3.5 h-3.5"></i> WhatsApp Helpdesk</a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 5: DUAL EDITORIAL COUNTDOWN -->
-    <section class="editorial-card rounded-[2.25rem] p-7 sm:p-10 text-center space-y-6">
-      <div class="text-xs uppercase tracking-[0.25em] text-gold-dark font-bold">Countdown Begins</div>
-      <div class="grid sm:grid-cols-2 gap-6 divide-y sm:divide-y-0 sm:divide-x divide-gold/30">
-        <div class="pt-2 sm:pt-0 space-y-1">
-          <div class="font-gurmukhi text-crimson font-bold text-base">੨ ਅਪ੍ਰੈਲ · Friday 2 April 2027</div>
-          <div id="cd-day1-days" class="font-display text-4xl sm:text-5xl font-bold text-crimson">---</div>
-          <div class="text-xs uppercase tracking-widest text-stone-500 font-semibold">Days until Sagan, Mehendi &amp; Gharoli • NCR</div>
-        </div>
-        <div class="pt-6 sm:pt-0 space-y-1">
-          <div class="font-gurmukhi text-crimson font-bold text-base">੩ ਅਪ੍ਰੈਲ · Saturday 3 April 2027</div>
-          <div id="cd-day2-days" class="font-display text-4xl sm:text-5xl font-bold text-crimson">---</div>
-          <div class="text-xs uppercase tracking-widest text-stone-500 font-semibold">Days until Anand Karaj • NCR</div>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-4 gap-2 max-w-md mx-auto pt-2">
-        <div class="bg-parchment-warm rounded-2xl p-2.5 border border-gold/40"><div id="cd-days" class="font-display text-lg font-bold text-crimson">--</div><div class="text-[9px] uppercase tracking-wider text-stone-600">Days</div></div>
-        <div class="bg-parchment-warm rounded-2xl p-2.5 border border-gold/40"><div id="cd-hours" class="font-display text-lg font-bold text-crimson">--</div><div class="text-[9px] uppercase tracking-wider text-stone-600">Hours</div></div>
-        <div class="bg-parchment-warm rounded-2xl p-2.5 border border-gold/40"><div id="cd-mins" class="font-display text-lg font-bold text-crimson">--</div><div class="text-[9px] uppercase tracking-wider text-stone-600">Mins</div></div>
-        <div class="bg-parchment-warm rounded-2xl p-2.5 border border-gold/40"><div id="cd-secs" class="font-display text-lg font-bold text-crimson">--</div><div class="text-[9px] uppercase tracking-wider text-stone-600">Secs</div></div>
-      </div>
-    </section>
-
-    <!-- SECTION 6: PRIVATE AI PHOTO FINDER (FOTOOWL), LIVE STREAM, POLAROIDS & SHAGUN -->
-    <section id="sec-gallery" class="space-y-6">
-      <div class="editorial-card rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-5">
+    <!-- CHAPTER 5: AI PHOTO FINDER (FOTOOWL), LIVE STREAM, POLAROIDS & SHAGUN -->
+    <section id="stage-gallery" class="w-full py-16 px-4 sm:px-8 bg-gradient-to-b from-[#071B30] to-[#28060E] border-t border-gold/30 space-y-8">
+      <div class="max-w-4xl mx-auto glass-hud rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-5">
         <div class="space-y-1.5 text-center sm:text-left">
-          <div class="inline-flex items-center gap-1.5 text-xs uppercase tracking-widest text-gold-dark font-bold">
-            <i data-lucide="scan-face" class="w-4 h-4 text-crimson"></i> Private AI Selfie Photo Finder
+          <div class="inline-flex items-center gap-1.5 text-xs uppercase tracking-widest text-gold font-bold">
+            <i data-lucide="scan-face" class="w-4 h-4"></i> Private AI Selfie Photo Finder
           </div>
-          <h3 id="ai-gallery-title" class="font-display text-2xl font-bold text-crimson">Find Your Wedding Photos (AI Face Scan)</h3>
-          <p class="text-xs sm:text-sm text-stone-600 max-w-md">Take a quick selfie to privately unlock and download all full-HD photos featuring you—without browsing anyone else's photos.</p>
+          <h3 id="ai-gallery-title" class="font-display text-2xl font-bold text-white">Find Your Wedding Photos (AI Face Scan)</h3>
+          <p class="text-xs sm:text-sm text-sky-100/80 max-w-md">Take a quick selfie to privately unlock and download all full-HD photos featuring you—without browsing anyone else's photos.</p>
         </div>
         <div class="flex flex-col sm:flex-row gap-2.5 shrink-0">
-          <a id="ai-gallery-btn1" href="#" target="_blank" rel="noopener" onclick="return checkAiGalleryLink(event, 'aiGalleryUrl1')" class="px-6 py-3 rounded-full bg-crimson text-white font-bold text-sm shadow hover:bg-crimson-dark transition flex items-center justify-center gap-2">
-            <i data-lucide="scan-face" class="w-4 h-4 text-gold-light"></i>
-            <span id="ai-gallery-btn1-label">Day 1 Gallery (Apr 2)</span>
+          <a id="ai-gallery-btn1" href="#" target="_blank" rel="noopener" onclick="return checkAiGalleryLink(event, 'aiGalleryUrl1')" class="px-6 py-3 rounded-full bg-gold text-abyss font-bold text-sm shadow-lg flex items-center justify-center gap-2">
+            <i data-lucide="scan-face" class="w-4 h-4"></i>
+            <span id="ai-gallery-btn1-label">2nd April Gallery</span>
           </a>
-          <a id="ai-gallery-btn2" href="#" target="_blank" rel="noopener" class="hidden px-5 py-3 rounded-full bg-parchment-warm text-crimson border border-gold font-bold text-sm hover:bg-gold-light/40 transition items-center justify-center gap-2">
-            <i data-lucide="sparkles" class="w-4 h-4 text-gold-dark"></i>
-            <span id="ai-gallery-btn2-label">Day 2 Gallery (Apr 3)</span>
+          <a id="ai-gallery-btn2" href="#" target="_blank" rel="noopener" class="hidden px-5 py-3 rounded-full bg-white/15 text-white border border-gold/50 font-bold text-sm items-center justify-center gap-2">
+            <i data-lucide="sparkles" class="w-4 h-4 text-gold"></i>
+            <span id="ai-gallery-btn2-label">3rd April Gallery</span>
           </a>
         </div>
       </div>
 
-      <div class="grid md:grid-cols-5 gap-6">
-        <div class="md:col-span-3 editorial-card rounded-3xl p-5 sm:p-6 space-y-3">
+      <div class="max-w-4xl mx-auto grid md:grid-cols-5 gap-6">
+        <div class="md:col-span-3 glass-hud rounded-3xl p-5 space-y-3">
           <div class="flex items-center justify-between">
-            <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-red-700"><span class="w-2 h-2 rounded-full bg-red-600 animate-ping"></span> Live Anand Karaj Telecast</span>
-            <span class="text-[11px] font-semibold text-crimson">3rd Apr • 12:00 PM</span>
+            <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-rose-300"><span class="w-2 h-2 rounded-full bg-rose-500 animate-ping"></span> Live Anand Karaj Telecast</span>
+            <span class="text-[11px] font-semibold text-gold-light">3rd Apr • 12:00 PM</span>
           </div>
-          <div class="aspect-video rounded-2xl overflow-hidden bg-stone-900 border border-gold/40">
+          <div class="aspect-video rounded-2xl overflow-hidden bg-black border border-gold/40">
             <iframe id="youtube-live-iframe" class="w-full h-full" src="https://www.youtube.com/embed/jfKfPfyJRdk" title="Wedding Live Stream" frameborder="0" allowfullscreen></iframe>
           </div>
         </div>
 
-        <div class="md:col-span-2 rounded-3xl p-6 bg-gradient-to-b from-crimson to-crimson-dark text-white border border-gold flex flex-col justify-between space-y-4 shadow-lg">
+        <div class="md:col-span-2 crimson-glass rounded-3xl p-6 flex flex-col justify-between space-y-4">
           <div class="space-y-2">
-            <div class="text-xs uppercase tracking-widest text-gold-light font-bold">Blessings &amp; Shagun</div>
-            <h3 class="font-display text-2xl font-bold">Digital Shagun Envelope</h3>
+            <div class="text-xs uppercase tracking-widest text-gold font-bold">Blessings &amp; Shagun</div>
+            <h3 class="font-display text-2xl font-bold text-white">Digital Shagun Envelope</h3>
             <p class="text-xs text-parchment/85 leading-relaxed">Your presence and prayers are our greatest gift. For relatives joining from afar who wish to send traditional shagun, tap below for our family UPI QR.</p>
           </div>
-          <button onclick="openShagunModal()" class="w-full py-3 rounded-full bg-gold text-crimson-dark font-bold text-sm shadow hover:bg-gold-light transition flex items-center justify-center gap-2">
+          <button onclick="openShagunModal()" class="w-full py-3 rounded-full bg-gold text-abyss font-bold text-sm shadow-lg flex items-center justify-center gap-2">
             <i data-lucide="gift" class="w-4 h-4"></i> Open Shagun QR
           </button>
         </div>
       </div>
 
-      <div class="editorial-card rounded-3xl p-6 sm:p-8 space-y-5">
+      <!-- Polaroid Guest Wall -->
+      <div class="max-w-4xl mx-auto glass-hud rounded-3xl p-6 sm:p-8 space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <span class="text-xs uppercase tracking-widest text-gold-dark font-bold">Guest Snapshots</span>
-            <h3 class="font-display text-2xl font-bold text-crimson">Polaroid Memory Wall</h3>
+            <span class="text-xs uppercase tracking-widest text-gold font-bold">Guest Snapshots</span>
+            <h3 class="font-display text-2xl font-bold text-white">Polaroid Memory Wall</h3>
           </div>
-          <label class="cursor-pointer px-4 py-2.5 rounded-full bg-crimson text-white text-xs font-bold flex items-center gap-1.5 shadow hover:bg-crimson-dark transition">
-            <i data-lucide="camera" class="w-4 h-4 text-gold-light"></i> Pin a Polaroid
+          <label class="cursor-pointer px-4 py-2.5 rounded-full bg-gold text-abyss text-xs font-bold flex items-center gap-1.5 shadow">
+            <i data-lucide="camera" class="w-4 h-4"></i> Pin a Polaroid
             <input type="file" accept="image/*" class="hidden" onchange="handlePhotoUpload(event)" />
           </label>
         </div>
@@ -701,218 +456,170 @@
       </div>
     </section>
 
-    <!-- SECTION 7: MULTI-STEP RSVP & VIP QR ENTRY PASS -->
-    <section id="sec-rsvp" class="grid md:grid-cols-5 gap-6">
-      <div class="md:col-span-3 editorial-card rounded-3xl p-6 sm:p-8">
-        <div class="flex items-center justify-between mb-4">
-          <div>
-            <h2 class="font-display text-2xl font-bold text-crimson">RSVP &amp; Guest Pass</h2>
-            <p class="text-xs text-stone-500 mt-0.5">3 quick steps to generate your VIP Entry QR</p>
-          </div>
-          <div class="flex items-center gap-1.5 text-xs font-bold">
-            <span id="step-pill-1" class="w-7 h-7 rounded-full bg-crimson text-white flex items-center justify-center">1</span>
-            <span class="w-3 h-0.5 bg-gold"></span>
-            <span id="step-pill-2" class="w-7 h-7 rounded-full bg-parchment-warm text-crimson border border-gold flex items-center justify-center">2</span>
-            <span class="w-3 h-0.5 bg-gold"></span>
-            <span id="step-pill-3" class="w-7 h-7 rounded-full bg-parchment-warm text-crimson border border-gold flex items-center justify-center">3</span>
-          </div>
-        </div>
-
-        <form id="rsvp-form" onsubmit="submitRSVP(event)" class="space-y-4">
-          <div id="rsvp-step-1" class="space-y-4">
-            <div class="grid sm:grid-cols-2 gap-3">
-              <div><label class="block text-xs font-semibold text-stone-700 mb-1">Full Name *</label><input id="rsvp-name" type="text" required placeholder="e.g., Amanpreet Singh" class="w-full px-3.5 py-2.5 rounded-xl border border-gold/50 bg-parchment text-sm" /></div>
-              <div><label class="block text-xs font-semibold text-stone-700 mb-1">WhatsApp / Phone *</label><input id="rsvp-phone" type="tel" required placeholder="+91 98XXXXXXXX" class="w-full px-3.5 py-2.5 rounded-xl border border-gold/50 bg-parchment text-sm" /></div>
+    <!-- CHAPTER 6: MULTI-STEP RSVP, VIP QR PASS & GUESTBOOK BLESSINGS -->
+    <section id="stage-rsvp" class="w-full py-16 px-4 sm:px-8 bg-gradient-to-b from-[#28060E] to-[#051324] border-t border-gold/30 space-y-12">
+      <div class="max-w-4xl mx-auto grid md:grid-cols-5 gap-6">
+        <div class="md:col-span-3 crimson-glass rounded-3xl p-6 sm:p-8">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h2 class="font-display text-2xl font-bold text-white">RSVP &amp; Boarding Pass</h2>
+              <p class="text-xs text-gold-light/80 mt-0.5">3 quick steps to generate your VIP Entry QR</p>
             </div>
-            <div class="grid sm:grid-cols-2 gap-3">
+            <div class="flex items-center gap-1.5 text-xs font-bold">
+              <span id="step-pill-1" class="w-7 h-7 rounded-full bg-gold text-abyss flex items-center justify-center">1</span>
+              <span class="w-3 h-0.5 bg-gold/50"></span>
+              <span id="step-pill-2" class="w-7 h-7 rounded-full bg-white/10 text-gold-light border border-gold/50 flex items-center justify-center">2</span>
+              <span class="w-3 h-0.5 bg-gold/50"></span>
+              <span id="step-pill-3" class="w-7 h-7 rounded-full bg-white/10 text-gold-light border border-gold/50 flex items-center justify-center">3</span>
+            </div>
+          </div>
+
+          <form id="rsvp-form" onsubmit="submitRSVP(event)" class="space-y-4">
+            <div id="rsvp-step-1" class="space-y-4">
+              <div class="grid sm:grid-cols-2 gap-3">
+                <div><label class="block text-xs font-semibold text-gold-light mb-1">Full Name *</label><input id="rsvp-name" type="text" required placeholder="e.g., Amanpreet Singh" class="w-full px-3.5 py-2.5 rounded-xl border border-gold/40 bg-white/10 text-white placeholder-white/40 text-sm" /></div>
+                <div><label class="block text-xs font-semibold text-gold-light mb-1">WhatsApp / Phone *</label><input id="rsvp-phone" type="tel" required placeholder="+91 98XXXXXXXX" class="w-full px-3.5 py-2.5 rounded-xl border border-gold/40 bg-white/10 text-white placeholder-white/40 text-sm" /></div>
+              </div>
+              <div class="grid sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-semibold text-gold-light mb-1">Family Side</label>
+                  <select id="rsvp-side" class="w-full px-3 py-2.5 rounded-xl border border-gold/40 bg-[#2B0710] text-white text-sm">
+                    <option value="Groom (Bhanupreet)">Groom (Bhanupreet)</option>
+                    <option value="Bride (Garvita)">Bride (Garvita)</option>
+                    <option value="Mutual Friends">Mutual Friends</option>
+                  </select>
+                </div>
+                <div><label class="block text-xs font-semibold text-gold-light mb-1">Total Guests *</label><input id="rsvp-guests" type="number" min="1" max="12" value="2" required class="w-full px-3.5 py-2.5 rounded-xl border border-gold/40 bg-white/10 text-white text-sm" /></div>
+              </div>
+              <button type="button" onclick="goRsvpStep(2)" class="w-full py-3 rounded-full bg-gold text-abyss font-bold text-sm">Next: Select Functions →</button>
+            </div>
+
+            <div id="rsvp-step-2" class="hidden space-y-4">
+              <div id="rsvp-events-checkboxes" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs"></div>
+              <div class="flex gap-2">
+                <button type="button" onclick="goRsvpStep(1)" class="w-1/3 py-3 rounded-full bg-white/10 text-white border border-gold/40 font-bold text-xs">← Back</button>
+                <button type="button" onclick="goRsvpStep(3)" class="w-2/3 py-3 rounded-full bg-gold text-abyss font-bold text-sm">Next: Travel &amp; Stay →</button>
+              </div>
+            </div>
+
+            <div id="rsvp-step-3" class="hidden space-y-4">
               <div>
-                <label class="block text-xs font-semibold text-stone-700 mb-1">Family Side</label>
-                <select id="rsvp-side" class="w-full px-3 py-2.5 rounded-xl border border-gold/50 bg-parchment text-sm">
-                  <option value="Groom (Bhanupreet)">Groom (Bhanupreet)</option>
-                  <option value="Bride (Garvita)">Bride (Garvita)</option>
-                  <option value="Mutual Friends">Mutual Friends</option>
+                <label class="block text-xs font-semibold text-gold-light mb-1">Arrival Mode</label>
+                <select id="rsvp-travel" class="w-full px-3 py-2.5 rounded-xl border border-gold/40 bg-[#2B0710] text-white text-sm">
+                  <option value="Local NCR">Local NCR</option>
+                  <option value="Flight (IGI Airport)">Flight (IGI Airport)</option>
+                  <option value="Train (NDLS/NZM)">Train (NDLS/NZM)</option>
+                  <option value="Self Drive">Self Drive</option>
                 </select>
               </div>
-              <div><label class="block text-xs font-semibold text-stone-700 mb-1">Total Guests *</label><input id="rsvp-guests" type="number" min="1" max="12" value="2" required class="w-full px-3.5 py-2.5 rounded-xl border border-gold/50 bg-parchment text-sm" /></div>
-            </div>
-            <button type="button" onclick="goRsvpStep(2)" class="w-full py-3 rounded-full bg-crimson text-white font-bold text-sm">Next: Select Functions →</button>
-          </div>
-
-          <div id="rsvp-step-2" class="hidden space-y-4">
-            <div id="rsvp-events-checkboxes" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs"></div>
-            <div class="flex gap-2">
-              <button type="button" onclick="goRsvpStep(1)" class="w-1/3 py-3 rounded-full bg-parchment-warm text-crimson border border-gold font-bold text-xs">← Back</button>
-              <button type="button" onclick="goRsvpStep(3)" class="w-2/3 py-3 rounded-full bg-crimson text-white font-bold text-sm">Next: Travel &amp; Stay →</button>
-            </div>
-          </div>
-
-          <div id="rsvp-step-3" class="hidden space-y-4">
-            <div>
-              <label class="block text-xs font-semibold text-stone-700 mb-1">Arrival Mode</label>
-              <select id="rsvp-travel" class="w-full px-3 py-2.5 rounded-xl border border-gold/50 bg-parchment text-sm">
-                <option value="Local NCR">Local NCR</option>
-                <option value="Flight (IGI Airport)">Flight (IGI Airport)</option>
-                <option value="Train (NDLS/NZM)">Train (NDLS/NZM)</option>
-                <option value="Self Drive">Self Drive</option>
-              </select>
-            </div>
-            <div class="bg-parchment p-3.5 rounded-2xl border border-gold/30 space-y-2.5">
-              <label class="flex items-center gap-2 text-xs font-semibold text-crimson cursor-pointer">
-                <input id="rsvp-hotel-need" type="checkbox" onchange="document.getElementById('hotel-dates-box').classList.toggle('hidden', !this.checked)" class="accent-crimson" /> Request Outstation Hotel Accommodation
-              </label>
-              <div id="hotel-dates-box" class="hidden grid grid-cols-2 gap-2 pt-1">
-                <div><label class="block text-[11px] text-stone-600">Check-in</label><input id="rsvp-checkin" type="date" value="2027-04-02" class="w-full px-2.5 py-1.5 rounded-lg border border-gold/40 bg-white text-xs" /></div>
-                <div><label class="block text-[11px] text-stone-600">Check-out</label><input id="rsvp-checkout" type="date" value="2027-04-04" class="w-full px-2.5 py-1.5 rounded-lg border border-gold/40 bg-white text-xs" /></div>
+              <div class="bg-white/10 p-3.5 rounded-2xl border border-gold/30 space-y-2.5">
+                <label class="flex items-center gap-2 text-xs font-semibold text-gold-light cursor-pointer">
+                  <input id="rsvp-hotel-need" type="checkbox" onchange="document.getElementById('hotel-dates-box').classList.toggle('hidden', !this.checked)" class="accent-gold" /> Request Outstation Hotel Accommodation
+                </label>
+                <div id="hotel-dates-box" class="hidden grid grid-cols-2 gap-2 pt-1">
+                  <div><label class="block text-[11px] text-parchment/80">Check-in</label><input id="rsvp-checkin" type="date" value="2027-04-02" class="w-full px-2.5 py-1.5 rounded-lg border border-gold/40 bg-[#2B0710] text-white text-xs" /></div>
+                  <div><label class="block text-[11px] text-parchment/80">Check-out</label><input id="rsvp-checkout" type="date" value="2027-04-04" class="w-full px-2.5 py-1.5 rounded-lg border border-gold/40 bg-[#2B0710] text-white text-xs" /></div>
+                </div>
+              </div>
+              <div class="flex gap-2">
+                <button type="button" onclick="goRsvpStep(2)" class="w-1/3 py-3 rounded-full bg-white/10 text-white border border-gold/40 font-bold text-xs">← Back</button>
+                <button type="submit" class="w-2/3 py-3 rounded-full bg-gold text-abyss font-bold text-sm shadow-lg">Confirm &amp; Get VIP Pass</button>
               </div>
             </div>
+          </form>
+        </div>
+
+        <div class="md:col-span-2 space-y-4">
+          <div class="crimson-glass rounded-3xl p-6 border-2 border-gold text-center space-y-4 shadow-2xl">
+            <div class="text-[11px] uppercase tracking-[0.2em] text-gold font-bold">Official Boarding &amp; Entry Pass</div>
+            <div class="font-display text-xl font-bold text-white">BHANUPREET &amp; GARVITA</div>
+            <div class="bg-white p-3.5 rounded-2xl inline-block mx-auto"><div id="qrcode-box" class="w-40 h-40 flex items-center justify-center"></div></div>
+            <div>
+              <div id="pass-guest-name" class="font-serif text-2xl font-bold text-gold-light">Honored Guest</div>
+              <div id="pass-code" class="text-xs font-mono tracking-widest opacity-90 mt-0.5">PASS ID: BG27-VIP</div>
+              <div id="pass-meta" class="text-xs text-parchment/80 mt-1">Submit RSVP to personalize your pass</div>
+            </div>
+            <button onclick="downloadPassPNG()" class="w-full py-2.5 rounded-full bg-gold text-abyss font-bold text-xs flex items-center justify-center gap-1.5"><i data-lucide="download" class="w-4 h-4"></i> Save VIP Pass Image</button>
+          </div>
+
+          <div class="glass-hud rounded-2xl p-4 space-y-2">
+            <div class="text-xs font-bold text-gold-light">Retrieve Existing Pass:</div>
             <div class="flex gap-2">
-              <button type="button" onclick="goRsvpStep(2)" class="w-1/3 py-3 rounded-full bg-parchment-warm text-crimson border border-gold font-bold text-xs">← Back</button>
-              <button type="submit" class="w-2/3 py-3 rounded-full bg-crimson text-white font-bold text-sm shadow-lg">Confirm &amp; Get VIP Pass</button>
+              <input id="lookup-query" type="text" placeholder="Phone or name..." class="flex-1 px-3 py-2 rounded-xl border border-gold/40 bg-white/10 text-white placeholder-white/40 text-xs" />
+              <button onclick="lookupPass()" class="px-3.5 py-2 rounded-xl bg-gold text-abyss text-xs font-bold">Find</button>
             </div>
           </div>
-        </form>
-      </div>
-
-      <div class="md:col-span-2 space-y-4">
-        <div class="bg-gradient-to-b from-crimson to-crimson-dark text-white rounded-3xl p-6 border-2 border-gold text-center space-y-4 shadow-xl">
-          <div class="text-[11px] uppercase tracking-[0.2em] text-gold-light font-bold">Official Wedding Entry Pass</div>
-          <div class="font-display text-xl font-bold">BHANUPREET &amp; GARVITA</div>
-          <div class="bg-white p-3.5 rounded-2xl inline-block mx-auto"><div id="qrcode-box" class="w-40 h-40 flex items-center justify-center"></div></div>
-          <div>
-            <div id="pass-guest-name" class="font-serif text-2xl font-bold text-gold-light">Honored Guest</div>
-            <div id="pass-code" class="text-xs font-mono tracking-widest opacity-90 mt-0.5">PASS ID: BG27-VIP</div>
-            <div id="pass-meta" class="text-xs text-parchment/80 mt-1">Submit RSVP to personalize your pass</div>
-          </div>
-          <button onclick="downloadPassPNG()" class="w-full py-2.5 rounded-full bg-gold text-crimson-dark font-bold text-xs hover:bg-gold-light transition flex items-center justify-center gap-1.5"><i data-lucide="download" class="w-4 h-4"></i> Save VIP Pass Image</button>
-        </div>
-
-        <div class="editorial-card rounded-2xl p-4 space-y-2">
-          <div class="text-xs font-bold text-crimson">Retrieve Existing Pass:</div>
-          <div class="flex gap-2">
-            <input id="lookup-query" type="text" placeholder="Phone or name..." class="flex-1 px-3 py-2 rounded-xl border border-gold/40 bg-parchment text-xs" />
-            <button onclick="lookupPass()" class="px-3.5 py-2 rounded-xl bg-crimson text-white text-xs font-semibold">Find</button>
-          </div>
         </div>
       </div>
-    </section>
 
-    <!-- SECTION 8: INTERACTIVE SACRED BELL BLESSING & CLOSING FOOTER -->
-    <section class="editorial-card rounded-[2.25rem] p-7 sm:p-12 text-center space-y-6 relative overflow-hidden" id="bell-blessing-section">
-      <div class="space-y-1">
-        <div class="font-gurmukhi text-crimson font-bold text-lg">ਪਿਆਰ ਅਤੇ ਅਸੀਸਾਂ ਸਹਿਤ</div>
-        <h2 class="font-display text-2xl sm:text-4xl font-bold text-crimson">With Love &amp; Blessings</h2>
-        <p class="font-serif italic text-base sm:text-lg text-stone-600 max-w-md mx-auto">
-          Ring the sacred golden bell to shower petals &amp; send your blessings to Bhanupreet &amp; Garvita
-        </p>
-      </div>
-
-      <div class="py-2 flex flex-col items-center">
-        <button onclick="ringSacredBell()" class="group relative w-24 h-24 rounded-full bg-gradient-to-b from-gold-light to-gold border-2 border-crimson/30 shadow-xl flex items-center justify-center hover:scale-105 transition">
-          <svg id="sacred-bell-svg" class="w-12 h-12 text-crimson" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12 2a2 2 0 0 0-2 2v.34A7.002 7.002 0 0 0 5 11v5l-2 2v1h18v-1l-2-2v-5a7.002 7.002 0 0 0-5-6.66V4a2 2 0 0 0-2-2zm0 20a2.5 2.5 0 0 0 2.45-2h-4.9A2.5 2.5 0 0 0 12 22z"/>
-          </svg>
-        </button>
-        <div id="bell-count-label" class="text-xs font-bold text-crimson mt-3">Tap the Bell to Shower Blessings ✨</div>
-      </div>
-
-      <div class="max-w-2xl mx-auto text-left space-y-4 pt-2">
-        <form onsubmit="submitBlessing(event)" class="grid sm:grid-cols-3 gap-2.5 bg-parchment p-3.5 rounded-2xl border border-gold/40">
-          <input id="bless-name" type="text" required placeholder="Your Name & Relation" class="px-3 py-2 rounded-xl border border-gold/40 bg-white text-xs" />
-          <input id="bless-msg" type="text" required placeholder="Write a blessing note..." class="px-3 py-2 rounded-xl border border-gold/40 bg-white text-xs" />
-          <button type="submit" class="py-2 px-4 rounded-xl bg-crimson text-white text-xs font-bold">Post Blessing</button>
+      <!-- Blessings Guestbook -->
+      <div class="max-w-3xl mx-auto glass-hud rounded-3xl p-6 sm:p-8 space-y-5 text-center">
+        <div>
+          <div class="font-gurmukhi text-gold text-base font-bold">ਪਿਆਰ ਅਤੇ ਅਸੀਸਾਂ ਸਹਿਤ</div>
+          <h3 class="font-display text-2xl sm:text-3xl font-bold text-white">Shower Your Blessings</h3>
+        </div>
+        <form onsubmit="submitBlessing(event)" class="grid sm:grid-cols-3 gap-2.5">
+          <input id="bless-name" type="text" required placeholder="Your Name & Relation" class="px-3.5 py-2.5 rounded-xl border border-gold/40 bg-white/10 text-white placeholder-white/50 text-xs" />
+          <input id="bless-msg" type="text" required placeholder="Write a blessing note..." class="px-3.5 py-2.5 rounded-xl border border-gold/40 bg-white/10 text-white placeholder-white/50 text-xs" />
+          <button type="submit" class="py-2.5 px-4 rounded-xl bg-gold text-abyss text-xs font-bold">Post Blessing</button>
         </form>
-        <div id="blessings-list" class="grid sm:grid-cols-2 gap-3"></div>
-      </div>
-
-      <div class="pt-4 border-t border-gold/30 space-y-3">
-        <button onclick="shareWhatsApp()" class="px-6 py-3 rounded-full bg-emerald-700 text-white text-xs font-bold shadow hover:bg-emerald-800 transition inline-flex items-center gap-2">
-          <i data-lucide="share-2" class="w-4 h-4"></i> Share This Invitation on WhatsApp
-        </button>
-        <div class="font-gurmukhi text-xs text-amber-900/80">ਹਰਜੀਤ ਸਿੰਘ, ਸੁਰਿੰਦਰ ਕੌਰ, ਹਰਸ਼ਦੀਪ ਸਿੰਘ ਅਤੇ ਮਹਿਰੋਤਰਾ ਪਰਿਵਾਰ • Delhi NCR</div>
+        <div id="blessings-list" class="grid sm:grid-cols-2 gap-3 text-left"></div>
+        <div class="font-gurmukhi text-xs text-gold-light/75 pt-2">ਹਰਜੀਤ ਸਿੰਘ, ਸੁਰਿੰਦਰ ਕੌਰ, ਹਰਸ਼ਦੀਪ ਸਿੰਘ ਅਤੇ ਮਹਿਰੋਤਰਾ ਪਰਿਵਾਰ • Delhi NCR</div>
       </div>
     </section>
   </main>
 
-  <!-- ==================== DEDICATED SINGLE EVENT STORY PAGE ==================== -->
-  <div id="single-event-view" class="hidden max-w-3xl mx-auto px-4 pt-6 space-y-6">
-    <button onclick="showMainStoryView()" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-gold/50 text-crimson text-xs font-bold shadow-sm">
-      <i data-lucide="arrow-left" class="w-4 h-4"></i> Back to Invitation
-    </button>
-
-    <div id="single-event-card" class="rounded-[2.25rem] overflow-hidden border-2 border-gold shadow-2xl">
-      <div id="se-art-banner" class="ceremony-art-frame h-64 sm:h-80 w-full"></div>
-      <div class="p-7 sm:p-10 space-y-6">
-        <div>
-          <div id="se-gurmukhi" class="font-gurmukhi text-base font-bold opacity-85"></div>
-          <h1 id="se-title" class="font-display text-3xl sm:text-5xl font-bold mt-1"></h1>
-          <p id="se-desc" class="font-serif italic text-xl sm:text-2xl mt-3 leading-relaxed"></p>
-        </div>
-
-        <div class="grid sm:grid-cols-3 gap-4 pt-4 border-t border-current/15 text-xs sm:text-sm">
-          <div class="p-4 rounded-2xl bg-white/25"><div class="text-[10px] uppercase font-bold opacity-75">Date &amp; Time</div><div id="se-datetime" class="font-bold text-base mt-1"></div></div>
-          <div class="p-4 rounded-2xl bg-white/25"><div class="text-[10px] uppercase font-bold opacity-75">Venue</div><div id="se-venue" class="font-bold text-base mt-1"></div></div>
-          <div class="p-4 rounded-2xl bg-white/25"><div class="text-[10px] uppercase font-bold opacity-75">Dress Palette</div><div id="se-dress" class="font-bold text-base mt-1"></div></div>
-        </div>
-
-        <div class="flex flex-wrap gap-3 pt-2">
-          <button id="se-music-btn" class="px-5 py-3 rounded-full bg-gold text-crimson-dark font-bold text-xs sm:text-sm shadow flex items-center gap-2"><i data-lucide="music" class="w-4 h-4"></i> Play Event Soundscape</button>
-          <button id="se-cal-btn" class="px-5 py-3 rounded-full bg-white text-crimson font-bold text-xs sm:text-sm shadow flex items-center gap-2"><i data-lucide="calendar-plus" class="w-4 h-4"></i> Add to Calendar</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
   <!-- ==================== FULL CLOUD ADMIN COMMAND CENTER ==================== -->
-  <div id="admin-view" class="hidden max-w-4xl mx-auto px-4 pt-6 space-y-6">
-    <button onclick="showMainStoryView()" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-gold/50 text-crimson text-xs font-bold shadow-sm">
-      <i data-lucide="arrow-left" class="w-4 h-4"></i> Back to Wedding Invitation
+  <div id="admin-view" class="hidden max-w-4xl mx-auto px-4 pt-20 pb-16 space-y-6 text-parchment">
+    <button onclick="showMainExperience()" class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-hud text-gold-light text-xs font-bold">
+      <i data-lucide="arrow-left" class="w-4 h-4"></i> Back to Wedding Experience
     </button>
 
-    <div id="admin-lock-screen" class="max-w-sm mx-auto editorial-card rounded-3xl p-8 text-center space-y-4">
-      <div class="w-12 h-12 rounded-full bg-crimson text-gold-light mx-auto flex items-center justify-center"><i data-lucide="lock" class="w-6 h-6"></i></div>
-      <h2 class="font-display text-xl font-bold text-crimson">Host Command Center</h2>
-      <p class="text-xs text-stone-600">Enter your secret Host PIN to manage guests, functions, venues, map links, FotoOwl links, QR codes &amp; images.</p>
-      <input id="admin-pin-input" type="password" inputmode="numeric" maxlength="6" placeholder="••••" class="w-full text-center tracking-[0.4em] font-bold text-lg px-4 py-2.5 rounded-xl border border-gold bg-parchment" />
-      <button onclick="unlockAdmin()" class="w-full py-3 rounded-full bg-crimson text-white font-bold text-sm">Unlock Dashboard</button>
+    <div id="admin-lock-screen" class="max-w-sm mx-auto crimson-glass rounded-3xl p-8 text-center space-y-4">
+      <div class="w-12 h-12 rounded-full bg-gold text-abyss mx-auto flex items-center justify-center"><i data-lucide="lock" class="w-6 h-6"></i></div>
+      <h2 class="font-display text-xl font-bold text-white">Host Command Center</h2>
+      <p class="text-xs text-parchment/80">Enter your secret Host PIN to manage guests, functions, venues, map links, FotoOwl links, QR codes &amp; video/image media.</p>
+      <input id="admin-pin-input" type="password" inputmode="numeric" maxlength="6" placeholder="••••" class="w-full text-center tracking-[0.4em] font-bold text-lg px-4 py-2.5 rounded-xl border border-gold bg-white/10 text-white" />
+      <button onclick="unlockAdmin()" class="w-full py-3 rounded-full bg-gold text-abyss font-bold text-sm">Unlock Dashboard</button>
     </div>
 
     <div id="admin-dashboard" class="hidden space-y-6">
-      <div class="flex flex-wrap items-center justify-between gap-3 bg-crimson text-white p-5 rounded-3xl">
+      <div class="flex flex-wrap items-center justify-between gap-3 crimson-glass p-5 rounded-3xl">
         <div>
           <h2 class="font-display text-xl font-bold text-gold-light">Bhanu &amp; Garvita • Master Cloud Admin</h2>
           <p class="text-xs text-emerald-300 font-semibold mt-0.5">● Connected to Firebase Cloud (bhanu-garvita-wedding)</p>
         </div>
         <div class="flex flex-wrap gap-2">
           <button onclick="saveAllCloudData()" class="px-4 py-2 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center gap-1.5 shadow"><i data-lucide="cloud-upload" class="w-3.5 h-3.5"></i> Save &amp; Publish All</button>
-          <button onclick="exportCSV()" class="px-3.5 py-2 rounded-full bg-gold text-crimson-dark text-xs font-bold flex items-center gap-1.5"><i data-lucide="file-spreadsheet" class="w-3.5 h-3.5"></i> Export CSV</button>
+          <button onclick="exportCSV()" class="px-3.5 py-2 rounded-full bg-gold text-abyss text-xs font-bold flex items-center gap-1.5"><i data-lucide="file-spreadsheet" class="w-3.5 h-3.5"></i> Export CSV</button>
           <button onclick="lockAdmin()" class="px-3.5 py-2 rounded-full bg-white/15 text-white text-xs font-semibold">Lock</button>
         </div>
       </div>
 
-      <div class="flex flex-wrap gap-2 bg-white p-2 rounded-2xl border border-gold/40">
-        <button onclick="switchAdminSubTab('guests')" data-asub="guests" class="asub-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-crimson text-white">1. Guests &amp; QR</button>
-        <button onclick="switchAdminSubTab('general')" data-asub="general" class="asub-btn px-3.5 py-2 rounded-xl text-xs font-bold text-crimson">2. Invite, Images, FotoOwl &amp; Audio</button>
-        <button onclick="switchAdminSubTab('functions')" data-asub="functions" class="asub-btn px-3.5 py-2 rounded-xl text-xs font-bold text-crimson">3. All Functions &amp; Artworks</button>
-        <button onclick="switchAdminSubTab('venues')" data-asub="venues" class="asub-btn px-3.5 py-2 rounded-xl text-xs font-bold text-crimson">4. Venues &amp; Map Links</button>
-        <button onclick="switchAdminSubTab('shagun')" data-asub="shagun" class="asub-btn px-3.5 py-2 rounded-xl text-xs font-bold text-crimson">5. Shagun QR &amp; PIN</button>
+      <div class="flex flex-wrap gap-2 glass-hud p-2 rounded-2xl">
+        <button onclick="switchAdminSubTab('guests')" data-asub="guests" class="asub-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-gold text-abyss">1. Guests &amp; QR</button>
+        <button onclick="switchAdminSubTab('general')" data-asub="general" class="asub-btn px-3.5 py-2 rounded-xl text-xs font-bold text-gold-light">2. Invite, Images, FotoOwl &amp; Audio</button>
+        <button onclick="switchAdminSubTab('functions')" data-asub="functions" class="asub-btn px-3.5 py-2 rounded-xl text-xs font-bold text-gold-light">3. All Functions &amp; Videos/Images</button>
+        <button onclick="switchAdminSubTab('venues')" data-asub="venues" class="asub-btn px-3.5 py-2 rounded-xl text-xs font-bold text-gold-light">4. Venues &amp; Map Links</button>
+        <button onclick="switchAdminSubTab('shagun')" data-asub="shagun" class="asub-btn px-3.5 py-2 rounded-xl text-xs font-bold text-gold-light">5. Shagun QR &amp; PIN</button>
       </div>
 
       <!-- SUB-TAB 1: GUESTS -->
       <div id="asub-guests" class="asub-panel space-y-5">
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-          <div class="editorial-card p-4 rounded-2xl"><div class="text-xs text-stone-500">Total RSVPs</div><div id="stat-rsvps" class="font-display text-2xl font-bold text-crimson mt-1">0</div></div>
-          <div class="editorial-card p-4 rounded-2xl"><div class="text-xs text-stone-500">Total Pax</div><div id="stat-pax" class="font-display text-2xl font-bold text-crimson mt-1">0</div></div>
-          <div class="editorial-card p-4 rounded-2xl"><div class="text-xs text-stone-500">Hotel Rooms</div><div id="stat-rooms" class="font-display text-2xl font-bold text-amber-700 mt-1">0</div></div>
-          <div class="editorial-card p-4 rounded-2xl"><div class="text-xs text-stone-500">Checked-In</div><div id="stat-checkedin" class="font-display text-2xl font-bold text-emerald-700 mt-1">0</div></div>
+          <div class="glass-hud p-4 rounded-2xl"><div class="text-xs text-sky-200">Total RSVPs</div><div id="stat-rsvps" class="font-display text-2xl font-bold text-gold-light mt-1">0</div></div>
+          <div class="glass-hud p-4 rounded-2xl"><div class="text-xs text-sky-200">Total Pax</div><div id="stat-pax" class="font-display text-2xl font-bold text-gold-light mt-1">0</div></div>
+          <div class="glass-hud p-4 rounded-2xl"><div class="text-xs text-sky-200">Hotel Rooms</div><div id="stat-rooms" class="font-display text-2xl font-bold text-amber-300 mt-1">0</div></div>
+          <div class="glass-hud p-4 rounded-2xl"><div class="text-xs text-sky-200">Checked-In</div><div id="stat-checkedin" class="font-display text-2xl font-bold text-emerald-300 mt-1">0</div></div>
         </div>
-        <div class="editorial-card rounded-3xl p-6 space-y-4">
+        <div class="glass-hud rounded-3xl p-6 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <h3 class="font-display text-lg font-bold text-crimson">Guest List &amp; Gate Check-In</h3>
-            <button onclick="addWalkInGuest()" class="px-3.5 py-1.5 rounded-full bg-crimson text-white text-xs font-semibold">+ Add Walk-In Guest</button>
+            <h3 class="font-display text-lg font-bold text-gold-light">Guest List &amp; Gate Check-In</h3>
+            <button onclick="addWalkInGuest()" class="px-3.5 py-1.5 rounded-full bg-gold text-abyss text-xs font-bold">+ Add Walk-In Guest</button>
           </div>
           <div class="overflow-x-auto">
             <table class="w-full text-left text-xs">
-              <thead><tr class="border-b border-gold/40 text-stone-500"><th class="py-2 pr-3">Pass ID</th><th class="py-2 pr-3">Guest &amp; Phone</th><th class="py-2 pr-3">Pax</th><th class="py-2 pr-3">Hotel</th><th class="py-2 pr-3">Gate &amp; Actions</th></tr></thead>
+              <thead><tr class="border-b border-gold/30 text-gold-light"><th class="py-2 pr-3">Pass ID</th><th class="py-2 pr-3">Guest &amp; Phone</th><th class="py-2 pr-3">Pax</th><th class="py-2 pr-3">Hotel</th><th class="py-2 pr-3">Gate &amp; Actions</th></tr></thead>
               <tbody id="admin-guest-tbody" class="divide-y divide-gold/20"></tbody>
             </table>
           </div>
@@ -921,114 +628,114 @@
 
       <!-- SUB-TAB 2: GENERAL, IMAGES, FOTOOWL & AUDIO -->
       <div id="asub-general" class="asub-panel hidden space-y-5">
-        <div class="editorial-card rounded-3xl p-6 space-y-4">
-          <h3 class="font-display text-lg font-bold text-crimson">Couple Image, Invite Text, FotoOwl Links &amp; Event MP3s</h3>
-          <div class="bg-parchment p-4 rounded-2xl border border-gold/40 flex flex-col sm:flex-row items-center gap-4">
+        <div class="glass-hud rounded-3xl p-6 space-y-4">
+          <h3 class="font-display text-lg font-bold text-gold-light">Couple Image, Invite Text, FotoOwl Links &amp; Event MP3s</h3>
+          <div class="bg-white/5 p-4 rounded-2xl border border-gold/30 flex flex-col sm:flex-row items-center gap-4">
             <img id="admin-couple-preview" src="270000.jpg" class="w-20 h-20 rounded-full object-cover border-2 border-gold bg-white shrink-0" />
             <div class="flex-1 space-y-2 w-full text-xs">
-              <div class="font-bold text-crimson">Main Circular Couple Image</div>
+              <div class="font-bold text-gold-light">Main Circular Couple Image</div>
               <div class="flex flex-wrap gap-2">
-                <label class="cursor-pointer px-3.5 py-2 rounded-xl bg-crimson text-white font-semibold inline-flex items-center gap-1.5"><i data-lucide="image" class="w-3.5 h-3.5"></i> Pick From Phone<input type="file" accept="image/*" class="hidden" onchange="handleCoupleImageUpload(event)" /></label>
-                <button onclick="resetCoupleImage()" class="px-3 py-2 rounded-xl bg-stone-200 text-stone-700 font-semibold">Reset Default</button>
+                <label class="cursor-pointer px-3.5 py-2 rounded-xl bg-gold text-abyss font-bold inline-flex items-center gap-1.5"><i data-lucide="image" class="w-3.5 h-3.5"></i> Pick From Phone<input type="file" accept="image/*" class="hidden" onchange="handleCoupleImageUpload(event)" /></label>
+                <button onclick="resetCoupleImage()" class="px-3 py-2 rounded-xl bg-white/15 text-white font-semibold">Reset Default</button>
               </div>
-              <input id="cfg-couple-img-url" type="text" placeholder="Or paste image URL" class="w-full px-3 py-2 rounded-xl border border-gold/40 bg-white" />
+              <input id="cfg-couple-img-url" type="text" placeholder="Or paste image URL" class="w-full px-3 py-2 rounded-xl border border-gold/30 bg-white/10 text-white" />
             </div>
           </div>
 
           <div class="grid sm:grid-cols-2 gap-3 text-xs">
-            <div class="sm:col-span-2"><label class="block font-semibold text-stone-700 mb-1">Top Announcement Banner</label><input id="cfg-banner" type="text" class="w-full px-3 py-2 rounded-xl border border-gold/40 bg-parchment" /></div>
-            <div><label class="block font-semibold text-stone-700 mb-1">Couple Heading</label><input id="cfg-couple-heading" type="text" class="w-full px-3 py-2 rounded-xl border border-gold/40 bg-parchment" /></div>
-            <div><label class="block font-semibold text-stone-700 mb-1">Host Family Names</label><input id="cfg-hosts-names" type="text" class="w-full px-3 py-2 rounded-xl border border-gold/40 bg-parchment" /></div>
-            <div><label class="block font-semibold text-stone-700 mb-1">Wedding Dates Label</label><input id="cfg-date-pill" type="text" class="w-full px-3 py-2 rounded-xl border border-gold/40 bg-parchment" /></div>
-            <div><label class="block font-semibold text-stone-700 mb-1">City / Region Label</label><input id="cfg-city-label" type="text" class="w-full px-3 py-2 rounded-xl border border-gold/40 bg-parchment" /></div>
-            <div><label class="block font-semibold text-stone-700 mb-1">Mool Mantar Kirtan MP3 URL <button type="button" onclick="testAdminAudio('cfg-kirtan-url')" class="ml-1 text-crimson underline">▶ Test</button></label><input id="cfg-kirtan-url" type="url" placeholder="https://github.com/... or https://raw.githubusercontent.com/..." class="w-full px-3 py-2 rounded-xl border border-gold/40 bg-parchment" /></div>
-            <div><label class="block font-semibold text-stone-700 mb-1">Mehendi &amp; Sangeet MP3 URL <button type="button" onclick="testAdminAudio('cfg-mehendi-url')" class="ml-1 text-crimson underline">▶ Test</button></label><input id="cfg-mehendi-url" type="url" class="w-full px-3 py-2 rounded-xl border border-gold/40 bg-parchment" /></div>
-            <div><label class="block font-semibold text-stone-700 mb-1">Haldi Song MP3 URL <button type="button" onclick="testAdminAudio('cfg-haldi-url')" class="ml-1 text-crimson underline">▶ Test</button></label><input id="cfg-haldi-url" type="url" class="w-full px-3 py-2 rounded-xl border border-gold/40 bg-parchment" /></div>
-            <div><label class="block font-semibold text-stone-700 mb-1">Sagan / Sufi MP3 URL <button type="button" onclick="testAdminAudio('cfg-sangeet-url')" class="ml-1 text-crimson underline">▶ Test</button></label><input id="cfg-sangeet-url" type="url" class="w-full px-3 py-2 rounded-xl border border-gold/40 bg-parchment" /></div>
-            <div><label class="block font-semibold text-stone-700 mb-1">Reception Waltz MP3 URL <button type="button" onclick="testAdminAudio('cfg-recept-url')" class="ml-1 text-crimson underline">▶ Test</button></label><input id="cfg-recept-url" type="url" class="w-full px-3 py-2 rounded-xl border border-gold/40 bg-parchment" /></div>
-            <div><label class="block font-semibold text-stone-700 mb-1">YouTube Live Video ID or Link</label><input id="cfg-yt-id" type="text" class="w-full px-3 py-2 rounded-xl border border-gold/40 bg-parchment" /></div>
+            <div class="sm:col-span-2"><label class="block font-semibold text-gold-light mb-1">Top Ribbon Text</label><input id="cfg-banner" type="text" class="w-full px-3 py-2 rounded-xl border border-gold/30 bg-white/10 text-white" /></div>
+            <div><label class="block font-semibold text-gold-light mb-1">Couple Heading</label><input id="cfg-couple-heading" type="text" class="w-full px-3 py-2 rounded-xl border border-gold/30 bg-white/10 text-white" /></div>
+            <div><label class="block font-semibold text-gold-light mb-1">Host Family Names</label><input id="cfg-hosts-names" type="text" class="w-full px-3 py-2 rounded-xl border border-gold/30 bg-white/10 text-white" /></div>
+            <div><label class="block font-semibold text-gold-light mb-1">Wedding Dates Label</label><input id="cfg-date-pill" type="text" class="w-full px-3 py-2 rounded-xl border border-gold/30 bg-white/10 text-white" /></div>
+            <div><label class="block font-semibold text-gold-light mb-1">City / Region Label</label><input id="cfg-city-label" type="text" class="w-full px-3 py-2 rounded-xl border border-gold/30 bg-white/10 text-white" /></div>
+            <div><label class="block font-semibold text-gold-light mb-1">Mool Mantar Kirtan MP3 URL <button type="button" onclick="testAdminAudio('cfg-kirtan-url')" class="ml-1 text-gold underline">▶ Test</button></label><input id="cfg-kirtan-url" type="url" class="w-full px-3 py-2 rounded-xl border border-gold/30 bg-white/10 text-white" /></div>
+            <div><label class="block font-semibold text-gold-light mb-1">Mehendi &amp; Sangeet MP3 URL <button type="button" onclick="testAdminAudio('cfg-mehendi-url')" class="ml-1 text-gold underline">▶ Test</button></label><input id="cfg-mehendi-url" type="url" class="w-full px-3 py-2 rounded-xl border border-gold/30 bg-white/10 text-white" /></div>
+            <div><label class="block font-semibold text-gold-light mb-1">Haldi Song MP3 URL <button type="button" onclick="testAdminAudio('cfg-haldi-url')" class="ml-1 text-gold underline">▶ Test</button></label><input id="cfg-haldi-url" type="url" class="w-full px-3 py-2 rounded-xl border border-gold/30 bg-white/10 text-white" /></div>
+            <div><label class="block font-semibold text-gold-light mb-1">Sagan / Sufi MP3 URL <button type="button" onclick="testAdminAudio('cfg-sangeet-url')" class="ml-1 text-gold underline">▶ Test</button></label><input id="cfg-sangeet-url" type="url" class="w-full px-3 py-2 rounded-xl border border-gold/30 bg-white/10 text-white" /></div>
+            <div><label class="block font-semibold text-gold-light mb-1">Reception Waltz MP3 URL <button type="button" onclick="testAdminAudio('cfg-recept-url')" class="ml-1 text-gold underline">▶ Test</button></label><input id="cfg-recept-url" type="url" class="w-full px-3 py-2 rounded-xl border border-gold/30 bg-white/10 text-white" /></div>
+            <div><label class="block font-semibold text-gold-light mb-1">YouTube Live Video ID or Link</label><input id="cfg-yt-id" type="text" class="w-full px-3 py-2 rounded-xl border border-gold/30 bg-white/10 text-white" /></div>
           </div>
 
           <div class="pt-3 border-t border-gold/30 space-y-3 text-xs">
-            <div class="font-bold uppercase tracking-wider text-crimson">Private AI Face-Scan Photo Gallery (FotoOwl Day 1 &amp; Day 2 Links)</div>
+            <div class="font-bold uppercase tracking-wider text-gold">Private AI Face-Scan Photo Gallery (FotoOwl Day 1 &amp; Day 2 Links)</div>
             <div class="grid sm:grid-cols-2 gap-3">
-              <div><label class="block font-semibold text-stone-700 mb-1">Gallery Section Heading</label><input id="cfg-ai-title" type="text" class="w-full px-3 py-2 rounded-xl border border-gold/40 bg-parchment" /></div>
-              <div><label class="block font-semibold text-stone-700 mb-1">Day 1 Button Label</label><input id="cfg-ai-btn1-label" type="text" class="w-full px-3 py-2 rounded-xl border border-gold/40 bg-parchment" /></div>
-              <div class="sm:col-span-2"><label class="block font-semibold text-stone-700 mb-1">Day 1 FotoOwl Guest Access URL</label><input id="cfg-ai-url1" type="url" placeholder="https://site.fotoowl.ai/..." class="w-full px-3 py-2 rounded-xl border border-gold/40 bg-parchment" /></div>
-              <div><label class="block font-semibold text-stone-700 mb-1">Day 2 Button Label</label><input id="cfg-ai-btn2-label" type="text" class="w-full px-3 py-2 rounded-xl border border-gold/40 bg-parchment" /></div>
-              <div><label class="block font-semibold text-stone-700 mb-1">Day 2 FotoOwl Guest Access URL</label><input id="cfg-ai-url2" type="url" placeholder="https://site.fotoowl.ai/..." class="w-full px-3 py-2 rounded-xl border border-gold/40 bg-parchment" /></div>
+              <div><label class="block font-semibold text-gold-light mb-1">Gallery Section Heading</label><input id="cfg-ai-title" type="text" class="w-full px-3 py-2 rounded-xl border border-gold/30 bg-white/10 text-white" /></div>
+              <div><label class="block font-semibold text-gold-light mb-1">2nd April Button Label</label><input id="cfg-ai-btn1-label" type="text" class="w-full px-3 py-2 rounded-xl border border-gold/30 bg-white/10 text-white" /></div>
+              <div class="sm:col-span-2"><label class="block font-semibold text-gold-light mb-1">2nd April FotoOwl Guest Access URL</label><input id="cfg-ai-url1" type="url" class="w-full px-3 py-2 rounded-xl border border-gold/30 bg-white/10 text-white" /></div>
+              <div><label class="block font-semibold text-gold-light mb-1">3rd April Button Label</label><input id="cfg-ai-btn2-label" type="text" class="w-full px-3 py-2 rounded-xl border border-gold/30 bg-white/10 text-white" /></div>
+              <div><label class="block font-semibold text-gold-light mb-1">3rd April FotoOwl Guest Access URL</label><input id="cfg-ai-url2" type="url" class="w-full px-3 py-2 rounded-xl border border-gold/30 bg-white/10 text-white" /></div>
             </div>
           </div>
 
-          <button onclick="saveAllCloudData()" class="px-6 py-3 rounded-full bg-crimson text-white text-xs font-bold shadow">Publish Invite, Images &amp; Links Live</button>
+          <button onclick="saveAllCloudData()" class="px-6 py-3 rounded-full bg-gold text-abyss text-xs font-bold shadow">Publish Invite, Images &amp; Links Live</button>
         </div>
       </div>
 
-      <!-- SUB-TAB 3: ALL FUNCTIONS & ARTWORKS -->
+      <!-- SUB-TAB 3: ALL FUNCTIONS & MEDIA -->
       <div id="asub-functions" class="asub-panel hidden space-y-5">
-        <div class="editorial-card rounded-3xl p-6 space-y-4">
+        <div class="glass-hud rounded-3xl p-6 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h3 class="font-display text-lg font-bold text-crimson">Edit All Wedding Functions &amp; Illustration Links</h3>
-              <p class="text-xs text-stone-500">Edit titles, dates, timings, venues, dress codes, or paste custom illustration URLs for each function.</p>
+              <h3 class="font-display text-lg font-bold text-gold-light">Edit All Wedding Functions &amp; Video/Image Backgrounds</h3>
+              <p class="text-xs text-sky-200/80">Supports .png, .jpg, .gif, or looping .mp4 video URLs from your GitHub repo.</p>
             </div>
             <div class="flex flex-wrap gap-2">
-              <button onclick="resetDefaultSchedule()" class="px-3.5 py-2 rounded-full bg-amber-100 text-crimson border border-gold text-xs font-bold">Reset April 2–3 Defaults</button>
-              <button onclick="addNewEventCard()" class="px-3.5 py-2 rounded-full bg-crimson text-white text-xs font-bold">+ Add Function</button>
+              <button onclick="resetDefaultSchedule()" class="px-3.5 py-2 rounded-full bg-white/15 text-gold-light border border-gold/50 text-xs font-bold">Reset April 2–3 Defaults</button>
+              <button onclick="addNewEventCard()" class="px-3.5 py-2 rounded-full bg-gold text-abyss text-xs font-bold">+ Add Function</button>
             </div>
           </div>
-          <div class="text-xs"><label class="block font-semibold text-stone-700 mb-1">Gurudwara / Ceremony Etiquette Notice</label><input id="cfg-etiquette" type="text" class="w-full px-3 py-2 rounded-xl border border-gold/40 bg-parchment" /></div>
+          <div class="text-xs"><label class="block font-semibold text-gold-light mb-1">Gurudwara / Ceremony Etiquette Notice</label><input id="cfg-etiquette" type="text" class="w-full px-3 py-2 rounded-xl border border-gold/30 bg-white/10 text-white" /></div>
           <div id="admin-events-editor" class="space-y-4"></div>
-          <button onclick="saveAllCloudData()" class="px-6 py-3 rounded-full bg-crimson text-white text-xs font-bold shadow">Publish Functions Live</button>
+          <button onclick="saveAllCloudData()" class="px-6 py-3 rounded-full bg-gold text-abyss text-xs font-bold shadow">Publish Functions Live</button>
         </div>
       </div>
 
       <!-- SUB-TAB 4: VENUES & MAP LINKS -->
       <div id="asub-venues" class="asub-panel hidden space-y-5">
-        <div class="editorial-card rounded-3xl p-6 space-y-4">
+        <div class="glass-hud rounded-3xl p-6 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <h3 class="font-display text-lg font-bold text-crimson">Edit Venues &amp; Google Maps Links</h3>
-            <button onclick="addNewVenueCard()" class="px-3.5 py-2 rounded-full bg-crimson text-white text-xs font-bold">+ Add Venue</button>
+            <h3 class="font-display text-lg font-bold text-gold-light">Edit Venues &amp; Google Maps Links</h3>
+            <button onclick="addNewVenueCard()" class="px-3.5 py-2 rounded-full bg-gold text-abyss text-xs font-bold">+ Add Venue</button>
           </div>
           <div id="admin-venues-editor" class="space-y-4"></div>
           <div class="grid sm:grid-cols-2 gap-3 pt-3 border-t border-gold/30 text-xs">
-            <div class="sm:col-span-2"><label class="block font-semibold text-stone-700 mb-1">Outstation Travel Guide</label><textarea id="cfg-travel-guide" rows="3" class="w-full px-3 py-2 rounded-xl border border-gold/40 bg-parchment"></textarea></div>
-            <div><label class="block font-semibold text-stone-700 mb-1">Hospitality Coordinator Phone</label><input id="cfg-phone" type="text" class="w-full px-3 py-2 rounded-xl border border-gold/40 bg-parchment" /></div>
-            <div><label class="block font-semibold text-stone-700 mb-1">Hospitality Desk Message</label><input id="cfg-hosp-desc" type="text" class="w-full px-3 py-2 rounded-xl border border-gold/40 bg-parchment" /></div>
+            <div class="sm:col-span-2"><label class="block font-semibold text-gold-light mb-1">Outstation Travel Guide</label><textarea id="cfg-travel-guide" rows="3" class="w-full px-3 py-2 rounded-xl border border-gold/30 bg-white/10 text-white"></textarea></div>
+            <div><label class="block font-semibold text-gold-light mb-1">Hospitality Coordinator Phone</label><input id="cfg-phone" type="text" class="w-full px-3 py-2 rounded-xl border border-gold/30 bg-white/10 text-white" /></div>
+            <div><label class="block font-semibold text-gold-light mb-1">Hospitality Desk Message</label><input id="cfg-hosp-desc" type="text" class="w-full px-3 py-2 rounded-xl border border-gold/30 bg-white/10 text-white" /></div>
           </div>
-          <button onclick="saveAllCloudData()" class="px-6 py-3 rounded-full bg-crimson text-white text-xs font-bold shadow">Publish Venues Live</button>
+          <button onclick="saveAllCloudData()" class="px-6 py-3 rounded-full bg-gold text-abyss text-xs font-bold shadow">Publish Venues Live</button>
         </div>
       </div>
 
       <!-- SUB-TAB 5: SHAGUN QR & PIN -->
       <div id="asub-shagun" class="asub-panel hidden space-y-5">
-        <div class="editorial-card rounded-3xl p-6 space-y-4">
-          <h3 class="font-display text-lg font-bold text-crimson">Shagun QR &amp; Secret Host PIN</h3>
-          <div class="bg-parchment p-4 rounded-2xl border border-gold/40 space-y-3 text-xs">
-            <div><label class="block font-semibold text-stone-700 mb-1">UPI ID (Auto-generates QR)</label><input id="cfg-upi-id" type="text" class="w-full px-3 py-2 rounded-xl border border-gold/40 bg-white" /></div>
+        <div class="glass-hud rounded-3xl p-6 space-y-4">
+          <h3 class="font-display text-lg font-bold text-gold-light">Shagun QR &amp; Secret Host PIN</h3>
+          <div class="bg-white/5 p-4 rounded-2xl border border-gold/30 space-y-3 text-xs">
+            <div><label class="block font-semibold text-gold-light mb-1">UPI ID (Auto-generates QR)</label><input id="cfg-upi-id" type="text" class="w-full px-3 py-2 rounded-xl border border-gold/30 bg-white/10 text-white" /></div>
             <div class="flex flex-wrap items-center gap-2">
-              <label class="cursor-pointer px-3.5 py-2 rounded-xl bg-crimson text-white font-semibold inline-flex items-center gap-1.5"><i data-lucide="qr-code" class="w-3.5 h-3.5"></i> Upload Custom QR Screenshot<input type="file" accept="image/*" class="hidden" onchange="handleShagunQrUpload(event)" /></label>
-              <button onclick="clearCustomShagunQr()" class="px-3 py-2 rounded-xl bg-stone-200 text-stone-700 font-semibold">Use Auto UPI QR</button>
+              <label class="cursor-pointer px-3.5 py-2 rounded-xl bg-gold text-abyss font-bold inline-flex items-center gap-1.5"><i data-lucide="qr-code" class="w-3.5 h-3.5"></i> Upload Custom QR Screenshot<input type="file" accept="image/*" class="hidden" onchange="handleShagunQrUpload(event)" /></label>
+              <button onclick="clearCustomShagunQr()" class="px-3 py-2 rounded-xl bg-white/15 text-white font-semibold">Use Auto UPI QR</button>
             </div>
-            <div id="admin-shagun-qr-status" class="text-[11px] font-semibold text-emerald-700"></div>
+            <div id="admin-shagun-qr-status" class="text-[11px] font-semibold text-emerald-300"></div>
           </div>
-          <div class="bg-parchment p-4 rounded-2xl border border-gold/40 space-y-2 text-xs">
-            <label class="block font-bold text-crimson">Secret Host Admin PIN</label>
-            <input id="cfg-admin-pin" type="text" inputmode="numeric" maxlength="6" placeholder="5238" class="w-48 px-3 py-2 rounded-xl border border-gold/50 bg-white font-mono text-base font-bold tracking-widest" />
+          <div class="bg-white/5 p-4 rounded-2xl border border-gold/30 space-y-2 text-xs">
+            <label class="block font-bold text-gold-light">Secret Host Admin PIN</label>
+            <input id="cfg-admin-pin" type="text" inputmode="numeric" maxlength="6" placeholder="5238" class="w-48 px-3 py-2 rounded-xl border border-gold/40 bg-white/10 text-white font-mono text-base font-bold tracking-widest" />
           </div>
-          <button onclick="saveAllCloudData()" class="px-6 py-3 rounded-full bg-crimson text-white text-xs font-bold shadow">Publish QR &amp; PIN Live</button>
+          <button onclick="saveAllCloudData()" class="px-6 py-3 rounded-full bg-gold text-abyss text-xs font-bold shadow">Publish QR &amp; PIN Live</button>
         </div>
       </div>
     </div>
   </div>
 
   <!-- Digital Shagun Modal -->
-  <div id="shagun-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-sm w-full p-6 text-center border border-gold space-y-4 relative">
-      <button onclick="document.getElementById('shagun-modal').classList.add('hidden')" class="absolute top-4 right-4 text-stone-400 hover:text-crimson"><i data-lucide="x" class="w-5 h-5"></i></button>
+  <div id="shagun-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="bg-parchment text-stone-900 rounded-3xl max-w-sm w-full p-6 text-center border-2 border-gold space-y-4 relative shadow-2xl">
+      <button onclick="document.getElementById('shagun-modal').classList.add('hidden')" class="absolute top-4 right-4 text-stone-500 hover:text-crimson"><i data-lucide="x" class="w-5 h-5"></i></button>
       <div class="text-xs font-bold uppercase tracking-widest text-gold-dark">Warmest Gratitude</div>
       <h3 class="font-display text-xl font-bold text-crimson">Digital Shagun Envelope</h3>
-      <div class="bg-parchment p-4 rounded-2xl inline-block border border-gold/40"><div id="shagun-qr-box" class="w-44 h-44 flex items-center justify-center overflow-hidden"></div></div>
+      <div class="bg-white p-4 rounded-2xl inline-block border border-gold/40"><div id="shagun-qr-box" class="w-44 h-44 flex items-center justify-center overflow-hidden"></div></div>
       <div class="text-xs font-mono bg-parchment-warm py-2 px-3 rounded-xl text-crimson font-semibold" id="shagun-upi-display">bhanupreet@okicici</div>
       <p class="text-[11px] text-stone-500">Scan with any UPI app (GPay, PhonePe, Paytm, BHIM)</p>
     </div>
@@ -1049,58 +756,14 @@
       measurementId: "G-CKVH87PD8R"
     };
 
-    // Realistic Ceremony Artworks + Floating Mote Animations
     const EVENT_ARTWORKS = {
-      sagan: {
-        gurmukhi: 'ਸ਼ਗਨ ਅਤੇ ਮੰਗਣੀ ਸਮਾਰੋਹ',
-        defaultImg: 'sagan.png',
-        motes: ['🌸', '💍', '✨'],
-        bg: 'linear-gradient(135deg, #FFFDF7 0%, #F9E8C8 100%)',
-        svg: `<svg viewBox="0 0 120 68" class="w-full h-full"><rect width="120" height="68" fill="#F9E8C8"/><circle cx="52" cy="34" r="14" fill="none" stroke="#C89D3C" stroke-width="3"/><circle cx="68" cy="34" r="14" fill="none" stroke="#6B0F1A" stroke-width="3"/><polygon points="52,16 48,21 56,21" fill="#FFF"/></svg>`
-      },
-      mehendi: {
-        gurmukhi: 'ਮਹਿੰਦੀ, ਲੇਡੀਜ਼ ਸੰਗੀਤ ਅਤੇ ਘੜੋਲੀ',
-        defaultImg: 'mehendi.png',
-        motes: ['🌿', '🎶', '✨'],
-        bg: 'linear-gradient(135deg, #F3F9EC 0%, #E2F0D2 100%)',
-        svg: `<svg viewBox="0 0 120 68" class="w-full h-full"><rect width="120" height="68" fill="#E2F0D2"/><path d="M60 12 C70 24, 80 32, 60 56 C40 32, 50 24, 60 12 Z" fill="#2E7D32"/><circle cx="60" cy="34" r="6" fill="#F4E4B8"/></svg>`
-      },
-      haldi: {
-        gurmukhi: 'ਹਲਦੀ ਅਤੇ ਵਟਣਾ',
-        defaultImg: 'haldi.png',
-        motes: ['🌼', '💛', '✨'],
-        bg: 'linear-gradient(135deg, #FFFDE7 0%, #FFF3B0 100%)',
-        svg: `<svg viewBox="0 0 120 68" class="w-full h-full"><rect width="120" height="68" fill="#FFF3B0"/><circle cx="60" cy="28" r="13" fill="#F59E0B"/><path d="M36 44 Q60 60 84 44 Z" fill="#D97706"/></svg>`
-      },
-      ghudchadi: {
-        gurmukhi: 'ਸਿਹਰਾਬੰਦੀ ਅਤੇ ਘੋੜਚੜ੍ਹੀ',
-        defaultImg: 'ghudchadi.png',
-        motes: ['👑', '🌺', '✨'],
-        bg: 'linear-gradient(135deg, #FFF4E4 0%, #FDE0B6 100%)',
-        svg: `<svg viewBox="0 0 120 68" class="w-full h-full"><rect width="120" height="68" fill="#FDE0B6"/><path d="M40 48 L45 24 L60 34 L75 24 L80 48 Z" fill="#6B0F1A"/><circle cx="60" cy="18" r="5" fill="#C89D3C"/></svg>`
-      },
-      baraat: {
-        gurmukhi: 'ਸ਼ਾਹੀ ਬਰਾਤ ਅਤੇ ਮਿਲਣੀ',
-        defaultImg: 'baraat.png',
-        motes: ['🥁', '🎊', '🌸'],
-        bg: 'linear-gradient(135deg, #FCE8EE 0%, #FAD4E0 100%)',
-        svg: `<svg viewBox="0 0 120 68" class="w-full h-full"><rect width="120" height="68" fill="#FAD4E0"/><rect x="42" y="22" width="36" height="24" rx="6" fill="#6B0F1A"/><line x1="46" y1="22" x2="54" y2="46" stroke="#F4E4B8" stroke-width="2"/><line x1="66" y1="22" x2="74" y2="46" stroke="#F4E4B8" stroke-width="2"/></svg>`
-      },
-      anandkaraj: {
-        gurmukhi: 'ਆਨੰਦ ਕਾਰਜ ਅਤੇ ਗੁਰੂ ਕਾ ਲੰਗਰ',
-        defaultImg: 'anandkaraj.png',
-        motes: ['🌹', '✨', '🌸'],
-        bg: 'linear-gradient(135deg, #FFFDF7 0%, #F9E6BC 100%)',
-        svg: `<svg viewBox="0 0 120 68" class="w-full h-full"><rect width="120" height="68" fill="#F9E6BC"/><path d="M36 54 L36 36 Q60 12 84 36 L84 54 Z" fill="#C89D3C"/><rect x="53" y="40" width="14" height="14" fill="#6B0F1A"/></svg>`
-      },
-      reception: {
-        gurmukhi: 'ਸ਼ਾਹੀ ਰਿਸੈਪਸ਼ਨ ਅਤੇ ਡੋਲੀ',
-        defaultImg: 'reception.png',
-        motes: ['✨', '🥂', '💫'],
-        bg: 'linear-gradient(135deg, #4A0810 0%, #6B0F1A 100%)',
-        dark: true,
-        svg: `<svg viewBox="0 0 120 68" class="w-full h-full"><rect width="120" height="68" fill="#4A0810"/><polygon points="60,12 66,27 82,27 69,36 74,52 60,42 46,52 51,36 38,27 54,27" fill="#F4E4B8"/></svg>`
-      }
+      sagan:      { gurmukhi: 'ਸ਼ਗਨ ਅਤੇ ਮੰਗਣੀ ਸਮਾਰੋਹ', defaultImg: 'sagan.png',      particle: 'rose',     track: 'sangeet' },
+      mehendi:    { gurmukhi: 'ਮਹਿੰਦੀ, ਲੇਡੀਜ਼ ਸੰਗੀਤ ਅਤੇ ਘੜੋਲੀ', defaultImg: 'mehendi.png', particle: 'emerald', track: 'mehendi' },
+      haldi:      { gurmukhi: 'ਹਲਦੀ ਅਤੇ ਵਟਣਾ',       defaultImg: 'haldi.png',      particle: 'marigold', track: 'haldi'   },
+      ghudchadi:  { gurmukhi: 'ਸਿਹਰਾਬੰਦੀ ਅਤੇ ਘੋੜਚੜ੍ਹੀ', defaultImg: 'ghudchadi.png',  particle: 'sparkle',  track: 'mehendi' },
+      baraat:     { gurmukhi: 'ਸ਼ਾਹੀ ਬਰਾਤ ਅਤੇ ਮਿਲਣੀ', defaultImg: 'baraat.png',     particle: 'confetti', track: 'mehendi' },
+      anandkaraj: { gurmukhi: 'ਆਨੰਦ ਕਾਰਜ ਅਤੇ ਗੁਰੂ ਕਾ ਲੰਗਰ', defaultImg: 'anandkaraj.png', particle: 'rose', track: 'kirtan'  },
+      reception:  { gurmukhi: 'ਸ਼ਾਹੀ ਰਿਸੈਪਸ਼ਨ ਅਤੇ ਡੋਲੀ', defaultImg: 'reception.png',  particle: 'star',     track: 'recept'  }
     };
 
     const PLAYLIST_TRACKS = [
@@ -1140,78 +803,14 @@
       }
     ];
 
-    // Exact User Schedule + Essential Sikh Wedding Rituals (Milni, Guru Ka Langar & Doli)
     const DEFAULT_EVENTS = [
-      {
-        id: 'sagan', schemaVersion: 2, day: 'day1',
-        title: 'Sagan & Ring Ceremony',
-        date: 'Friday, 2nd April 2027',
-        time: '1:00 PM',
-        venue: 'Celebration Venue, NCR',
-        dress: 'Pastel Gold, Rose & Royal Formals',
-        imgUrl: 'sagan.png',
-        desc: 'Auspicious Tilak & Shagun blessings from both families, exchange of rings, and celebratory afternoon lunch.'
-      },
-      {
-        id: 'mehendi', day: 'day1',
-        title: 'Mehendi, Ladies Sangeet & Gharoli',
-        date: 'Friday, 2nd April 2027',
-        time: '6:00 PM',
-        venue: 'Grand Courtyard & Ballroom',
-        dress: 'Mehndi Green, Mustard & Festive Jewel Tones',
-        imgUrl: 'mehendi.png',
-        desc: 'Bridal henna artistry, traditional Gharoli sacred water ritual, dholki folk songs, family dance performances, and festive dinner.'
-      },
-      {
-        id: 'haldi', day: 'day2',
-        title: 'Haldi & Vatna Ceremony',
-        date: 'Saturday, 3rd April 2027',
-        time: '7:00 AM',
-        venue: 'Celebration Lawns',
-        dress: 'Sunshine Yellow & Ivory',
-        imgUrl: 'haldi.png',
-        desc: 'Morning turmeric paste blessing at sunrise with marigold flower showers, folk songs, and traditional breakfast.'
-      },
-      {
-        id: 'ghudchadi', day: 'day2',
-        title: 'Sehrabandi & Ghudchadi',
-        date: 'Saturday, 3rd April 2027',
-        time: '9:00 AM',
-        venue: 'Groom Residence / Hotel Porch',
-        dress: 'Royal Turbans, Safas & Festive Silk',
-        imgUrl: 'ghudchadi.png',
-        desc: 'Tying of the groom’s sehra and kalgi by family elders, followed by the traditional decorated mare mounting ritual.'
-      },
-      {
-        id: 'baraat', day: 'day2',
-        title: 'Royal Baraat & Milni',
-        date: 'Saturday, 3rd April 2027',
-        time: '11:00 AM',
-        venue: 'Gurudwara Sahib Entrance',
-        dress: 'Traditional Punjabi Formals (Head Covered)',
-        imgUrl: 'baraat.png',
-        desc: 'Joyous dhol-led wedding procession arriving at the Gurudwara Sahib, followed by warm Milni garlands and welcome tea.'
-      },
-      {
-        id: 'anandkaraj', day: 'day2',
-        title: 'Anand Karaj & Guru Ka Langar',
-        date: 'Saturday, 3rd April 2027',
-        time: '12:00 PM',
-        venue: 'Sri Guru Singh Sabha Gurudwara Sahib',
-        dress: 'Modest Traditional Ethnic (Head Covered)',
-        imgUrl: 'anandkaraj.png',
-        desc: 'Sacred Ardas and four Laavan hymns around Sri Guru Granth Sahib Ji, followed by Guru Ka Langar & afternoon Doli blessings.'
-      },
-      {
-        id: 'reception', day: 'day2',
-        title: 'Grand Reception Gala',
-        date: 'Saturday, 3rd April 2027',
-        time: '8:00 PM',
-        venue: 'The Imperial Banquet, NCR',
-        dress: 'Crimson, Black-Tie & Evening Couture',
-        imgUrl: 'reception.png',
-        desc: 'Royal evening welcome of the newlyweds, couple dance, live music, gourmet dinner, and celebratory toasts.'
-      }
+      { id: 'sagan', schemaVersion: 2, day: 'day1', title: 'Sagan & Ring Ceremony', date: 'Friday, 2nd April 2027', time: '1:00 PM', venue: 'Celebration Venue, NCR', dress: 'Pastel Gold, Rose & Royal Formals', imgUrl: 'sagan.png', desc: 'Auspicious Tilak & Shagun blessings from both families, exchange of rings, and celebratory afternoon lunch.' },
+      { id: 'mehendi', day: 'day1', title: 'Mehendi, Ladies Sangeet & Gharoli', date: 'Friday, 2nd April 2027', time: '6:00 PM', venue: 'Grand Courtyard & Ballroom', dress: 'Mehndi Green, Mustard & Festive Jewel Tones', imgUrl: 'mehendi.png', desc: 'Bridal henna artistry, traditional Gharoli sacred water ritual, dholki folk songs, family dance performances, and festive dinner.' },
+      { id: 'haldi', day: 'day2', title: 'Haldi & Vatna Ceremony', date: 'Saturday, 3rd April 2027', time: '7:00 AM', venue: 'Celebration Lawns', dress: 'Sunshine Yellow & Ivory', imgUrl: 'haldi.png', desc: 'Morning turmeric paste blessing at sunrise with marigold flower showers, folk songs, and traditional breakfast.' },
+      { id: 'ghudchadi', day: 'day2', title: 'Sehrabandi & Ghudchadi', date: 'Saturday, 3rd April 2027', time: '9:00 AM', venue: 'Groom Residence / Hotel Porch', dress: 'Royal Turbans, Safas & Festive Silk', imgUrl: 'ghudchadi.png', desc: 'Tying of the groom’s sehra and kalgi by family elders, followed by the traditional decorated mare mounting ritual.' },
+      { id: 'baraat', day: 'day2', title: 'Royal Baraat & Milni', date: 'Saturday, 3rd April 2027', time: '11:00 AM', venue: 'Gurudwara Sahib Entrance', dress: 'Traditional Punjabi Formals (Head Covered)', imgUrl: 'baraat.png', desc: 'Joyous dhol-led wedding procession arriving at the Gurudwara Sahib, followed by warm Milni garlands and welcome tea.' },
+      { id: 'anandkaraj', day: 'day2', title: 'Anand Karaj & Guru Ka Langar', date: 'Saturday, 3rd April 2027', time: '12:00 PM', venue: 'Sri Guru Singh Sabha Gurudwara Sahib', dress: 'Modest Traditional Ethnic (Head Covered)', imgUrl: 'anandkaraj.png', desc: 'Sacred Ardas and four Laavan hymns around Sri Guru Granth Sahib Ji, followed by Guru Ka Langar & afternoon Doli blessings.' },
+      { id: 'reception', day: 'day2', title: 'Grand Reception Gala', date: 'Saturday, 3rd April 2027', time: '8:00 PM', venue: 'The Imperial Banquet, NCR', dress: 'Crimson, Black-Tie & Evening Couture', imgUrl: 'reception.png', desc: 'Royal evening welcome of the newlyweds, couple dance, live music, gourmet dinner, and celebratory toasts.' }
     ];
 
     const DEFAULT_VENUES = [
@@ -1221,10 +820,10 @@
     ];
 
     const DEFAULT_SETTINGS = {
-      banner: "✨ Welcome to Bhanupreet & Garvita's Wedding App! Kindly submit your RSVP & hotel room needs by March 1, 2027 ✨",
+      banner: 'ੴ ਸਤਿ ਨਾਮੁ ਕਰਤਾ ਪੁਰਖੁ • From the High Seas to Forever Together',
       coupleHeading: 'Bhanupreet & Garvita',
       hostsNames: 'Sardar Harjeet Singh & Sardarni Surinder Kaur, Harshdeep Singh & Family',
-      datePill: 'Friday & Saturday · 2nd & 3rd April 2027',
+      datePill: '2nd & 3rd April 2027',
       cityLabel: 'Delhi NCR',
       coupleImg: '270000.jpg',
       etiquette: 'Anand Karaj Etiquette (3rd April, 12:00 PM): All guests are requested to cover their heads with a rumala, scarf, or dupatta inside the Gurudwara Sahib Darbar Hall and remove footwear at the Joda Ghar.',
@@ -1260,8 +859,7 @@
       venues: JSON.parse(localStorage.getItem('bg27_venues') || 'null') || DEFAULT_VENUES,
       currentPass: JSON.parse(localStorage.getItem('bg27_my_pass') || 'null'),
       activeVenueIdx: 0,
-      activeTrackId: 'kirtan',
-      bellRings: Number(localStorage.getItem('bg27_bell_rings') || 108)
+      activeTrackId: 'kirtan'
     };
 
     if (state.blessings.length === 0) {
@@ -1296,9 +894,7 @@
             if (data.settings) state.settings = { ...DEFAULT_SETTINGS, ...data.settings };
             if (Array.isArray(data.events) && data.events.length) {
               const isCleanNewSchedule = data.events.some(e => e.id === 'sagan') && data.events.some(e => e.id === 'ghudchadi') && !data.events.some(e => (e.title || '').includes('Wedding Lunch & Doli'));
-              if (isCleanNewSchedule) {
-                state.events = data.events;
-              }
+              if (isCleanNewSchedule) state.events = data.events;
             }
             if (Array.isArray(data.venues) && data.venues.length) state.venues = data.venues;
             localStorage.setItem('bg27_settings', JSON.stringify(state.settings));
@@ -1317,43 +913,265 @@
       } catch (e) { console.error(e); }
     }
 
-    // ==================== 1. SHAGUN RITUAL CURTAIN & BILINGUAL MENU ====================
-    let oceanOpened = false;
-    function openOceanReveal() {
-      if (oceanOpened) return;
-      oceanOpened = true;
-      const curtain = document.getElementById('ritual-curtain');
-      if (navigator.vibrate) {
-        try { navigator.vibrate([20, 35, 30]); } catch (e) {}
+    // ==================== 1. FULLSCREEN 60FPS OCEAN, MERCHANT NAVY HORIZON & DOLPHIN ENGINE ====================
+    function initOceanHeroCanvas() {
+      const canvas = document.getElementById('ocean-hero-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+      let pointerX = 0.5, pointerY = 0.5;
+
+      const resize = () => {
+        W = window.innerWidth;
+        H = window.innerHeight;
+        canvas.width = W * dpr;
+        canvas.height = H * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      };
+      resize();
+      window.addEventListener('resize', resize);
+
+      // Touch / mouse / gyroscope parallax response
+      window.addEventListener('pointermove', e => {
+        pointerX = e.clientX / Math.max(1, W);
+        pointerY = e.clientY / Math.max(1, H);
+      }, { passive: true });
+      window.addEventListener('deviceorientation', e => {
+        if (e.gamma !== null) {
+          pointerX = Math.max(0, Math.min(1, 0.5 + e.gamma / 60));
+        }
+      }, { passive: true });
+
+      // Generate twinkling stars
+      const stars = Array.from({ length: 75 }, () => ({
+        x: Math.random(),
+        y: Math.random() * 0.56,
+        r: 0.6 + Math.random() * 1.6,
+        phase: Math.random() * Math.PI * 2,
+        speed: 0.015 + Math.random() * 0.025
+      }));
+
+      // Bioluminescent sea sparkles
+      const sparkles = Array.from({ length: 38 }, () => ({
+        x: Math.random(),
+        y: 0.62 + Math.random() * 0.36,
+        r: 1 + Math.random() * 2,
+        phase: Math.random() * Math.PI * 2
+      }));
+
+      // Helper to draw an articulated leaping dolphin along a parabolic arc
+      function drawLeapingDolphin(tCycle, startXRatio, dir, scale, tint) {
+        // tCycle in [0, 1]; active leap during [0.05, 0.65]
+        if (tCycle < 0.05 || tCycle > 0.68) return;
+        const p = (tCycle - 0.05) / 0.63; // 0 -> 1 across the arc
+        const horizonY = H * 0.64;
+        const spanX = Math.min(W * 0.42, 220) * dir;
+        const arcH = Math.min(H * 0.24, 155);
+
+        const x = W * startXRatio + p * spanX;
+        const y = horizonY + 18 - Math.sin(p * Math.PI) * arcH;
+
+        // Tangent angle along parabolic trajectory
+        const dx = spanX;
+        const dy = -Math.cos(p * Math.PI) * Math.PI * arcH;
+        const angle = Math.atan2(dy, dx);
+
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(angle);
+        if (dir < 0) ctx.scale(1, -1);
+        ctx.scale(scale, scale);
+
+        // Dolphin body silhouette with smooth curves
+        const bodyGrad = ctx.createLinearGradient(-45, -14, 45, 14);
+        bodyGrad.addColorStop(0, tint === 'gold' ? '#F7E7B4' : '#7DD3FC');
+        bodyGrad.addColorStop(0.55, tint === 'gold' ? '#D4AF37' : '#38BDF8');
+        bodyGrad.addColorStop(1, '#0F2942');
+
+        ctx.fillStyle = bodyGrad;
+        ctx.beginPath();
+        // Rostrum (snout) -> forehead -> dorsal fin -> tail fluke
+        ctx.moveTo(46, 2);
+        ctx.quadraticCurveTo(36, -3, 28, -9);
+        ctx.quadraticCurveTo(10, -17, -4, -14);
+        // Dorsal fin
+        ctx.quadraticCurveTo(-8, -26, -15, -27);
+        ctx.quadraticCurveTo(-13, -17, -14, -13);
+        // Tail peduncle & fluke
+        ctx.quadraticCurveTo(-30, -9, -46, -3);
+        ctx.lineTo(-56, -13);
+        ctx.quadraticCurveTo(-51, 0, -56, 12);
+        ctx.lineTo(-46, 3);
+        // Belly curve
+        ctx.quadraticCurveTo(-16, 13, 14, 10);
+        ctx.quadraticCurveTo(32, 8, 46, 4);
+        ctx.closePath();
+        ctx.fill();
+
+        // Rim highlight
+        ctx.strokeStyle = 'rgba(255, 248, 231, 0.75)';
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+
+        // Pectoral fin
+        ctx.fillStyle = 'rgba(247, 231, 180, 0.85)';
+        ctx.beginPath();
+        ctx.moveTo(10, 6);
+        ctx.quadraticCurveTo(2, 18, -5, 17);
+        ctx.quadraticCurveTo(0, 10, 4, 6);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.restore();
+
+        // Water splash droplets at entry & exit
+        if (p < 0.16 || p > 0.84) {
+          const splashAlpha = p < 0.16 ? (1 - p / 0.16) : ((p - 0.84) / 0.16);
+          ctx.fillStyle = `rgba(247, 231, 180, ${splashAlpha * 0.85})`;
+          for (let i = -2; i <= 2; i++) {
+            ctx.beginPath();
+            ctx.arc(x + i * 7, horizonY - Math.abs(i) * 4 - splashAlpha * 14, 2.2, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
       }
-      curtain?.classList.add('parting');
-      setTimeout(() => {
-        curtain?.classList.add('lifted');
-        selectPlaylistTrack('kirtan', true);
-      }, 650);
+
+      let t = 0;
+      function renderFrame() {
+        t += 0.012;
+        const horizonY = H * 0.64 + (pointerY - 0.5) * 14;
+
+        // 1. Deep Royal Twilight-Ocean Sky Gradient
+        const skyGrad = ctx.createLinearGradient(0, 0, 0, horizonY);
+        skyGrad.addColorStop(0, '#030B17');
+        skyGrad.addColorStop(0.55, '#09223D');
+        skyGrad.addColorStop(0.88, '#1B365D');
+        skyGrad.addColorStop(1, '#4A1525');
+        ctx.fillStyle = skyGrad;
+        ctx.fillRect(0, 0, W, horizonY + 4);
+
+        // 2. Twinkling Starfield
+        stars.forEach(s => {
+          s.phase += s.speed;
+          const alpha = 0.35 + 0.65 * Math.abs(Math.sin(s.phase));
+          ctx.fillStyle = `rgba(247, 231, 180, ${alpha})`;
+          ctx.beginPath();
+          ctx.arc((s.x * W + (pointerX - 0.5) * 18 + W) % W, s.y * H, s.r, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        // 3. Golden Full Moon & Shimmering Sea Reflection Pillar
+        const moonX = W * 0.78 - (pointerX - 0.5) * 28;
+        const moonY = H * 0.22;
+        const moonGlow = ctx.createRadialGradient(moonX, moonY, 6, moonX, moonY, 75);
+        moonGlow.addColorStop(0, 'rgba(255, 248, 225, 0.95)');
+        moonGlow.addColorStop(0.3, 'rgba(212, 175, 55, 0.35)');
+        moonGlow.addColorStop(1, 'rgba(212, 175, 55, 0)');
+        ctx.fillStyle = moonGlow;
+        ctx.beginPath();
+        ctx.arc(moonX, moonY, 75, 0, Math.PI * 2);
+        ctx.fill();
+
+        // 4. Distant Merchant Vessel Silhouette on Horizon with Masthead Lights
+        const shipX = W * 0.22 + Math.sin(t * 0.25) * 24 + (pointerX - 0.5) * 22;
+        const shipY = horizonY - 2;
+        ctx.save();
+        ctx.translate(shipX, shipY);
+        ctx.fillStyle = 'rgba(10, 18, 32, 0.85)';
+        ctx.beginPath();
+        ctx.moveTo(-42, 0); ctx.lineTo(44, 0); ctx.lineTo(36, -8); ctx.lineTo(-34, -8);
+        ctx.closePath();
+        ctx.fill();
+        ctx.fillRect(-26, -15, 14, 7);
+        // Navigation lights
+        ctx.fillStyle = '#F7E7B4';
+        ctx.fillRect(-20, -21, 2, 6);
+        ctx.beginPath(); ctx.arc(-19, -22, 2, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(34, -11, 1.8, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+
+        // 5. Back Ocean Layer
+        const seaGrad = ctx.createLinearGradient(0, horizonY, 0, H);
+        seaGrad.addColorStop(0, '#0B2E4E');
+        seaGrad.addColorStop(0.45, '#061A30');
+        seaGrad.addColorStop(1, '#040D1A');
+        ctx.fillStyle = seaGrad;
+        ctx.fillRect(0, horizonY, W, H - horizonY);
+
+        // Moonlit shimmer ripples on water
+        for (let i = 0; i < 16; i++) {
+          const ry = horizonY + 8 + i * ((H - horizonY) / 17);
+          const rw = 26 + i * 5 + Math.sin(t * 2 + i) * 14;
+          const rx = moonX - rw / 2 + Math.sin(t * 1.5 + i * 0.9) * 12;
+          ctx.fillStyle = `rgba(247, 231, 180, ${0.22 - i * 0.01})`;
+          ctx.fillRect(rx, ry, rw, 2);
+        }
+
+        // 6. Twin Articulated Leaping Dolphins (Pair 1 & Pair 2 staggered)
+        drawLeapingDolphin((t * 0.14) % 1, 0.24, 1, 0.92, 'gold');
+        drawLeapingDolphin(((t * 0.14) + 0.06) % 1, 0.76, -1, 0.88, 'aqua');
+
+        // 7. Three Layered Parallax Foreground Waves with Golden Foam Crests
+        const waveConfigs = [
+          { amp: 9,  freq: 0.014, speed: 1.1, yOff: 12,  fill: 'rgba(11, 46, 78, 0.85)',  stroke: 'rgba(212, 175, 55, 0.35)' },
+          { amp: 13, freq: 0.010, speed: 1.6, yOff: 46,  fill: 'rgba(7, 30, 54, 0.92)',   stroke: 'rgba(247, 231, 180, 0.45)' },
+          { amp: 16, freq: 0.008, speed: 2.1, yOff: 88,  fill: 'rgba(4, 16, 30, 0.98)',   stroke: 'rgba(212, 175, 55, 0.55)' }
+        ];
+
+        waveConfigs.forEach(w => {
+          ctx.beginPath();
+          ctx.moveTo(0, H);
+          for (let x = 0; x <= W + 12; x += 12) {
+            const wy = horizonY + w.yOff + Math.sin(x * w.freq + t * w.speed) * w.amp + Math.cos(x * w.freq * 0.5 - t * 0.8) * (w.amp * 0.4);
+            ctx.lineTo(x, wy);
+          }
+          ctx.lineTo(W, H);
+          ctx.closePath();
+          ctx.fillStyle = w.fill;
+          ctx.fill();
+          ctx.strokeStyle = w.stroke;
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+        });
+
+        // 8. Bioluminescent Sea Sparkles
+        sparkles.forEach(sp => {
+          sp.phase += 0.04;
+          const a = Math.max(0, Math.sin(sp.phase)) * 0.7;
+          ctx.fillStyle = `rgba(125, 211, 252, ${a})`;
+          ctx.beginPath();
+          ctx.arc(sp.x * W, sp.y * H, sp.r, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        requestAnimationFrame(renderFrame);
+      }
+      renderFrame();
     }
 
-    function toggleEditorialMenu(open) {
-      document.getElementById('editorial-menu-overlay').classList.toggle('hidden', !open);
+    function beginVoyageExperience() {
+      selectPlaylistTrack('kirtan', true);
+      document.getElementById('stage-invite')?.scrollIntoView({ behavior: 'smooth' });
     }
 
-    function navigateEditorialSection(secId) {
-      toggleEditorialMenu(false);
-      showMainStoryView();
-      setTimeout(() => {
-        document.getElementById(secId)?.scrollIntoView({ behavior: 'smooth' });
-      }, 60);
+    // ==================== 2. NAVIGATION & COUNTDOWN ====================
+    function toggleFullMenu(open) {
+      document.getElementById('full-menu-overlay').classList.toggle('hidden', !open);
     }
 
-    function showMainStoryView() {
-      document.getElementById('main-story-view').classList.remove('hidden');
-      document.getElementById('single-event-view').classList.add('hidden');
+    function jumpToStage(id) {
+      toggleFullMenu(false);
+      showMainExperience();
+      setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' }), 60);
+    }
+
+    function showMainExperience() {
+      document.getElementById('main-experience').classList.remove('hidden');
       document.getElementById('admin-view').classList.add('hidden');
     }
 
-    function openAdminView() {
-      document.getElementById('main-story-view').classList.add('hidden');
-      document.getElementById('single-event-view').classList.add('hidden');
+    function openAdminPanel() {
+      document.getElementById('main-experience').classList.add('hidden');
       document.getElementById('admin-view').classList.remove('hidden');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -1363,69 +1181,23 @@
       document.getElementById('asub-' + subId)?.classList.remove('hidden');
       document.querySelectorAll('.asub-btn').forEach(btn => {
         const active = btn.dataset.asub === subId;
-        btn.classList.toggle('bg-crimson', active);
-        btn.classList.toggle('text-white', active);
-        btn.classList.toggle('text-crimson', !active);
+        btn.classList.toggle('bg-gold', active);
+        btn.classList.toggle('text-abyss', active);
+        btn.classList.toggle('text-gold-light', !active);
       });
       lucide.createIcons();
     }
 
-    // ==================== 2. DUAL COUNTDOWNS & SACRED GOLDEN BELL ====================
     function updateCountdown() {
-      const now = Date.now();
-      const d1Diff = Math.max(0, new Date('2027-04-02T13:00:00+05:30').getTime() - now);
-      const d2Diff = Math.max(0, new Date('2027-04-03T12:00:00+05:30').getTime() - now);
-
-      document.getElementById('cd-day1-days').textContent = Math.floor(d1Diff / 86400000);
-      document.getElementById('cd-day2-days').textContent = Math.floor(d2Diff / 86400000);
-
-      document.getElementById('cd-days').textContent = String(Math.floor(d2Diff / 86400000)).padStart(2, '0');
-      document.getElementById('cd-hours').textContent = String(Math.floor((d2Diff / 3600000) % 24)).padStart(2, '0');
-      document.getElementById('cd-mins').textContent = String(Math.floor((d2Diff / 60000) % 60)).padStart(2, '0');
-      document.getElementById('cd-secs').textContent = String(Math.floor((d2Diff / 1000) % 60)).padStart(2, '0');
-    }
-
-    function ringSacredBell() {
-      const bell = document.getElementById('sacred-bell-svg');
-      bell.classList.remove('bell-ringing');
-      void bell.offsetWidth;
-      bell.classList.add('bell-ringing');
-
-      state.bellRings++;
-      localStorage.setItem('bg27_bell_rings', String(state.bellRings));
-      document.getElementById('bell-count-label').textContent = `🌸 ${state.bellRings} Auspicious Bell Blessings Shimmering 🌸`;
-
-      try {
-        const AC = window.AudioContext || window.webkitAudioContext;
-        if (!audioCtx) audioCtx = new AC();
-        if (audioCtx.state === 'suspended') audioCtx.resume();
-        const now = audioCtx.currentTime;
-        [880, 1318.5, 1760, 2637].forEach((freq, i) => {
-          const osc = audioCtx.createOscillator(), g = audioCtx.createGain();
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(freq, now);
-          g.gain.setValueAtTime(0.14 / (i + 1), now);
-          g.gain.exponentialRampToValueAtTime(0.0008, now + 2.2 - i * 0.3);
-          osc.connect(g); g.connect(audioCtx.destination);
-          osc.start(now); osc.stop(now + 2.3);
-        });
-      } catch (e) {}
-
-      const sec = document.getElementById('bell-blessing-section');
-      const petals = ['🌸', '🌼', '✨', '🌺'];
-      for (let i = 0; i < 10; i++) {
-        const p = document.createElement('span');
-        p.className = 'petal-burst text-xl';
-        p.textContent = petals[i % petals.length];
-        p.style.left = (35 + Math.random() * 30) + '%';
-        p.style.top = '48%';
-        sec.appendChild(p);
-        setTimeout(() => p.remove(), 1450);
-      }
+      const diff = Math.max(0, new Date('2027-04-03T12:00:00+05:30').getTime() - Date.now());
+      document.getElementById('cd-days').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+      document.getElementById('cd-hours').textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, '0');
+      document.getElementById('cd-mins').textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, '0');
+      document.getElementById('cd-secs').textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
     }
 
     // ==================== 3. MULTI-INSTRUMENT SOUND ENGINE ====================
-    let audioCtx = null, isAudioPlaying = false, synthTimer = null, droneNodes = [];
+    let audioCtx = null, isAudioPlaying = false, synthTimer = null, droneNodes = [], usingCustomMp3 = false;
 
     function toggleMusicDrawer() {
       document.getElementById('music-drawer').classList.toggle('hidden');
@@ -1434,7 +1206,7 @@
 
     function renderPlaylistPills() {
       document.getElementById('playlist-pills').innerHTML = PLAYLIST_TRACKS.map(t => `
-        <button onclick="selectPlaylistTrack('${t.id}', true)" class="px-3 py-1.5 rounded-full text-[11px] font-bold shrink-0 transition ${state.activeTrackId === t.id ? 'bg-crimson text-gold-light' : 'bg-parchment-warm text-crimson border border-gold/40'}">
+        <button onclick="selectPlaylistTrack('${t.id}', true)" class="px-3 py-1.5 rounded-full text-[11px] font-bold shrink-0 transition ${state.activeTrackId === t.id ? 'bg-gold text-abyss' : 'bg-white/10 text-parchment border border-gold/30'}">
           ${t.title}
         </button>
       `).join('');
@@ -1454,20 +1226,12 @@
     function normalizeAudioUrl(raw) {
       let u = (raw || '').trim();
       if (!u) return '';
-      // Convert standard GitHub blob/raw web URLs to direct raw.githubusercontent.com MP3 stream
       const ghBlob = u.match(/^https?:\/\/github\.com\/([^\/]+)\/([^\/]+)\/(?:blob|raw)\/(.+)$/i);
-      if (ghBlob) {
-        u = `https://raw.githubusercontent.com/${ghBlob[1]}/${ghBlob[2]}/${ghBlob[3]}`;
-      }
-      // Convert Google Drive file links to direct stream
+      if (ghBlob) u = `https://raw.githubusercontent.com/${ghBlob[1]}/${ghBlob[2]}/${ghBlob[3]}`;
       const gd = u.match(/drive\.google\.com\/file\/d\/([^\/]+)/i);
-      if (gd) {
-        u = `https://drive.google.com/uc?export=download&id=${gd[1]}`;
-      }
+      if (gd) u = `https://drive.google.com/uc?export=download&id=${gd[1]}`;
       return u;
     }
-
-    let usingCustomMp3 = false;
 
     function startSelectedAudio() {
       const track = PLAYLIST_TRACKS.find(t => t.id === state.activeTrackId) || PLAYLIST_TRACKS[0];
@@ -1481,8 +1245,7 @@
           isAudioPlaying = true;
           usingCustomMp3 = true;
           updatePlayerUI();
-        }).catch(err => {
-          console.warn('Custom MP3 playback failed, falling back to synth:', customUrl, err);
+        }).catch(() => {
           usingCustomMp3 = false;
           startSynthTrack();
         });
@@ -1569,116 +1332,157 @@
       lucide.createIcons();
     }
 
-    // ==================== 4. ANIMATED ILLUSTRATED CEREMONY CARDS ====================
-    function resolveCeremonyArtwork(ev) {
+    // ==================== 4. FULL-BLEED ANIMATED CEREMONY REEL & PARTICLE CANVASES ====================
+    function resolveCeremonyMeta(ev) {
       if (EVENT_ARTWORKS[ev.id]) return EVENT_ARTWORKS[ev.id];
       const t = (ev.title || '').toLowerCase();
       if (t.includes('sagan') || t.includes('ring')) return EVENT_ARTWORKS.sagan;
       if (t.includes('mehendi') || t.includes('mehndi') || t.includes('sangeet') || t.includes('gharoli')) return EVENT_ARTWORKS.mehendi;
       if (t.includes('haldi') || t.includes('vatna')) return EVENT_ARTWORKS.haldi;
       if (t.includes('ghudchadi') || t.includes('sehra')) return EVENT_ARTWORKS.ghudchadi;
-      if (t.includes('baraat') || t.includes('milni') || t.includes('varmala')) return EVENT_ARTWORKS.baraat;
+      if (t.includes('baraat') || t.includes('milni')) return EVENT_ARTWORKS.baraat;
       if (t.includes('anand') || t.includes('karaj') || t.includes('langar')) return EVENT_ARTWORKS.anandkaraj;
-      if (t.includes('reception') || t.includes('doli')) return EVENT_ARTWORKS.reception;
-      return EVENT_ARTWORKS.anandkaraj;
-    }
-
-    function buildCeremonyArtHtml(ev, art) {
-      const resolvedArt = resolveCeremonyArtwork(ev);
-      const imgSrc = (ev.imgUrl && ev.imgUrl.trim()) ? ev.imgUrl.trim() : resolvedArt.defaultImg;
-      const motesHtml = (art.motes || ['✨', '🌸']).map((m, i) =>
-        `<span class="floating-mote" style="left:${18 + i * 32}%; animation-delay:${i * 1.6}s;">${m}</span>`
-      ).join('');
-      const fallbackSvg = encodeURIComponent(art.svg);
-      return `
-        <img src="${imgSrc}" alt="${ev.title}" class="ceremony-art-img" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,${fallbackSvg}';" />
-        <div class="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent pointer-events-none"></div>
-        ${motesHtml}
-        <span class="absolute bottom-3 left-4 px-3 py-1 rounded-full bg-crimson/90 text-gold-light border border-gold/50 text-[11px] font-bold tracking-wide shadow">
-          ${ev.date} · ${ev.time}
-        </span>
-      `;
+      return EVENT_ARTWORKS.reception;
     }
 
     function renderEvents(filter = 'all') {
       const filtered = filter === 'all' ? state.events : state.events.filter(e => e.day === filter);
-      document.getElementById('events-list').innerHTML = filtered.map(ev => {
-        const art = resolveCeremonyArtwork(ev);
-        const realIdx = state.events.indexOf(ev);
-        const textCls = art.dark ? 'text-parchment' : 'text-stone-800';
+      document.getElementById('events-list').innerHTML = filtered.map((ev, idx) => {
+        const meta = resolveCeremonyMeta(ev);
+        const rawSrc = (ev.imgUrl && ev.imgUrl.trim()) ? ev.imgUrl.trim() : meta.defaultImg;
+        const isVideo = /\.(mp4|webm|mov)(\?.*)?$/i.test(rawSrc);
+        const mediaTag = isVideo
+          ? `<video src="${rawSrc}" autoplay loop muted playsinline class="cinema-bg-media"></video>`
+          : `<img src="${rawSrc}" alt="${ev.title}" class="cinema-bg-media" onerror="this.style.display='none';" />`;
+
         return `
-          <div onclick="openSingleEventView(${realIdx})" style="background:${art.bg}" class="cursor-pointer rounded-3xl overflow-hidden border border-gold/50 shadow-md hover:shadow-xl transform hover:-translate-y-1 transition duration-300 flex flex-col justify-between ${textCls}">
-            <div class="ceremony-art-frame h-48 sm:h-52 w-full">
-              ${buildCeremonyArtHtml(ev, art)}
-            </div>
-            <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between space-y-3">
-              <div class="space-y-1">
-                <div class="font-gurmukhi text-xs font-bold opacity-85">${art.gurmukhi}</div>
-                <h3 class="font-display text-xl sm:text-2xl font-bold leading-snug">${ev.title}</h3>
-                <p class="font-serif text-base leading-relaxed opacity-90 pt-1">${ev.desc}</p>
+          <article class="cinema-ceremony-slide bg-gradient-to-b from-abyss via-crimson-dark to-black">
+            ${mediaTag}
+            <div class="cinema-vignette"></div>
+            <canvas class="cinema-fx-canvas" data-particle="${meta.particle}"></canvas>
+
+            <!-- Full-Screen Overlay Content -->
+            <div class="relative z-10 max-w-4xl w-full mx-auto px-5 sm:px-10 py-10 sm:py-14 space-y-4">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-3.5 py-1 rounded-full bg-gold text-abyss text-xs font-bold uppercase tracking-wider shadow">
+                  ${ev.date} • ${ev.time}
+                </span>
+                <span class="px-3 py-1 rounded-full glass-hud text-gold-light text-xs font-gurmukhi">
+                  ${meta.gurmukhi}
+                </span>
               </div>
-              <div class="pt-3 border-t border-current/15 flex items-center justify-between text-xs font-bold">
-                <span class="truncate max-w-[72%]"><i data-lucide="map-pin" class="w-3.5 h-3.5 inline mr-1"></i>${ev.venue}</span>
-                <span class="underline">Explore →</span>
+
+              <h3 class="font-display text-3xl sm:text-5xl font-bold text-white leading-tight drop-shadow-[0_4px_16px_rgba(0,0,0,0.85)]">
+                ${ev.title}
+              </h3>
+
+              <p class="font-serif italic text-lg sm:text-2xl text-parchment/95 max-w-2xl leading-relaxed">
+                ${ev.desc}
+              </p>
+
+              <div class="grid sm:grid-cols-2 gap-3 pt-2 max-w-2xl text-xs sm:text-sm">
+                <div class="glass-hud rounded-2xl px-4 py-3">
+                  <span class="text-[10px] uppercase tracking-widest text-gold font-bold block">Venue</span>
+                  <span class="text-white font-semibold">${ev.venue}</span>
+                </div>
+                <div class="glass-hud rounded-2xl px-4 py-3">
+                  <span class="text-[10px] uppercase tracking-widest text-gold font-bold block">Dress Palette</span>
+                  <span class="text-white font-semibold">${ev.dress}</span>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap gap-2.5 pt-2">
+                <button onclick="document.getElementById('music-drawer').classList.remove('hidden'); selectPlaylistTrack('${meta.track}', true);" class="px-5 py-2.5 rounded-full bg-gold text-abyss font-bold text-xs flex items-center gap-1.5 shadow-lg">
+                  <i data-lucide="music" class="w-3.5 h-3.5"></i> Play Ceremony Vibe
+                </button>
+                <button onclick="downloadSingleICS('${ev.title.replace(/'/g, "\\'")}', '${ev.date}', '${ev.venue.replace(/'/g, "\\'")}')" class="px-4 py-2.5 rounded-full glass-hud text-white font-semibold text-xs flex items-center gap-1.5">
+                  <i data-lucide="calendar-plus" class="w-3.5 h-3.5 text-gold"></i> Add to Calendar
+                </button>
               </div>
             </div>
-          </div>
+          </article>
         `;
       }).join('');
 
       const rsvpBox = document.getElementById('rsvp-events-checkboxes');
       if (rsvpBox) {
         rsvpBox.innerHTML = state.events.map(ev => `
-          <label class="flex items-center gap-2 bg-parchment p-2.5 rounded-xl border border-gold/30 cursor-pointer">
-            <input type="checkbox" name="rsvp-ev" value="${ev.title}" checked class="accent-crimson" />
+          <label class="flex items-center gap-2 bg-white/10 p-2.5 rounded-xl border border-gold/30 cursor-pointer text-white">
+            <input type="checkbox" name="rsvp-ev" value="${ev.title}" checked class="accent-gold" />
             <span class="truncate">${ev.title}</span>
           </label>
         `).join('');
       }
       lucide.createIcons();
+      initCeremonyParticleCanvases();
+    }
+
+    function initCeremonyParticleCanvases() {
+      document.querySelectorAll('.cinema-fx-canvas').forEach(canvas => {
+        const ctx = canvas.getContext('2d');
+        const mode = canvas.dataset.particle || 'rose';
+        const W = canvas.width = canvas.offsetWidth || window.innerWidth;
+        const H = canvas.height = canvas.offsetHeight || 560;
+
+        const paletteMap = {
+          rose:     ['rgba(244, 63, 94, 0.78)', 'rgba(251, 113, 133, 0.72)', 'rgba(247, 231, 180, 0.75)'],
+          marigold: ['rgba(251, 191, 36, 0.85)', 'rgba(245, 158, 11, 0.85)', 'rgba(254, 240, 138, 0.8)'],
+          emerald:  ['rgba(52, 211, 153, 0.75)', 'rgba(212, 175, 55, 0.8)',   'rgba(254, 243, 199, 0.75)'],
+          confetti: ['rgba(212, 175, 55, 0.85)', 'rgba(244, 63, 94, 0.8)',    'rgba(56, 189, 248, 0.8)'],
+          sparkle:  ['rgba(255, 248, 220, 0.9)', 'rgba(212, 175, 55, 0.85)'],
+          star:     ['rgba(255, 255, 255, 0.9)', 'rgba(247, 231, 180, 0.85)']
+        };
+        const colors = paletteMap[mode] || paletteMap.rose;
+
+        const particles = Array.from({ length: 26 }, () => ({
+          x: Math.random() * W,
+          y: Math.random() * H,
+          vx: -0.4 + Math.random() * 0.8,
+          vy: (mode === 'sparkle' || mode === 'star') ? -(0.3 + Math.random() * 0.6) : (0.5 + Math.random() * 1.1),
+          size: 3 + Math.random() * 5,
+          rot: Math.random() * Math.PI * 2,
+          vRot: -0.03 + Math.random() * 0.06,
+          color: colors[Math.floor(Math.random() * colors.length)]
+        }));
+
+        function tick() {
+          if (!document.body.contains(canvas)) return;
+          ctx.clearRect(0, 0, W, H);
+          particles.forEach(p => {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.rot += p.vRot;
+            if (p.y > H + 10) { p.y = -10; p.x = Math.random() * W; }
+            if (p.y < -10) { p.y = H + 10; p.x = Math.random() * W; }
+
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rot);
+            ctx.fillStyle = p.color;
+            ctx.beginPath();
+            if (mode === 'sparkle' || mode === 'star') {
+              ctx.arc(0, 0, p.size * 0.55, 0, Math.PI * 2);
+            } else {
+              ctx.ellipse(0, 0, p.size, p.size * 0.55, 0, 0, Math.PI * 2);
+            }
+            ctx.fill();
+            ctx.restore();
+          });
+          requestAnimationFrame(tick);
+        }
+        tick();
+      });
     }
 
     function filterEvents(filter) {
       document.querySelectorAll('.ev-filter').forEach(btn => {
         const active = btn.dataset.filter === filter;
-        btn.classList.toggle('bg-crimson', active);
-        btn.classList.toggle('text-white', active);
-        btn.classList.toggle('bg-white', !active);
-        btn.classList.toggle('text-crimson', !active);
+        btn.classList.toggle('bg-gold', active);
+        btn.classList.toggle('text-abyss', active);
+        btn.classList.toggle('bg-white/10', !active);
+        btn.classList.toggle('text-parchment', !active);
       });
       renderEvents(filter);
-    }
-
-    function openSingleEventView(idx) {
-      const ev = state.events[idx];
-      if (!ev) return;
-      const art = resolveCeremonyArtwork(ev);
-
-      document.getElementById('main-story-view').classList.add('hidden');
-      document.getElementById('admin-view').classList.add('hidden');
-      document.getElementById('single-event-view').classList.remove('hidden');
-
-      const card = document.getElementById('single-event-card');
-      card.style.background = art.bg;
-      card.className = `rounded-[2.25rem] overflow-hidden border-2 border-gold shadow-2xl ${art.dark ? 'text-parchment' : 'text-stone-900'}`;
-
-      document.getElementById('se-art-banner').innerHTML = buildCeremonyArtHtml(ev, art);
-      document.getElementById('se-gurmukhi').textContent = art.gurmukhi;
-      document.getElementById('se-title').textContent = ev.title;
-      document.getElementById('se-desc').textContent = ev.desc;
-      document.getElementById('se-datetime').textContent = `${ev.date} · ${ev.time}`;
-      document.getElementById('se-venue').textContent = ev.venue;
-      document.getElementById('se-dress').textContent = ev.dress;
-
-      const trackMap = { sagan: 'sangeet', mehendi: 'mehendi', haldi: 'haldi', ghudchadi: 'mehendi', baraat: 'mehendi', anandkaraj: 'kirtan', reception: 'recept' };
-      document.getElementById('se-music-btn').onclick = () => {
-        document.getElementById('music-drawer').classList.remove('hidden');
-        selectPlaylistTrack(trackMap[ev.id] || 'kirtan', true);
-      };
-      document.getElementById('se-cal-btn').onclick = () => downloadSingleICS(ev.title, ev.date, ev.venue);
-
-      lucide.createIcons();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     // ==================== 5. VENUES, POLAROIDS, BLESSINGS, RSVP & ADMIN ====================
@@ -1690,15 +1494,15 @@
         const fallbackQ = encodeURIComponent((v.name || '') + ' ' + (v.addr || ''));
         const mapHref = (v.mapLink && v.mapLink.trim()) ? v.mapLink.trim() : `https://maps.google.com/?q=${fallbackQ}`;
         return `
-          <div onclick="renderVenuesSection(${i})" class="cursor-pointer rounded-3xl p-5 border-2 transition flex flex-col justify-between space-y-4 ${active ? 'bg-crimson text-white border-gold shadow-lg' : 'bg-white text-stone-800 border-gold/40 hover:border-crimson/40'}">
+          <div onclick="renderVenuesSection(${i})" class="cursor-pointer rounded-3xl p-5 border-2 transition flex flex-col justify-between space-y-4 ${active ? 'crimson-glass border-gold shadow-xl' : 'glass-hud border-gold/30 hover:border-gold/60'}">
             <div class="space-y-1.5">
-              <div class="text-[10px] font-bold uppercase tracking-widest ${active ? 'text-gold-light' : 'text-gold-dark'}">${v.tag || ''}</div>
-              <h3 class="font-serif text-xl font-bold leading-snug">${v.name || ''}</h3>
-              <p class="text-xs opacity-85">${v.addr || ''}</p>
+              <div class="text-[10px] font-bold uppercase tracking-widest text-gold">${v.tag || ''}</div>
+              <h3 class="font-serif text-xl font-bold text-white leading-snug">${v.name || ''}</h3>
+              <p class="text-xs text-parchment/80">${v.addr || ''}</p>
             </div>
-            <div class="flex items-center justify-between pt-2 border-t border-current/15">
-              <span class="text-[11px] font-bold">${active ? '● Map Active' : 'Tap to Preview'}</span>
-              <a href="${mapHref}" target="_blank" rel="noopener" onclick="event.stopPropagation()" class="px-3 py-1.5 rounded-full text-[11px] font-bold flex items-center gap-1 ${active ? 'bg-gold text-crimson-dark' : 'bg-crimson text-white'}">
+            <div class="flex items-center justify-between pt-2 border-t border-white/15">
+              <span class="text-[11px] font-bold text-gold-light">${active ? '● Map Active' : 'Tap to Preview'}</span>
+              <a href="${mapHref}" target="_blank" rel="noopener" onclick="event.stopPropagation()" class="px-3 py-1.5 rounded-full text-[11px] font-bold flex items-center gap-1 bg-gold text-abyss">
                 <i data-lucide="navigation" class="w-3 h-3"></i> Directions
               </a>
             </div>
@@ -1737,7 +1541,7 @@
     function renderPhotoWall() {
       const grid = document.getElementById('photo-wall-grid');
       if (state.photos.length === 0) {
-        grid.innerHTML = `<div class="col-span-full text-center py-8 text-xs text-stone-400 bg-parchment rounded-2xl border border-dashed border-gold/40">No Polaroids pinned yet. Tap "Pin a Polaroid" above to share the first photo!</div>`;
+        grid.innerHTML = `<div class="col-span-full text-center py-8 text-xs text-sky-200/70 bg-white/5 rounded-2xl border border-dashed border-gold/40">No Polaroids pinned yet. Tap "Pin a Polaroid" above to share the first photo!</div>`;
         return;
       }
       const tilts = ['-rotate-2', 'rotate-2', '-rotate-1', 'rotate-1'];
@@ -1745,7 +1549,7 @@
         <div class="polaroid-frame ${tilts[idx % tilts.length]} relative">
           <div class="aspect-square rounded overflow-hidden bg-stone-100"><img src="${p.src}" class="w-full h-full object-cover" /></div>
           <div class="mt-2 flex items-center justify-between gap-1 px-1">
-            <span class="font-hand text-base text-stone-700 truncate">${p.caption || 'Bhanu & Garvita'}</span>
+            <span class="font-hand text-base text-stone-800 truncate">${p.caption || 'Bhanu & Garvita'}</span>
             <button onclick="likePhoto(${idx})" class="text-xs font-bold text-crimson shrink-0">❤️ ${p.likes || 1}</button>
           </div>
         </div>
@@ -1770,9 +1574,9 @@
 
     function renderBlessings() {
       document.getElementById('blessings-list').innerHTML = state.blessings.map(b => `
-        <div class="bg-parchment p-4 rounded-2xl border border-gold/40">
-          <p class="font-serif italic text-base text-stone-800">“${b.msg}”</p>
-          <div class="mt-2 flex items-center justify-between text-xs font-bold text-crimson"><span>— ${b.name}</span><span class="text-[10px] text-stone-400 font-normal">${b.time || ''}</span></div>
+        <div class="bg-white/10 p-4 rounded-2xl border border-gold/30">
+          <p class="font-serif italic text-base text-white">“${b.msg}”</p>
+          <div class="mt-2 flex items-center justify-between text-xs font-bold text-gold-light"><span>— ${b.name}</span><span class="text-[10px] text-parchment/60 font-normal">${b.time || ''}</span></div>
         </div>
       `).join('');
     }
@@ -1784,8 +1588,8 @@
       [1, 2, 3].forEach(n => {
         document.getElementById('rsvp-step-' + n).classList.toggle('hidden', n !== step);
         document.getElementById('step-pill-' + n).className = n <= step
-          ? 'w-7 h-7 rounded-full bg-crimson text-white flex items-center justify-center'
-          : 'w-7 h-7 rounded-full bg-parchment-warm text-crimson border border-gold flex items-center justify-center';
+          ? 'w-7 h-7 rounded-full bg-gold text-abyss flex items-center justify-center'
+          : 'w-7 h-7 rounded-full bg-white/10 text-gold-light border border-gold/50 flex items-center justify-center';
       });
     }
 
@@ -1831,15 +1635,15 @@
       const canvas = document.createElement('canvas'); canvas.width = 600; canvas.height = 820;
       const ctx = canvas.getContext('2d');
       ctx.fillStyle = '#6B0F1A'; ctx.fillRect(0, 0, 600, 820);
-      ctx.strokeStyle = '#C89D3C'; ctx.lineWidth = 10; ctx.strokeRect(24, 24, 552, 772);
-      ctx.fillStyle = '#F4E4B8'; ctx.font = 'bold 20px sans-serif'; ctx.textAlign = 'center';
+      ctx.strokeStyle = '#D4AF37'; ctx.lineWidth = 10; ctx.strokeRect(24, 24, 552, 772);
+      ctx.fillStyle = '#F7E7B4'; ctx.font = 'bold 20px sans-serif'; ctx.textAlign = 'center';
       ctx.fillText('OFFICIAL WEDDING VIP ENTRY PASS', 300, 85);
       ctx.fillStyle = '#FFFFFF'; ctx.font = 'bold 34px serif'; ctx.fillText(state.settings.coupleHeading.toUpperCase(), 300, 140);
       ctx.font = '18px sans-serif'; ctx.fillText(`${state.settings.datePill} • ${state.settings.cityLabel}`, 300, 175);
       ctx.fillStyle = '#FFFFFF'; ctx.fillRect(160, 220, 280, 280);
       ctx.drawImage(qrCanvas, 175, 235, 250, 250);
       const p = state.currentPass || { name: 'Honored Guest', id: 'BG27-VIP', guests: 1 };
-      ctx.fillStyle = '#F4E4B8'; ctx.font = 'bold 32px serif'; ctx.fillText(p.name, 300, 565);
+      ctx.fillStyle = '#F7E7B4'; ctx.font = 'bold 32px serif'; ctx.fillText(p.name, 300, 565);
       ctx.fillStyle = '#FFFFFF'; ctx.font = 'bold 22px monospace'; ctx.fillText(`PASS ID: ${p.id} | ADMITS: ${p.guests}`, 300, 615);
       const link = document.createElement('a'); link.download = `${p.id}-VIP-Pass.png`; link.href = canvas.toDataURL('image/png'); link.click();
     }
@@ -1956,16 +1760,16 @@
       document.getElementById('stat-rooms').textContent = state.rsvps.filter(r => r.hotel && r.hotel !== 'No').length;
       document.getElementById('stat-checkedin').textContent = state.rsvps.filter(r => r.checkedIn).length;
       const tbody = document.getElementById('admin-guest-tbody');
-      if (state.rsvps.length === 0) { tbody.innerHTML = `<tr><td colspan="5" class="py-4 text-center text-stone-400">No RSVPs recorded yet.</td></tr>`; return; }
+      if (state.rsvps.length === 0) { tbody.innerHTML = `<tr><td colspan="5" class="py-4 text-center text-sky-200/60">No RSVPs recorded yet.</td></tr>`; return; }
       tbody.innerHTML = state.rsvps.map((r, idx) => `
         <tr>
-          <td class="py-2.5 pr-3 font-mono font-bold text-crimson">${r.id}</td>
-          <td class="py-2.5 pr-3"><div class="font-semibold">${r.name}</div><div class="text-[11px] text-stone-500">${r.phone} • ${r.side}</div></td>
-          <td class="py-2.5 pr-3 font-bold">${r.guests}</td>
-          <td class="py-2.5 pr-3">${r.hotel}</td>
+          <td class="py-2.5 pr-3 font-mono font-bold text-gold">${r.id}</td>
+          <td class="py-2.5 pr-3"><div class="font-semibold text-white">${r.name}</div><div class="text-[11px] text-sky-200/70">${r.phone} • ${r.side}</div></td>
+          <td class="py-2.5 pr-3 font-bold text-white">${r.guests}</td>
+          <td class="py-2.5 pr-3 text-parchment/85">${r.hotel}</td>
           <td class="py-2.5 pr-3 flex items-center gap-1.5">
-            <button onclick="toggleCheckIn(${idx})" class="px-2.5 py-1 rounded-full text-[11px] font-bold ${r.checkedIn ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">${r.checkedIn ? '✓ Checked In' : 'Mark Entry'}</button>
-            <button onclick="deleteGuest(${idx})" class="px-2 py-1 rounded-full text-[11px] bg-red-50 text-red-700 font-bold">✕</button>
+            <button onclick="toggleCheckIn(${idx})" class="px-2.5 py-1 rounded-full text-[11px] font-bold ${r.checkedIn ? 'bg-emerald-600 text-white' : 'bg-amber-400 text-abyss'}">${r.checkedIn ? '✓ Checked In' : 'Mark Entry'}</button>
+            <button onclick="deleteGuest(${idx})" class="px-2 py-1 rounded-full text-[11px] bg-rose-600/80 text-white font-bold">✕</button>
           </td>
         </tr>
       `).join('');
@@ -2082,17 +1886,17 @@
 
     function renderAdminEventsEditor() {
       document.getElementById('admin-events-editor').innerHTML = state.events.map((ev, i) => `
-        <div class="bg-parchment p-4 rounded-2xl border border-gold/40 space-y-2.5 text-xs">
-          <div class="flex items-center justify-between"><span class="font-bold text-crimson uppercase">Function #${i + 1}</span><button onclick="removeEventCard(${i})" class="text-red-700 font-bold">Remove</button></div>
+        <div class="bg-white/5 p-4 rounded-2xl border border-gold/30 space-y-2.5 text-xs">
+          <div class="flex items-center justify-between"><span class="font-bold text-gold uppercase">Function #${i + 1}</span><button onclick="removeEventCard(${i})" class="text-rose-400 font-bold">Remove</button></div>
           <div class="grid sm:grid-cols-3 gap-2">
-            <div><label class="text-[11px] text-stone-500">Title</label><input data-ev-idx="${i}" data-ev-key="title" value="${ev.title}" class="w-full px-2.5 py-1.5 rounded-lg border border-gold/40 bg-white font-semibold" /></div>
-            <div><label class="text-[11px] text-stone-500">Date</label><input data-ev-idx="${i}" data-ev-key="date" value="${ev.date}" class="w-full px-2.5 py-1.5 rounded-lg border border-gold/40 bg-white" /></div>
-            <div><label class="text-[11px] text-stone-500">Time</label><input data-ev-idx="${i}" data-ev-key="time" value="${ev.time}" class="w-full px-2.5 py-1.5 rounded-lg border border-gold/40 bg-white" /></div>
-            <div><label class="text-[11px] text-stone-500">Venue</label><input data-ev-idx="${i}" data-ev-key="venue" value="${ev.venue}" class="w-full px-2.5 py-1.5 rounded-lg border border-gold/40 bg-white" /></div>
-            <div><label class="text-[11px] text-stone-500">Dress Code</label><input data-ev-idx="${i}" data-ev-key="dress" value="${ev.dress}" class="w-full px-2.5 py-1.5 rounded-lg border border-gold/40 bg-white" /></div>
-            <div><label class="text-[11px] text-stone-500">Day</label><select data-ev-idx="${i}" data-ev-key="day" class="w-full px-2.5 py-1.5 rounded-lg border border-gold/40 bg-white"><option value="day1" ${ev.day === 'day1' ? 'selected' : ''}>2nd April</option><option value="day2" ${ev.day === 'day2' ? 'selected' : ''}>3rd April</option></select></div>
-            <div class="sm:col-span-3"><label class="text-[11px] text-stone-500">Illustration Image Filename or URL (e.g., sagan.png or https://...)</label><input data-ev-idx="${i}" data-ev-key="imgUrl" value="${ev.imgUrl || ''}" class="w-full px-2.5 py-1.5 rounded-lg border border-gold/40 bg-white font-mono" /></div>
-            <div class="sm:col-span-3"><label class="text-[11px] text-stone-500">Description</label><input data-ev-idx="${i}" data-ev-key="desc" value="${ev.desc}" class="w-full px-2.5 py-1.5 rounded-lg border border-gold/40 bg-white" /></div>
+            <div><label class="text-[11px] text-gold-light">Title</label><input data-ev-idx="${i}" data-ev-key="title" value="${ev.title}" class="w-full px-2.5 py-1.5 rounded-lg border border-gold/30 bg-white/10 text-white font-semibold" /></div>
+            <div><label class="text-[11px] text-gold-light">Date</label><input data-ev-idx="${i}" data-ev-key="date" value="${ev.date}" class="w-full px-2.5 py-1.5 rounded-lg border border-gold/30 bg-white/10 text-white" /></div>
+            <div><label class="text-[11px] text-gold-light">Time</label><input data-ev-idx="${i}" data-ev-key="time" value="${ev.time}" class="w-full px-2.5 py-1.5 rounded-lg border border-gold/30 bg-white/10 text-white" /></div>
+            <div><label class="text-[11px] text-gold-light">Venue</label><input data-ev-idx="${i}" data-ev-key="venue" value="${ev.venue}" class="w-full px-2.5 py-1.5 rounded-lg border border-gold/30 bg-white/10 text-white" /></div>
+            <div><label class="text-[11px] text-gold-light">Dress Code</label><input data-ev-idx="${i}" data-ev-key="dress" value="${ev.dress}" class="w-full px-2.5 py-1.5 rounded-lg border border-gold/30 bg-white/10 text-white" /></div>
+            <div><label class="text-[11px] text-gold-light">Day</label><select data-ev-idx="${i}" data-ev-key="day" class="w-full px-2.5 py-1.5 rounded-lg border border-gold/30 bg-abyss text-white"><option value="day1" ${ev.day === 'day1' ? 'selected' : ''}>2nd April</option><option value="day2" ${ev.day === 'day2' ? 'selected' : ''}>3rd April</option></select></div>
+            <div class="sm:col-span-3"><label class="text-[11px] text-gold-light">Media Filename or URL (.png, .jpg, .gif, or .mp4)</label><input data-ev-idx="${i}" data-ev-key="imgUrl" value="${ev.imgUrl || ''}" class="w-full px-2.5 py-1.5 rounded-lg border border-gold/30 bg-white/10 text-white font-mono" /></div>
+            <div class="sm:col-span-3"><label class="text-[11px] text-gold-light">Description</label><input data-ev-idx="${i}" data-ev-key="desc" value="${ev.desc}" class="w-full px-2.5 py-1.5 rounded-lg border border-gold/30 bg-white/10 text-white" /></div>
           </div>
         </div>
       `).join('');
@@ -2115,14 +1919,14 @@
 
     function renderAdminVenuesEditor() {
       document.getElementById('admin-venues-editor').innerHTML = state.venues.map((v, i) => `
-        <div class="bg-parchment p-4 rounded-2xl border border-gold/40 space-y-2.5 text-xs">
-          <div class="flex items-center justify-between"><span class="font-bold text-crimson uppercase">Venue #${i + 1}</span>${state.venues.length > 1 ? `<button onclick="removeVenueCard(${i})" class="text-red-700 font-bold">Remove</button>` : ''}</div>
+        <div class="bg-white/5 p-4 rounded-2xl border border-gold/30 space-y-2.5 text-xs">
+          <div class="flex items-center justify-between"><span class="font-bold text-gold uppercase">Venue #${i + 1}</span>${state.venues.length > 1 ? `<button onclick="removeVenueCard(${i})" class="text-rose-400 font-bold">Remove</button>` : ''}</div>
           <div class="grid sm:grid-cols-2 gap-2">
-            <div><label class="text-[11px] text-stone-500">Occasion Tag</label><input data-vn-idx="${i}" data-vn-key="tag" value="${v.tag}" class="w-full px-2.5 py-1.5 rounded-lg border border-gold/40 bg-white" /></div>
-            <div><label class="text-[11px] text-stone-500">Venue Name</label><input data-vn-idx="${i}" data-vn-key="name" value="${v.name}" class="w-full px-2.5 py-1.5 rounded-lg border border-gold/40 bg-white font-semibold" /></div>
-            <div><label class="text-[11px] text-stone-500">Address</label><input data-vn-idx="${i}" data-vn-key="addr" value="${v.addr}" class="w-full px-2.5 py-1.5 rounded-lg border border-gold/40 bg-white" /></div>
-            <div><label class="text-[11px] text-stone-500">Exact Google Maps URL</label><input data-vn-idx="${i}" data-vn-key="mapLink" value="${v.mapLink || ''}" class="w-full px-2.5 py-1.5 rounded-lg border border-gold/40 bg-white" /></div>
-            <div class="sm:col-span-2"><label class="text-[11px] text-stone-500">Map Preview Search Query</label><input data-vn-idx="${i}" data-vn-key="embedQuery" value="${v.embedQuery || ''}" class="w-full px-2.5 py-1.5 rounded-lg border border-gold/40 bg-white" /></div>
+            <div><label class="text-[11px] text-gold-light">Occasion Tag</label><input data-vn-idx="${i}" data-vn-key="tag" value="${v.tag}" class="w-full px-2.5 py-1.5 rounded-lg border border-gold/30 bg-white/10 text-white" /></div>
+            <div><label class="text-[11px] text-gold-light">Venue Name</label><input data-vn-idx="${i}" data-vn-key="name" value="${v.name}" class="w-full px-2.5 py-1.5 rounded-lg border border-gold/30 bg-white/10 text-white font-semibold" /></div>
+            <div><label class="text-[11px] text-gold-light">Address</label><input data-vn-idx="${i}" data-vn-key="addr" value="${v.addr}" class="w-full px-2.5 py-1.5 rounded-lg border border-gold/30 bg-white/10 text-white" /></div>
+            <div><label class="text-[11px] text-gold-light">Exact Google Maps URL</label><input data-vn-idx="${i}" data-vn-key="mapLink" value="${v.mapLink || ''}" class="w-full px-2.5 py-1.5 rounded-lg border border-gold/30 bg-white/10 text-white" /></div>
+            <div class="sm:col-span-2"><label class="text-[11px] text-gold-light">Map Preview Search Query</label><input data-vn-idx="${i}" data-vn-key="embedQuery" value="${v.embedQuery || ''}" class="w-full px-2.5 py-1.5 rounded-lg border border-gold/30 bg-white/10 text-white" /></div>
           </div>
         </div>
       `).join('');
@@ -2181,6 +1985,7 @@
 
     document.addEventListener('DOMContentLoaded', () => {
       lucide.createIcons();
+      initOceanHeroCanvas();
       updateCountdown();
       setInterval(updateCountdown, 1000);
       applyAllContent();
