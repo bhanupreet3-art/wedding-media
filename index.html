@@ -1018,7 +1018,13 @@
       rsvps: JSON.parse(localStorage.getItem('bg27_rsvps') || '[]'),
       blessings: JSON.parse(localStorage.getItem('bg27_blessings') || '[]'),
       photos: JSON.parse(localStorage.getItem('bg27_photos') || '[]'),
-      settings: { ...DEFAULT_SETTINGS, ...JSON.parse(localStorage.getItem('bg27_settings_v5') || '{}') },
+      settings: (() => {
+        const s = { ...DEFAULT_SETTINGS, ...JSON.parse(localStorage.getItem('bg27_settings_v5') || '{}') };
+        if (s.datePill && (s.datePill.includes('2–3') || s.datePill.includes('2-3') || s.datePill.includes('2nd'))) {
+          s.datePill = s.datePill.replace(/April\s*2\s*[–-]\s*3/gi, 'April 3–4').replace(/2nd\s*&\s*3rd\s*April/gi, '3rd & 4th April');
+        }
+        return s;
+      })(),
       events: (() => {
         const saved = JSON.parse(localStorage.getItem('bg27_events_v5') || 'null');
         if (Array.isArray(saved) && saved.length === 8 && saved.some(e => e.id === 'gharoli')) return saved;
@@ -1061,7 +1067,11 @@
             const data = doc.data();
             if (data.settings) {
               state.settings = { ...DEFAULT_SETTINGS, ...data.settings };
-              if (state.settings.datePill === '2nd & 3rd April 2027') state.settings.datePill = DEFAULT_SETTINGS.datePill;
+              if (state.settings.datePill && (state.settings.datePill.includes('2–3') || state.settings.datePill.includes('2-3') || state.settings.datePill.includes('2nd'))) {
+                state.settings.datePill = state.settings.datePill
+                  .replace(/April\s*2\s*[–-]\s*3/gi, 'April 3–4')
+                  .replace(/2nd\s*&\s*3rd\s*April/gi, '3rd & 4th April');
+              }
               if (state.settings.etiquette && state.settings.etiquette.includes('3rd April')) state.settings.etiquette = DEFAULT_SETTINGS.etiquette;
               if (state.settings.travelGuide && state.settings.travelGuide.includes('3rd April')) state.settings.travelGuide = DEFAULT_SETTINGS.travelGuide;
             }
