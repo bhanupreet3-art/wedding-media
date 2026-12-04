@@ -54,6 +54,69 @@
       overflow-x: hidden;
     }
 
+    /* Fullscreen Interactive Star Shower Cover */
+    #star-cover-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 98;
+      background: radial-gradient(circle at 50% 45%, #160D38 0%, #07051A 60%, #03020A 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      transition: opacity 1.15s cubic-bezier(0.22, 1, 0.36, 1), visibility 1.15s ease, transform 1.15s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #star-cover-overlay.revealed {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: scale(1.06);
+    }
+    #star-cover-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      display: block;
+    }
+    .north-star-btn {
+      position: relative;
+      width: 164px;
+      height: 164px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(248, 232, 184, 0.26) 0%, rgba(212, 175, 55, 0.08) 52%, transparent 72%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .north-star-btn:hover {
+      transform: scale(1.08);
+    }
+    .north-star-btn:active {
+      transform: scale(0.95);
+    }
+    @keyframes starBeacon {
+      0%, 100% { transform: scale(1) rotate(0deg); filter: drop-shadow(0 0 18px rgba(248, 232, 184, 0.95)); }
+      50%      { transform: scale(1.13) rotate(12deg); filter: drop-shadow(0 0 34px rgba(212, 175, 55, 1)); }
+    }
+    .north-star-svg {
+      animation: starBeacon 2.8s ease-in-out infinite;
+      transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.6s ease;
+    }
+    #star-cover-overlay.showering .north-star-svg {
+      transform: scale(3.2) rotate(180deg);
+      opacity: 0;
+    }
+    #star-cover-overlay.showering .cover-copy {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
     /* Fullscreen 100dvh Galactic Hero Stage */
     .fullscreen-stage {
       position: relative;
@@ -173,6 +236,52 @@
   </style>
 </head>
 <body>
+
+  <!-- ==================== INTERACTIVE STAR SHOWER COVER ==================== -->
+  <div id="star-cover-overlay">
+    <canvas id="star-cover-canvas"></canvas>
+
+    <div class="relative z-10 max-w-md mx-auto px-6 text-center flex flex-col items-center justify-between min-h-[78dvh] py-6">
+      <div class="cover-copy space-y-1.5">
+        <div class="font-gurmukhi text-gold-light text-lg sm:text-xl font-semibold tracking-wide">ੴ ਸਤਿ ਨਾਮੁ ਕਰਤਾ ਪੁਰਖੁ</div>
+        <div class="text-[11px] uppercase tracking-[0.28em] text-purple-200/80">A Celestial Union</div>
+      </div>
+
+      <!-- Center Interactive Star Button -->
+      <div class="flex flex-col items-center space-y-4">
+        <button id="north-star-trigger" type="button" onclick="triggerStarShowerReveal()" class="north-star-btn" aria-label="Click the star to trigger a star shower and open the wedding invitation">
+          <!-- Outer Orbital Ring -->
+          <div class="absolute inset-2 rounded-full border border-dashed border-gold/60 animate-spin-slow pointer-events-none"></div>
+          <!-- Radiant 8-Point Golden Star -->
+          <svg class="north-star-svg w-24 h-24 text-gold-light" viewBox="0 0 120 120" fill="none">
+            <defs>
+              <radialGradient id="starCoreGrad" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#FFFFFF"/>
+                <stop offset="45%" stop-color="#F8E8B8"/>
+                <stop offset="85%" stop-color="#D4AF37"/>
+                <stop offset="100%" stop-color="#9A7418"/>
+              </radialGradient>
+            </defs>
+            <!-- Long Cardinal Rays -->
+            <path d="M60 4 L68 52 L116 60 L68 68 L60 116 L52 68 L4 60 L52 52 Z" fill="url(#starCoreGrad)"/>
+            <!-- Diagonal Star Rays -->
+            <path d="M24 24 L56 52 L60 18 L64 52 L96 24 L68 56 L102 60 L68 64 L96 96 L64 68 L60 102 L56 68 L24 96 L52 64 L18 60 L52 56 Z" fill="rgba(248, 232, 184, 0.72)"/>
+            <circle cx="60" cy="60" r="10" fill="#FFFFFF"/>
+          </svg>
+        </button>
+
+        <div class="cover-copy space-y-1">
+          <div class="font-gurmukhi text-gold-light text-base sm:text-lg font-bold">ਤਾਰੇ ਨੂੰ ਛੂਹੋ ਜੀ • Touch the Star</div>
+          <p class="font-serif italic text-purple-100/85 text-base sm:text-lg">Tap the star to shower stardust &amp; open the invitation</p>
+        </div>
+      </div>
+
+      <div class="cover-copy space-y-1">
+        <div class="font-display text-2xl sm:text-3xl text-white font-bold tracking-wider">BHANUPREET &amp; GARVITA</div>
+        <div class="text-xs uppercase tracking-[0.24em] text-gold-light/90">2nd &amp; 3rd April 2027 • Delhi NCR</div>
+      </div>
+    </div>
+  </div>
 
   <!-- ==================== FLOATING TOP HUD BAR ==================== -->
   <header class="fixed top-0 inset-x-0 z-50 px-3 sm:px-6 pt-3 pointer-events-none">
@@ -945,6 +1054,197 @@
       } catch (e) { console.error(e); }
     }
 
+    // ==================== 0. INTERACTIVE STAR SHOWER COVER ENGINE ====================
+    let starShowerActive = false;
+    let coverDismissed = false;
+
+    function initStarCoverCanvas() {
+      const canvas = document.getElementById('star-cover-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      const resize = () => {
+        W = window.innerWidth;
+        H = window.innerHeight;
+        canvas.width = W * dpr;
+        canvas.height = H * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      };
+      resize();
+      window.addEventListener('resize', resize);
+
+      // Ambient background stars
+      const bgStars = Array.from({ length: 120 }, () => ({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        r: 0.6 + Math.random() * 1.7,
+        phase: Math.random() * Math.PI * 2,
+        speed: 0.02 + Math.random() * 0.03
+      }));
+
+      // Shower particles spawned upon clicking the star
+      const showerParticles = [];
+
+      window.spawnStarShowerBurst = () => {
+        const cx = W * 0.5;
+        const cy = H * 0.48;
+        const palette = ['#FFFFFF', '#F8E8B8', '#D4AF37', '#E9D5FF', '#FBCFE8'];
+
+        // 1) 55 radial stardust & 4-point star bursts exploding from the center star
+        for (let i = 0; i < 55; i++) {
+          const angle = (Math.PI * 2 * i) / 55 + (Math.random() - 0.5) * 0.25;
+          const speed = 3.5 + Math.random() * 9.5;
+          showerParticles.push({
+            type: 'burst',
+            x: cx,
+            y: cy,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            size: 2.5 + Math.random() * 4.5,
+            life: 1,
+            decay: 0.011 + Math.random() * 0.008,
+            color: palette[Math.floor(Math.random() * palette.length)]
+          });
+        }
+
+        // 2) 45 diagonal meteor shower streaks cascading across the entire sky
+        for (let i = 0; i < 45; i++) {
+          showerParticles.push({
+            type: 'meteor',
+            x: Math.random() * W * 1.25,
+            y: -40 - Math.random() * (H * 0.65),
+            vx: -(4.5 + Math.random() * 5.5),
+            vy: 6.5 + Math.random() * 7.5,
+            len: 38 + Math.random() * 65,
+            size: 1.8 + Math.random() * 2.4,
+            life: 1,
+            decay: 0.009 + Math.random() * 0.007,
+            color: palette[Math.floor(Math.random() * palette.length)]
+          });
+        }
+      };
+
+      function drawFourPointStar(x, y, r, color, alpha) {
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, alpha);
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.moveTo(x, y - r * 2.2);
+        ctx.quadraticCurveTo(x, y, x + r * 2.2, y);
+        ctx.quadraticCurveTo(x, y, x, y + r * 2.2);
+        ctx.quadraticCurveTo(x, y, x - r * 2.2, y);
+        ctx.quadraticCurveTo(x, y, x, y - r * 2.2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function loop() {
+        if (coverDismissed) return;
+        ctx.clearRect(0, 0, W, H);
+
+        // Twinkling stars
+        bgStars.forEach(s => {
+          s.phase += s.speed;
+          const a = 0.25 + 0.75 * Math.abs(Math.sin(s.phase));
+          ctx.fillStyle = `rgba(248, 232, 184, ${a})`;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        // Active star shower particles
+        for (let i = showerParticles.length - 1; i >= 0; i--) {
+          const p = showerParticles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.life -= p.decay;
+          if (p.life <= 0) {
+            showerParticles.splice(i, 1);
+            continue;
+          }
+
+          if (p.type === 'burst') {
+            p.vx *= 0.97;
+            p.vy *= 0.97;
+            p.vy += 0.06; // subtle gravity shimmer
+            drawFourPointStar(p.x, p.y, p.size, p.color, p.life);
+          } else {
+            // Diagonal shooting meteor with glowing tail
+            const tailX = p.x - p.vx * (p.len / 9);
+            const tailY = p.y - p.vy * (p.len / 9);
+            const grad = ctx.createLinearGradient(p.x, p.y, tailX, tailY);
+            grad.addColorStop(0, p.color);
+            grad.addColorStop(1, 'rgba(212, 175, 55, 0)');
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, p.life);
+            ctx.strokeStyle = grad;
+            ctx.lineWidth = p.size;
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(tailX, tailY);
+            ctx.stroke();
+            drawFourPointStar(p.x, p.y, p.size * 1.4, '#FFFFFF', p.life);
+            ctx.restore();
+          }
+        }
+
+        requestAnimationFrame(loop);
+      }
+      loop();
+    }
+
+    function playStarChimeSound() {
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        const ctx = new AC();
+        const now = ctx.currentTime;
+        // Ascending celestial harp / bell arpeggio
+        [523.25, 659.25, 783.99, 1046.50, 1318.51, 1567.98].forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + idx * 0.07);
+          gain.gain.setValueAtTime(0.001, now + idx * 0.07);
+          gain.gain.linearRampToValueAtTime(0.12, now + idx * 0.07 + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.0008, now + idx * 0.07 + 1.4);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + idx * 0.07);
+          osc.stop(now + idx * 0.07 + 1.45);
+        });
+      } catch (e) {}
+    }
+
+    function triggerStarShowerReveal() {
+      if (starShowerActive) return;
+      starShowerActive = true;
+
+      const overlay = document.getElementById('star-cover-overlay');
+      overlay?.classList.add('showering');
+
+      if (navigator.vibrate) {
+        try { navigator.vibrate([25, 45, 35]); } catch (e) {}
+      }
+      playStarChimeSound();
+
+      if (typeof window.spawnStarShowerBurst === 'function') {
+        window.spawnStarShowerBurst();
+        // Second wave of star shower 260ms later for lush density
+        setTimeout(() => window.spawnStarShowerBurst(), 260);
+      }
+
+      // Start ceremony audio on user gesture
+      playEventRepoMusic('anandkaraj');
+
+      // Dissolve cover after the star shower sweeps across the screen
+      setTimeout(() => {
+        overlay?.classList.add('revealed');
+        setTimeout(() => { coverDismissed = true; }, 1200);
+      }, 1250);
+    }
+
     // ==================== 1. FULLSCREEN 60FPS GALACTIC COSMOS, NEBULA & CONSTELLATION ENGINE ====================
     function initGalacticHeroCanvas() {
       const canvas = document.getElementById('galactic-hero-canvas');
@@ -1232,9 +1532,12 @@
       document.getElementById('events-list').innerHTML = filtered.map((ev, index) => {
         const rawSrc = getStrictEventImage(ev);
         const isVideo = /\.(mp4|webm|mov)(\?.*)?$/i.test(rawSrc);
+        const fallbackAttr = ev.id === 'gharoli'
+          ? `onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='1796352937715.png';}else{this.style.opacity='0.25';}"`
+          : `onerror="this.style.opacity='0.25';"`;
         const mediaTag = isVideo
           ? `<video src="${rawSrc}" autoplay loop muted playsinline class="cinema-bg-media"></video>`
-          : `<img src="${rawSrc}" alt="${ev.title}" class="cinema-bg-media" onerror="this.style.opacity='0.25';" />`;
+          : `<img src="${rawSrc}" alt="${ev.title}" class="cinema-bg-media" ${fallbackAttr} />`;
 
         return `
           <article class="cinema-ceremony-slide bg-gradient-to-b from-cosmos via-cosmos-nebula to-black">
@@ -1832,6 +2135,7 @@
 
     document.addEventListener('DOMContentLoaded', () => {
       lucide.createIcons();
+      initStarCoverCanvas();
       initGalacticHeroCanvas();
       updateCountdown();
       setInterval(updateCountdown, 1000);
